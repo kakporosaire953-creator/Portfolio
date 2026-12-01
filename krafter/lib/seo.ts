@@ -40,9 +40,6 @@ export const SITE_DESCRIPTION =
 export const SITE_IDENTITY_FR =
   "Rosaire Kakpo, connu sous le nom THE KRAFTER, est un développeur frontend et designer UI/UX basé au Bénin. Il conçoit et développe des interfaces web en React et Next.js, étudie à l’Institut Universitaire Les Cours Sonou (deuxième année) et en anglais à la FLLAC (deuxième année), et participe à des communautés tech et à des hackathons comme The InnerBuild, le MIABE Hackathon, les Arduino Days et la piscine immersive Epitech.";
 
-export const SITE_IDENTITY_EN =
-  "Rosaire Kakpo, known as THE KRAFTER, is a frontend developer and UI/UX designer based in Benin. He designs and builds web interfaces in React and Next.js, studies at Institut Universitaire Les Cours Sonou (second year) and English at FLLAC (second year), and takes part in tech communities and hackathons such as The InnerBuild, the MIABE Hackathon, Arduino Days and the Epitech immersive pool.";
-
 export const OG_IMAGE = {
   url: "/og.jpg",
   width: 1200,

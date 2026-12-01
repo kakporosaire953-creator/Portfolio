@@ -21,7 +21,7 @@ export function ContactBand() {
           <h2 className="contact-band__title" id="contact-band-title" data-reveal-lines>
             <span className="line-mask">
               <span>{t.home.cta.lines[0]}</span>
-            </span>
+            </span>{" "}
             <span className="line-mask">
               <span>
                 <em>{t.home.cta.lines[1]}</em>

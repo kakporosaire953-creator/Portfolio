@@ -118,3 +118,10 @@ sur `github.io`, seul ce réglage le fait.
 
 Détails complets (architecture, accessibilité, tests, variables d'environnement) :
 **[`krafter/README.md`](krafter/README.md)**.
+
+### SEO, GEO et identité numérique
+
+Le détail de l'audit, des métadonnées, du balisage, de la performance et de la
+dépublication de l'ancien site est dans **[`docs/seo-geo/`](docs/seo-geo/README.md)**
+(quinze documents, en français). Ce qui reste à faire côté propriétaire y est
+listé séparément de ce qui est déjà fait dans le code.

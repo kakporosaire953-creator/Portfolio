@@ -12,7 +12,11 @@ import { OG_IMAGE } from "@/lib/seo";
 export const metadata: Metadata = {
   title: fr.meta.notFound.title,
   description: fr.meta.notFound.description,
-  robots: { index: false, follow: true },
+  // `canonical: null` cancels the homepage canonical inherited from the root
+  // layout: an error page is not an alternative address for anything.
+  alternates: { canonical: null },
+  // Next emits its own `noindex` for this page, and its tag comes first; a
+  // second robots tag from this file would only be noise next to it.
   openGraph: {
     title: fr.meta.notFound.title,
     description: fr.meta.notFound.description,
