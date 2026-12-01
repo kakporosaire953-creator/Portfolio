@@ -74,11 +74,32 @@ petites pages de redirection sous `out/Portfolio/…` (une par route), pour que
 les liens et partages déjà diffusés fonctionnent même si l'hôte ignore la
 configuration de routage.
 
-Le fichier `.nojekyll` (vide) reste présent volontairement : sans lui, GitHub
-Pages afficherait le contenu de ce README comme s'il était le site. Avec lui,
-GitHub n'a plus rien à publier à la racine (aucun `index.html`) et la Page
-GitHub répond 404. Sa désactivation complète se fait en un clic dans
-**Settings → Pages** du dépôt.
+La Page GitHub n'est plus le site. Deux garde-fous sont en place à la racine :
+
+- **`index.html`** : une page `noindex, follow` d'une seule phrase qui annonce le
+  déménagement et pointe vers `https://kakpo-rosaire.vercel.app/`. Ce n'est pas
+  une redirection, seulement un avis : GitHub Pages ne sait pas envoyer de 301.
+- **`.nojekyll`** : vide, il empêche GitHub Pages de transformer ce README en
+  page d'accueil.
+
+Aucun autre fichier HTML n'existe à la racine : les anciennes adresses
+(`about.html`, `projects.html`, `experience.html`, `skills.html`,
+`contact.html`, `rosaire_kakpo_v2_premium.html`, `/blog/`, `/services/`,
+`/competences/`) répondent donc 404 sur `github.io`. Inventaire complet, sort de
+chaque URL et actions manuelles : **[`legacy-pages/README.md`](legacy-pages/README.md)**.
+
+### Désactiver GitHub Pages (action manuelle, une fois)
+
+1. **Settings → Pages** du dépôt.
+2. « Source » : **None**, puis **Save**.
+3. Vérifier que `https://kakporosaire953-creator.github.io/Portfolio/` ne répond
+   plus (404) au bout de quelques minutes.
+4. **Settings** (général) : remplacer le champ « Website » par
+   `https://kakpo-rosaire.vercel.app/`.
+
+Tant que la source n'est pas coupée, la page reste en ligne : c'est pour cela
+qu'elle porte `noindex`. Modifier Vercel ne retire jamais un résultat déjà indexé
+sur `github.io`, seul ce réglage le fait.
 
 ## Ce qui fonctionne / ce qui dépend de vous
 

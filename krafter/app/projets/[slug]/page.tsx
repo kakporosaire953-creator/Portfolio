@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getProject, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/utils/asset";
-import { SITE_URL, breadcrumb, pageMetadata } from "@/lib/seo";
+import { PERSON_ID, SITE_URL, WEBSITE_ID, breadcrumb, pageMetadata, sitePage } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const project = getProject(slug);
   if (!project || !project.caseStudy) notFound();
 
-  const url = `${SITE_URL}/projets/${project.slug}`;
+  const url = sitePage(`/projets/${project.slug}`);
   const image =
     project.cover.kind === "image" ? `${SITE_URL}${asset(project.cover.src)}` : `${SITE_URL}/og.jpg`;
 
@@ -59,24 +59,24 @@ export default async function CaseStudyPage({ params }: PageProps) {
     headline: `${project.title} · ${project.tagline.fr}`,
     description: project.summary.fr,
     url,
-    ...(project.collaborative
-      ? {
-          contributor: {
-            "@type": "Organization",
-            name: "TeamKiller",
-          },
-        }
-      : {}),
     image,
     dateCreated: project.year,
     inLanguage: "fr",
     genre: "Étude de cas",
-    creator: {
+    author: {
+      "@id": PERSON_ID,
       "@type": "Person",
       name: profile.fullName,
       url: SITE_URL,
     },
-    keywords: project.stack.join(", "),
+    ...(project.collaborative
+      ? {
+          contributor: { "@type": "Organization", name: "TeamKiller" },
+        }
+      : {}),
+    ...(project.stack.length ? { keywords: project.stack.join(", ") } : {}),
+    ...(project.links.live ? { sameAs: project.links.live } : {}),
+    isPartOf: { "@id": WEBSITE_ID },
   };
 
   return (

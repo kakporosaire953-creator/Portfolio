@@ -23,7 +23,15 @@ import { CursorFollower } from "@/components/motion/CursorFollower";
 import { GlassSheen } from "@/components/motion/GlassSheen";
 import { profile } from "@/data/profile";
 import { BASE_PATH, asset } from "@/lib/utils/asset";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, OG_IMAGE, siteGraph } from "@/lib/seo";
+import {
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  OG_IMAGE,
+  siteGraph,
+  sitePage,
+  SITE_URL,
+  SITE_NAME,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,19 +47,21 @@ export const metadata: Metadata = {
   keywords: [
     "Rosaire Kakpo",
     "THE KRAFTER",
-    "frontend developer Bénin",
-    "UI/UX designer Cotonou",
-    "React developer",
-    "Next.js",
-    "portfolio",
-    "design éditorial",
+    "développeur frontend Bénin",
+    "développeur React Bénin",
+    "développeur Next.js Bénin",
+    "UI/UX designer Bénin",
+    "designer d'interface Cotonou",
+    "creative developer Bénin",
+    "portfolio développeur Bénin",
+    "frontend developer Africa",
   ],
-  alternates: { canonical: `${SITE_URL}/` },
+  alternates: { canonical: sitePage("/") },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     alternateLocale: ["en_US"],
-    url: SITE_URL,
+    url: sitePage("/"),
     siteName: "THE KRAFTER",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -70,7 +80,13 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE.url],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
   icons: {
     icon: [
       { url: asset("/favicon.ico"), sizes: "any" },
@@ -81,6 +97,10 @@ export const metadata: Metadata = {
     apple: asset("/apple-icon.png"),
   },
   category: "design",
+  // Stated once, in <head>, for crawlers that read it rather than infer it.
+  other: {
+    "content-language": "fr, en",
+  },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false },
 };

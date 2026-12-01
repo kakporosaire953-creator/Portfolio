@@ -66,7 +66,10 @@
 }
 
 .hero__name {
-  display: grid;
+  /* Block, not grid: the two lines still stack (each `.line-mask` is a block),
+     and the space between the lines stays a real space in the text, so the
+     accessible name reads "ROSAIRE KAKPO." and not "ROSAIREKAKPO.". */
+  display: block;
   font-size: var(--step-display);
   /* Fallback for engines without container queries, then the real cap: the
      name can never be wider than the column that masks it. ROSAIRE measures
@@ -4556,4 +4559,191 @@
   background: color-mix(in srgb, var(--paper) 82%, transparent);
   border: 1px solid var(--line);
   padding: 0.18rem 0.4rem;
+}
+
+/* ==========================================================================
+   ABOUT — direct answer block and short-answer FAQ
+   Read first, skimmed fast: the identity in one paragraph, then the questions
+   a recruiter or a client actually asks.
+   ========================================================================== */
+
+.about-answer-section {
+  padding-top: 0;
+}
+
+.about-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: start;
+  padding-block: clamp(1.6rem, 3vw, 2.6rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-answer__copy {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.about-answer__title {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.about-answer__body {
+  max-width: 64ch;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.about-answer__facts {
+  display: grid;
+  gap: 0.55rem;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+
+.about-answer__fact {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.about-answer__fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.about-answer__fact dd {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.about-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 2rem);
+}
+
+.about-faq__item {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.about-faq__question {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.about-faq__answer {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 54ch;
+}
+
+@media (max-width: 1023px) {
+  .about-answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-answer__facts {
+    border-left: 0;
+    padding-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .about-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .about-answer__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   RELATED LINKS — a short trail out of a page
+   Three sentences that say where they lead. No "click here", no keyword list.
+   ========================================================================== */
+
+.related-links__title {
+  margin-bottom: clamp(1rem, 2vw, 1.6rem);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.related-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.6rem);
+}
+
+.related-links__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.6rem;
+  align-content: start;
+  height: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+
+.related-links__link:hover,
+.related-links__link:focus-visible {
+  border-top-color: var(--orange);
+}
+
+.related-links__link svg {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  color: var(--ink-mute);
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.related-links__link:hover svg,
+.related-links__link:focus-visible svg {
+  transform: translateX(3px);
+  color: var(--orange);
+}
+
+.related-links__label {
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.related-links__text {
+  grid-column: 1 / -1;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 899px) {
+  .related-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

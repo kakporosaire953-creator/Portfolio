@@ -15,39 +15,39 @@ export const fr = {
 
   meta: {
     home: {
-      title: "THE KRAFTER · Rosaire Kakpo · Frontend Developer × UI/UX Designer",
+      title: "Rosaire Kakpo — Développeur Frontend & UI/UX Designer au Bénin | THE KRAFTER",
       description:
-        "Portfolio de Rosaire Kakpo, THE KRAFTER : frontend developer, designer UI/UX et créateur de contenu tech basé au Bénin. Interfaces éditoriales, produits numériques et parcours en communautés et hackathons.",
+        "Découvrez Rosaire Kakpo, développeur Frontend et designer UI/UX basé au Bénin. Explorez ses projets web, ses interfaces React et Next.js, son approche design et ses expériences numériques.",
     },
     about: {
-      title: "À propos · Rosaire Kakpo · THE KRAFTER",
+      title: "À propos de Rosaire Kakpo — Parcours, Frontend & UI/UX | THE KRAFTER",
       description:
-        "Formation, communautés et hackathons de Rosaire Kakpo : deux parcours académiques en deuxième année, The InnerBuild, Excellence Team, Lynus Labo, MIABE, Arduino Days, Cursor Hackathon et la piscine immersive Epitech.",
+        "Qui est Rosaire Kakpo ? Développeur frontend et designer UI/UX au Bénin, étudiant aux Cours Sonou et à la FLLAC, membre de The InnerBuild et Lynus Labo.",
     },
     services: {
-      title: "Services · THE KRAFTER",
+      title: "Services Frontend Development & UI/UX Design | Rosaire Kakpo",
       description:
-        "Frontend development, UI/UX design, produits numériques et e-commerce : ce que THE KRAFTER conçoit et construit.",
+        "Quatre services concrets : développement frontend React et Next.js, UI/UX design, produits numériques et e-commerce. Une méthode en quatre étapes.",
     },
     projects: {
-      title: "Projets · THE KRAFTER",
+      title: "Projets web de Rosaire Kakpo — Frontend, UI/UX et expériences numériques",
       description:
-        "Les projets de THE KRAFTER : SkillBridge, Campusly, Blue Inova et les études de cas documentées, puis Aura, Contravo, Gentube, Bendjo, Waaloge et Ever After Events, avec le statut réel de chacun.",
+        "Douze projets de Rosaire Kakpo, dont six études de cas détaillées : SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain et Portfolio Synnova.",
     },
     skills: {
-      title: "Compétences · THE KRAFTER",
+      title: "Compétences Frontend & UI/UX — React, Next.js, TypeScript | Rosaire Kakpo",
       description:
-        "Stack et compétences réelles de Rosaire Kakpo : HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, GSAP, motion, Firebase, Supabase, APIs, Git, Vercel.",
+        "Les outils que Rosaire Kakpo utilise vraiment : HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, GSAP, Three.js, Firebase. Aucun pourcentage inventé.",
     },
     blog: {
-      title: "Journal · THE KRAFTER",
+      title: "Journal — notes de design et de code | Rosaire Kakpo",
       description:
-        "Le journal de THE KRAFTER : notes de terrain sur le design, le code et les produits numériques. Aucun article n’est publié à ce jour.",
+        "Le journal de THE KRAFTER : notes sur le design, le code et les produits numériques. Aucun article n’est publié à ce jour, cet espace est en préparation.",
     },
     contact: {
-      title: "Contact · THE KRAFTER",
+      title: "Contacter Rosaire Kakpo — développeur frontend au Bénin",
       description:
-        "Discutons de votre projet : formulaire de contact, e-mail direct et disponibilités de THE KRAFTER.",
+        "Un site à concevoir ou une interface à repenser ? Écrivez à Rosaire Kakpo : formulaire de contact, e-mail direct, réponse sous 48 h ouvrées.",
     },
     notFound: {
       title: "Page introuvable · THE KRAFTER",
@@ -313,6 +313,56 @@ export const fr = {
         { label: "Signature", value: "Créer • Inspirer • Impacter" },
       ],
     },
+    answer: {
+      kicker: "En une phrase",
+      title: "Qui est Rosaire Kakpo ?",
+      body: "Rosaire Kakpo, connu sous le nom THE KRAFTER, est un développeur frontend et designer UI/UX basé au Bénin. Il conçoit et développe des interfaces web en React et Next.js, étudie à l’Institut Universitaire Les Cours Sonou (deuxième année) et en anglais à la FLLAC (deuxième année), et participe à des communautés tech et à des hackathons.",
+      facts: [
+        { label: "Nom complet", value: "Rosaire Kakpo" },
+        { label: "Identité", value: "THE KRAFTER" },
+        { label: "Métier", value: "Frontend Developer × UI/UX Designer" },
+        { label: "Basé à", value: "Cotonou, Bénin" },
+      ],
+    },
+    faq: {
+      index: "10",
+      kicker: "Questions directes",
+      title: "Les réponses courtes",
+      intro:
+        "Ce qu’un recruteur ou un client cherche en premier, sans détour et sans superlatif.",
+      items: [
+        {
+          question: "Qui est Rosaire Kakpo ?",
+          answer:
+            "Rosaire Kakpo, alias THE KRAFTER, est un développeur frontend et designer UI/UX béninois. Il construit des interfaces web en React, Next.js et TypeScript, et en assure lui-même la direction artistique.",
+        },
+        {
+          question: "Que fait Rosaire Kakpo ?",
+          answer:
+            "Il conçoit et développe des sites et produits web : architecture de l’information, direction artistique, composants React typés, animations GSAP et intégration responsive. Il publie ses projets avec le statut réel de chacun.",
+        },
+        {
+          question: "Quelles sont ses spécialités ?",
+          answer:
+            "Le développement frontend (React, Next.js, TypeScript), le design d’interface et de systèmes visuels, et la création de contenu tech. Il ne se présente ni comme fullstack ni comme expert de services qu’il ne pratique pas.",
+        },
+        {
+          question: "Quels projets a-t-il réalisés ?",
+          answer:
+            "SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain et le portfolio de Synnova Tocloe disposent d’une étude de cas complète. Six autres projets sont listés et encore en cours de documentation.",
+        },
+        {
+          question: "Quelles communautés et quels hackathons ?",
+          answer:
+            "Membre de The InnerBuild (3e place à la première saison, 2e à la deuxième), d’Excellence Team et de Lynus Labo. Il a participé au MIABE Hackathon (8e place en équipe), aux Arduino Days 2026, au Cursor Hackathon 2026 et à la piscine immersive Epitech 2026.",
+        },
+        {
+          question: "Comment le contacter ?",
+          answer:
+            "Par e-mail à kakporosaire953@gmail.com ou via le formulaire de contact du site. La réponse arrive sous 48 heures ouvrées, avec une première lecture du projet.",
+        },
+      ],
+    },
     academic: {
       index: "02",
       kicker: "Formation",
@@ -474,6 +524,27 @@ export const fr = {
     labTitle: "En exploration",
     labText:
       "Three.js et WebGL, génération d’assets, architectures serverless : utilisés avec mesure, quand cela apporte une valeur réelle au produit.",
+    /** Internal links, written as sentences so a crawler reads where they lead. */
+    related: {
+      title: "Voir ces compétences en usage",
+      links: [
+        {
+          label: "Les projets où elles ont servi",
+          text: "Douze projets, dont six documentés du problème à la mise en ligne.",
+          href: "/projets",
+        },
+        {
+          label: "Les services proposés",
+          text: "Développement frontend, UI/UX design, produits numériques et e-commerce.",
+          href: "/services",
+        },
+        {
+          label: "Le parcours et les communautés",
+          text: "Formation, hackathons et engagements, sans dates inventées.",
+          href: "/a-propos",
+        },
+      ],
+    },
   },
 
   projects: {
@@ -701,32 +772,32 @@ export const en: typeof fr = {
 
   meta: {
     home: {
-      title: "THE KRAFTER · Rosaire Kakpo · Frontend Developer × UI/UX Designer",
+      title: "Rosaire Kakpo — Frontend Developer & UI/UX Designer in Benin | THE KRAFTER",
       description:
-        "Portfolio of Rosaire Kakpo, THE KRAFTER: frontend developer, UI/UX designer and tech content creator based in Benin. Editorial interfaces, digital products, plus a track record in communities and hackathons.",
+        "Meet Rosaire Kakpo, a frontend developer and UI/UX designer based in Benin. Explore his web projects, React and Next.js interfaces, design approach and digital work.",
     },
     about: {
-      title: "About · Rosaire Kakpo · THE KRAFTER",
+      title: "About Rosaire Kakpo — Background, Frontend & UI/UX | THE KRAFTER",
       description:
-        "Education, communities and hackathons: Rosaire Kakpo’s two academic tracks in their second year, The InnerBuild, Excellence Team, Lynus Labo, MIABE, Arduino Days, the Cursor Hackathon and the Epitech immersive pool.",
+        "Who is Rosaire Kakpo? A frontend developer and UI/UX designer in Benin, studying at Les Cours Sonou and FLLAC, part of The InnerBuild and Lynus Labo.",
     },
     services: {
-      title: "Services · THE KRAFTER",
+      title: "Frontend Development & UI/UX Design Services | Rosaire Kakpo",
       description:
-        "Frontend development, UI/UX design, digital products and e-commerce: what THE KRAFTER designs and builds.",
+        "Four concrete services: React and Next.js frontend development, UI/UX design, digital products and e-commerce. A four-step method, no vague engagement.",
     },
     projects: {
-      title: "Projects · THE KRAFTER",
+      title: "Web projects by Rosaire Kakpo — Frontend, UI/UX and digital experiences",
       description:
-        "THE KRAFTER’s projects: SkillBridge, Campusly, Blue Inova and the documented case studies, then Aura, Contravo, Gentube, Bendjo, Waaloge and Ever After Events, each with its real status.",
+        "Twelve projects by Rosaire Kakpo, six with full case studies: SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain and Portfolio Synnova.",
     },
     skills: {
-      title: "Skills · THE KRAFTER",
+      title: "Frontend & UI/UX skills — React, Next.js, TypeScript | Rosaire Kakpo",
       description:
-        "Rosaire Kakpo’s real stack: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, GSAP, motion, Firebase, Supabase, APIs, Git, Vercel.",
+        "The tools Rosaire Kakpo actually uses: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, GSAP, Three.js, Firebase and Git. No invented percentages.",
     },
     blog: {
-      title: "Journal · THE KRAFTER",
+      title: "Journal — design and code notes | Rosaire Kakpo",
       description:
         "The KRAFTER journal: field notes on design, code and digital products. No article has been published yet.",
     },
@@ -1000,6 +1071,56 @@ export const en: typeof fr = {
         { label: "Signature", value: "Create • Inspire • Impact" },
       ],
     },
+    answer: {
+      kicker: "In one sentence",
+      title: "Who is Rosaire Kakpo?",
+      body: "Rosaire Kakpo, known as THE KRAFTER, is a frontend developer and UI/UX designer based in Benin. He designs and builds web interfaces in React and Next.js, studies at Institut Universitaire Les Cours Sonou (second year) and English at FLLAC (second year), and takes part in tech communities and hackathons.",
+      facts: [
+        { label: "Full name", value: "Rosaire Kakpo" },
+        { label: "Identity", value: "THE KRAFTER" },
+        { label: "Role", value: "Frontend Developer × UI/UX Designer" },
+        { label: "Based in", value: "Cotonou, Benin" },
+      ],
+    },
+    faq: {
+      index: "10",
+      kicker: "Straight answers",
+      title: "The short answers",
+      intro:
+        "What a recruiter or a client looks for first, without detours and without superlatives.",
+      items: [
+        {
+          question: "Who is Rosaire Kakpo?",
+          answer:
+            "Rosaire Kakpo, known as THE KRAFTER, is a frontend developer and UI/UX designer from Benin. He builds web interfaces in React, Next.js and TypeScript, and handles the art direction himself.",
+        },
+        {
+          question: "What does Rosaire Kakpo do?",
+          answer:
+            "He designs and builds websites and web products: information architecture, art direction, typed React components, GSAP animation and responsive implementation. Every project is published with its real status.",
+        },
+        {
+          question: "What are his specialities?",
+          answer:
+            "Frontend development (React, Next.js, TypeScript), interface and visual system design, and tech content creation. He does not present himself as fullstack, nor as an expert in services he does not practise.",
+        },
+        {
+          question: "Which projects has he built?",
+          answer:
+            "SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain and the Synnova Tocloe portfolio each have a complete case study. Six further projects are listed and still being documented.",
+        },
+        {
+          question: "Which communities and hackathons?",
+          answer:
+            "Member of The InnerBuild (3rd place in season one, 2nd in season two), Excellence Team and Lynus Labo. He took part in the MIABE Hackathon (8th place as a team), Arduino Days 2026, the Cursor Hackathon 2026 and the Epitech immersive pool 2026.",
+        },
+        {
+          question: "How to get in touch?",
+          answer:
+            "By email at kakporosaire953@gmail.com or through the contact form. Replies arrive within 48 business hours, with a first read of the project.",
+        },
+      ],
+    },
     academic: {
       index: "02",
       kicker: "Education",
@@ -1161,6 +1282,26 @@ export const en: typeof fr = {
     labTitle: "Exploring",
     labText:
       "Three.js and WebGL, asset generation, serverless architectures: used sparingly, when they add real value to the product.",
+    related: {
+      title: "See these skills at work",
+      links: [
+        {
+          label: "The projects they built",
+          text: "Twelve projects, six documented from problem to launch.",
+          href: "/projets",
+        },
+        {
+          label: "The services offered",
+          text: "Frontend development, UI/UX design, digital products and e-commerce.",
+          href: "/services",
+        },
+        {
+          label: "The background and communities",
+          text: "Education, hackathons and commitments, with no invented dates.",
+          href: "/a-propos",
+        },
+      ],
+    },
   },
 
   projects: {

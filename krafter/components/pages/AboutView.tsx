@@ -32,6 +32,34 @@ export function AboutView() {
         ]}
       />
 
+      {/* DIRECT ANSWER — the identity in one paragraph, readable without any
+          interaction. Generative engines quote this block; humans skim it. */}
+      <section className="section-tight about-answer-section" aria-labelledby="about-answer-title">
+        <div className="shell">
+          <div className="about-answer">
+            <div className="about-answer__copy">
+              <span className="section-index meta">
+                {t.about.answer.kicker}
+              </span>
+              <h2 className="about-answer__title" id="about-answer-title">
+                {t.about.answer.title}
+              </h2>
+              <p className="about-answer__body" data-reveal>
+                {t.about.answer.body}
+              </p>
+            </div>
+            <dl className="about-answer__facts">
+              {t.about.answer.facts.map((fact) => (
+                <div className="about-answer__fact" key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
       <section className="section-tight">
         <div className="shell">
           <div className="about-hero">
@@ -42,7 +70,7 @@ export function AboutView() {
                 alt={t.hero.portraitAlt}
                 width={719}
                 height={1273}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
               <figcaption className="about-hero__caption">{t.about.portraitCaption}</figcaption>
@@ -202,7 +230,10 @@ export function AboutView() {
                 </span>
                 <h3 className="experience-row__name">
                   {experience.name}
-                  {experience.year ? <span className="experience-row__year">{experience.year}</span> : null}
+                  {/* The year only when the name does not already carry it. */}
+                  {experience.year && !experience.name.includes(experience.year) ? (
+                    <span className="experience-row__year">{experience.year}</span>
+                  ) : null}
                 </h3>
                 <p className="experience-row__detail">{experience.detail[locale]}</p>
                 {experience.placement ? (
@@ -294,6 +325,29 @@ export function AboutView() {
               {t.about.cta.title}
               <ArrowRight size={13} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight" aria-labelledby="about-faq-title">
+        <div className="shell">
+          <SectionHead index={t.about.faq.index} kicker={t.about.faq.kicker}>
+            <h2 className="title-2" id="about-faq-title">
+              {t.about.faq.title}
+            </h2>
+          </SectionHead>
+
+          <p className="lede about-section__intro" data-reveal>
+            {t.about.faq.intro}
+          </p>
+
+          <div className="about-faq" data-reveal-stagger>
+            {t.about.faq.items.map((item) => (
+              <article className="about-faq__item" key={item.question} data-reveal-item>
+                <h3 className="about-faq__question">{item.question}</h3>
+                <p className="about-faq__answer">{item.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
