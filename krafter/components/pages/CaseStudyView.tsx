@@ -12,6 +12,11 @@ import { asset } from "@/lib/utils/asset";
 export function CaseStudyView({ project }: { project: Project }) {
   const { t, locale } = useLocale();
   const next = getNextProject(project.slug);
+
+  // Routes are only generated for published projects that actually have a
+  // case study, so this is a safety net rather than a normal path.
+  if (!project.caseStudy) return null;
+
   const study = project.caseStudy;
   const roleLabel =
     project.category === "art-direction"

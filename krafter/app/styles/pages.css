@@ -4032,3 +4032,528 @@
     margin-left: 0;
   }
 }
+
+/* ==========================================================================
+   PARCOURS — Formation, communautés, expériences (page À propos)
+   Editorial chronology, no generic vertical timeline template: the nodes are
+   numbered, connected by a hairline and read like chapters.
+   ========================================================================== */
+
+.about-section__intro {
+  max-width: 46ch;
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+
+.academic-track {
+  position: relative;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.academic-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.academic-node__index {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  padding-top: 0.35rem;
+}
+
+.academic-node__body {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.academic-node__institution {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.academic-node__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+}
+
+.academic-node__facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.35rem;
+}
+
+.academic-node__facts dd {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+/* Communities --------------------------------------------------------------- */
+
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  align-items: stretch;
+}
+
+.community-card {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: clamp(1.2rem, 2vw, 1.8rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.community-card.is-featured {
+  grid-column: span 2;
+  border-color: color-mix(in srgb, var(--orange) 42%, var(--line));
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--orange) 6%, var(--paper)) 0%, var(--paper) 58%);
+}
+
+.community-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.8rem;
+}
+
+.community-card__name {
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+
+.community-card__role {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.community-card__flag {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
+  padding: 0.16rem 0.42rem;
+}
+
+.community-card__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.community-card__results {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.podium {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
+}
+
+.podium__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.podium__place {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  line-height: 0.9;
+  color: var(--orange);
+}
+
+.podium__body {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.podium__label {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.podium__note {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* Hackathons & experiences -------------------------------------------------- */
+
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.22fr) minmax(0, 0.34fr) minmax(0, 1fr) minmax(0, 0.2fr);
+  gap: clamp(0.7rem, 2vw, 2rem);
+  align-items: start;
+  padding: clamp(1rem, 2vw, 1.45rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-row__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding-top: 0.2rem;
+}
+
+.experience-row__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-mute);
+}
+
+/* The three natures stay visually distinct without colouring the whole row. */
+.experience-row--competition .experience-row__dot {
+  background: var(--orange);
+}
+
+.experience-row--event .experience-row__dot {
+  background: var(--brand-blue);
+}
+
+.experience-row--immersion .experience-row__dot {
+  background: var(--navy);
+}
+
+[data-theme="dark"] .experience-row--immersion .experience-row__dot {
+  background: var(--paper);
+}
+
+.experience-row__name {
+  display: grid;
+  gap: 0.2rem;
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.experience-row__year {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+
+.experience-row__detail {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.experience-row__placement {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  justify-self: end;
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .community-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .community-card.is-featured {
+    grid-column: auto;
+  }
+
+  .experience-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.3fr);
+    row-gap: 0.4rem;
+  }
+
+  .experience-row__kind {
+    grid-column: 1;
+  }
+
+  .experience-row__name {
+    grid-column: 1;
+  }
+
+  .experience-row__detail {
+    grid-column: 1 / -1;
+  }
+
+  .experience-row__placement {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+}
+
+@media (max-width: 599px) {
+  .academic-node {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .experience-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-row__placement {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   JOURNEY TEASER — the homepage window onto the About page
+   ========================================================================== */
+
+.journey-teaser__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  /* Both columns end on the same baseline: a short list on the right used to
+     leave a visible hole under the section. */
+  align-items: stretch;
+}
+
+.journey-teaser__lead {
+  display: grid;
+  gap: clamp(1.1rem, 2vw, 1.7rem);
+  align-content: start;
+}
+
+/* The list stretches and its rows share the height, so the column reads as a
+   block instead of a short stack floating in empty space. */
+.journey-list {
+  align-content: start;
+}
+
+.journey-list__row {
+  min-height: 3.1rem;
+}
+
+.journey-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.4vw, 1.2rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.journey-stat dt {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  line-height: 1.4;
+}
+
+.journey-stat dd {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.4rem;
+}
+
+.journey-stat__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+.journey-stat__hint {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--ink-mute);
+}
+
+.journey-flagship {
+  display: grid;
+  gap: 0.6rem;
+  border-left: 1px solid color-mix(in srgb, var(--orange) 45%, var(--line));
+  padding-left: clamp(0.9rem, 1.6vw, 1.2rem);
+}
+
+.journey-flagship__places {
+  display: flex;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  align-items: baseline;
+}
+
+.journey-place {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.journey-place__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 0.9;
+  color: var(--orange);
+}
+
+.journey-place__label {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.journey-list {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.journey-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.82rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.journey-list__kind {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.journey-list__row--competition .journey-list__kind {
+  color: var(--orange);
+}
+
+.journey-list__name {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.journey-list__tag {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.journey-list__tag.is-muted {
+  color: var(--ink-mute);
+}
+
+@media (max-width: 1023px) {
+  .journey-teaser__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .journey-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .journey-list__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.2rem;
+  }
+
+  .journey-list__kind {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   PROJECT CARDS — honest listing plates
+   A card without a case study gets a typographic plate, never a fake
+   screenshot, and carries its publication status.
+   ========================================================================== */
+
+.project-card__cover.is-plate {
+  position: relative;
+  /* Stated explicitly: the plate has no flow impact but must not collapse to
+     the height of its absolutely positioned overlay. */
+  display: grid;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  cursor: default;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.project-card__cover.is-plate .graphic-cover {
+  height: 100%;
+  min-height: 100%;
+}
+
+/* Undocumented projects get a quieter plate than documented case studies:
+   no hover zoom, and a slightly reduced contrast, so the eye prioritises the
+   work that can actually be opened. */
+.project-card__cover.is-plate .graphic-cover {
+  filter: saturate(0.86);
+}
+
+.project-card:hover .project-card__cover.is-plate .graphic-cover {
+  transform: none;
+}
+
+.project-card__status {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.4rem;
+}

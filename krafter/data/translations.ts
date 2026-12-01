@@ -17,12 +17,12 @@ export const fr = {
     home: {
       title: "THE KRAFTER · Rosaire Kakpo · Frontend Developer × UI/UX Designer",
       description:
-        "Portfolio de Rosaire Kakpo, THE KRAFTER. Frontend developer et UI/UX designer basé au Bénin : interfaces éditoriales, produits numériques et expériences sur mesure.",
+        "Portfolio de Rosaire Kakpo, THE KRAFTER : frontend developer, designer UI/UX et créateur de contenu tech basé au Bénin. Interfaces éditoriales, produits numériques et parcours en communautés et hackathons.",
     },
     about: {
       title: "À propos · Rosaire Kakpo · THE KRAFTER",
       description:
-        "Le parcours, la philosophie et l’approche design × code de Rosaire Kakpo, frontend developer et UI/UX designer basé à Cotonou, Bénin.",
+        "Formation, communautés et hackathons de Rosaire Kakpo : deux parcours académiques en deuxième année, The InnerBuild, Excellence Team, Lynus Labo, MIABE, Arduino Days, Cursor Hackathon et la piscine immersive Epitech.",
     },
     services: {
       title: "Services · THE KRAFTER",
@@ -32,7 +32,7 @@ export const fr = {
     projects: {
       title: "Projets · THE KRAFTER",
       description:
-        "Sélection de projets : SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain et Portfolio Synnova.",
+        "Les projets de THE KRAFTER : SkillBridge, Campusly, Blue Inova et les études de cas documentées, puis Aura, Contravo, Gentube, Bendjo, Waaloge et Ever After Events, avec le statut réel de chacun.",
     },
     skills: {
       title: "Compétences · THE KRAFTER",
@@ -139,7 +139,7 @@ export const fr = {
       kicker: "Travaux sélectionnés",
       title: "Projets qui tiennent debout",
       intro:
-        "Trois projets récents, entre produit étudiant, plateforme de mise en relation et univers de marque. Chaque étude de cas documente le contexte, les choix de design et le code livré.",
+        "Une sélection courte, servie par des études de cas complètes. Le reste du travail, y compris les projets en cours et les collaborations, vit sur la page Projets.",
       meta: "2024 / 2026",
       drumRole: "Carrousel de projets",
       prev: "Projet précédent",
@@ -187,7 +187,7 @@ export const fr = {
       hint: "Continuez à faire défiler",
     },
     services: {
-      index: "03",
+      index: "07",
       kicker: "Services",
       title: "Ce que je fais",
       intro:
@@ -195,7 +195,7 @@ export const fr = {
       cta: "Voir le détail des services",
     },
     process: {
-      index: "04",
+      index: "08",
       kicker: "Méthode",
       title: "Comment je travaille",
       intro:
@@ -260,6 +260,20 @@ export const fr = {
       ],
       signatureLine: "Designed in Benin. Built for the digital world.",
     },
+    journey: {
+      index: "06",
+      kicker: "Parcours & communauté",
+      title: "Ce qui m’a construit",
+      intro:
+        "Deux formations en cours, trois communautés, quatre expériences de terrain. Ce que j’apprends en dehors du code nourrit la façon dont je conçois.",
+      cta: "Le parcours complet",
+      stats: [
+        { value: "02", label: "Parcours académiques", hint: "Les Cours Sonou · FLLAC" },
+        { value: "03", label: "Communautés", hint: "InnerBuild · Excellence Team · Lynus Labo" },
+        { value: "04", label: "Hackathons & immersions", hint: "Compétitions · événements · immersions" },
+      ],
+      resultsLabel: "The InnerBuild, deux saisons",
+    },
     blog: {
       index: "07",
       kicker: "Journal",
@@ -281,20 +295,61 @@ export const fr = {
     kicker: "À propos",
     title: "Un artisan du numérique",
     intro:
-      "Frontend developer et UI/UX designer. Je conçois des systèmes visuels et je les construis moi-même, du premier croquis au dernier commit.",
+      "Frontend developer, designer UI/UX et créateur de contenu tech basé au Bénin. Je conçois des systèmes visuels et je les construis moi-même, du premier croquis au dernier commit.",
     portraitCaption: "Studio personnel, Cotonou, Bénin",
+    meta: {
+      discipline: "Discipline",
+      disciplineValue: "Frontend × UI/UX × Contenu",
+      study: "Formation",
+      studyValue: "Deux parcours, 2e année",
+    },
     identity: {
       title: "Identité",
       rows: [
         { label: "Nom", value: "Rosaire Kakpo" },
         { label: "Marque", value: "THE KRAFTER" },
-        { label: "Métier", value: "Frontend Developer × UI/UX Designer" },
+        { label: "Métier", value: "Frontend Developer × UI/UX Designer × Tech Content Creator" },
         { label: "Basé à", value: "Cotonou, Bénin" },
         { label: "Signature", value: "Créer • Inspirer • Impacter" },
       ],
     },
+    academic: {
+      index: "02",
+      kicker: "Formation",
+      title: "Deux parcours, en parallèle",
+      note: "Les deux sont en cours. Je ne publie ni date de diplôme ni mention.",
+      intro:
+        "J’avance sur deux fronts académiques en même temps, tous les deux en deuxième année. L’un nourrit la méthode, l’autre nourrit la langue dans laquelle je travaille au quotidien.",
+      levelLabel: "Niveau",
+      programmeLabel: "Parcours",
+    },
+    communities: {
+      index: "03",
+      kicker: "Communautés & engagement",
+      title: "Là où j’apprends en équipe",
+      intro:
+        "Trois communautés, trois façons de progresser. Ce sont des engagements de terrain, pas des lignes de CV.",
+      roleLabel: "Rôle",
+      resultsLabel: "Résultats",
+      flagshipLabel: "Communauté phare",
+      resultNote: "Résultat obtenu en communauté, distinct des hackathons.",
+    },
+    experiences: {
+      index: "04",
+      kicker: "Hackathons & expériences",
+      title: "Sur le terrain",
+      intro:
+        "Compétitions, événements et immersions. Je distingue volontairement les trois : un classement n’a pas la même valeur qu’une journée de découverte.",
+      kinds: {
+        competition: "Compétition",
+        event: "Événement",
+        immersion: "Immersion",
+      },
+      placementLabel: "Classement",
+      teamNote: "Résultat d’équipe",
+    },
     philosophy: {
-      index: "01",
+      index: "05",
       kicker: "Philosophie",
       title: "Trois convictions",
       items: [
@@ -313,7 +368,7 @@ export const fr = {
       ],
     },
     path: {
-      index: "02",
+      index: "06",
       kicker: "Trajectoire",
       title: "Comment j’en suis arrivé là",
       note: "Chapitres thématiques : je ne publie pas de dates que je ne peux pas confirmer.",
@@ -341,7 +396,7 @@ export const fr = {
       ],
     },
     approach: {
-      index: "03",
+      index: "09",
       kicker: "Approche",
       title: "Design et développement, même geste",
       text: "Je travaille en boucle courte : une intention de design, un prototype, un composant, un test sur appareil réel. Les allers-retours entre Figma et l’éditeur de code sont volontaires : c’est là que naissent les détails justes : un espacement, une vitesse d’animation, une couleur d’état.",
@@ -425,7 +480,7 @@ export const fr = {
     kicker: "Projets",
     title: "Travaux",
     intro:
-      "Une sélection de projets conçus et développés par THE KRAFTER. Chaque étude de cas raconte le contexte, les décisions de design et la construction technique, sans chiffres inventés.",
+      "Des projets conçus et développés par THE KRAFTER. Ceux qui ont une étude de cas s’ouvrent en entier ; les autres restent des fiches honnêtes, tant que leur documentation n’est pas prête.",
     filterLabel: "Filtrer par nature",
     all: "Tous",
     roles: {
@@ -434,6 +489,13 @@ export const fr = {
       designOnly: "Direction artistique",
     },
     emptyImage: "Visuel non publié",
+    statuses: {
+      completed: "Terminé",
+      "in-progress": "En cours",
+      experimental: "Expérimental",
+      collaborative: "Collaboratif",
+      documenting: "En documentation",
+    },
     caseStudy: {
       overview: "Vue d’ensemble",
       context: "Contexte",
@@ -641,12 +703,12 @@ export const en: typeof fr = {
     home: {
       title: "THE KRAFTER · Rosaire Kakpo · Frontend Developer × UI/UX Designer",
       description:
-        "Portfolio of Rosaire Kakpo, THE KRAFTER. Frontend developer and UI/UX designer based in Benin: editorial interfaces, digital products and bespoke experiences.",
+        "Portfolio of Rosaire Kakpo, THE KRAFTER: frontend developer, UI/UX designer and tech content creator based in Benin. Editorial interfaces, digital products, plus a track record in communities and hackathons.",
     },
     about: {
       title: "About · Rosaire Kakpo · THE KRAFTER",
       description:
-        "The path, philosophy and design × code approach of Rosaire Kakpo, frontend developer and UI/UX designer based in Cotonou, Benin.",
+        "Education, communities and hackathons: Rosaire Kakpo’s two academic tracks in their second year, The InnerBuild, Excellence Team, Lynus Labo, MIABE, Arduino Days, the Cursor Hackathon and the Epitech immersive pool.",
     },
     services: {
       title: "Services · THE KRAFTER",
@@ -656,7 +718,7 @@ export const en: typeof fr = {
     projects: {
       title: "Projects · THE KRAFTER",
       description:
-        "Selected work: SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain and the Synnova portfolio.",
+        "THE KRAFTER’s projects: SkillBridge, Campusly, Blue Inova and the documented case studies, then Aura, Contravo, Gentube, Bendjo, Waaloge and Ever After Events, each with its real status.",
     },
     skills: {
       title: "Skills · THE KRAFTER",
@@ -764,7 +826,7 @@ export const en: typeof fr = {
       kicker: "Selected work",
       title: "Projects that hold up",
       intro:
-        "Three recent projects across a student product, a talent platform and a brand universe. Each case study documents context, design decisions and the code that shipped.",
+        "A short selection, backed by complete case studies. The rest of the work, including projects in progress and collaborations, lives on the Projects page.",
       meta: "2024 / 2026",
       drumRole: "Project carousel",
       prev: "Previous project",
@@ -812,7 +874,7 @@ export const en: typeof fr = {
       hint: "Keep scrolling",
     },
     services: {
-      index: "03",
+      index: "07",
       kicker: "Services",
       title: "What I do",
       intro:
@@ -820,7 +882,7 @@ export const en: typeof fr = {
       cta: "See services in detail",
     },
     process: {
-      index: "04",
+      index: "08",
       kicker: "Method",
       title: "How I work",
       intro:
@@ -885,6 +947,20 @@ export const en: typeof fr = {
       ],
       signatureLine: "Designed in Benin. Built for the digital world.",
     },
+    journey: {
+      index: "06",
+      kicker: "Background & community",
+      title: "What built me",
+      intro:
+        "Two ongoing courses, three communities, four field experiences. What I learn away from the code shapes the way I design.",
+      cta: "The full background",
+      stats: [
+        { value: "02", label: "Academic paths", hint: "Les Cours Sonou · FLLAC" },
+        { value: "03", label: "Communities", hint: "InnerBuild · Excellence Team · Lynus Labo" },
+        { value: "04", label: "Hackathons & immersions", hint: "Competitions · events · immersions" },
+      ],
+      resultsLabel: "The InnerBuild, two seasons",
+    },
     blog: {
       index: "07",
       kicker: "Journal",
@@ -906,20 +982,61 @@ export const en: typeof fr = {
     kicker: "About",
     title: "A digital craftsman",
     intro:
-      "Frontend developer and UI/UX designer. I design visual systems and build them myself, from the first sketch to the last commit.",
+      "Frontend developer, UI/UX designer and tech content creator based in Benin. I design visual systems and build them myself, from the first sketch to the last commit.",
     portraitCaption: "Personal studio, Cotonou, Benin",
+    meta: {
+      discipline: "Discipline",
+      disciplineValue: "Frontend × UI/UX × Content",
+      study: "Education",
+      studyValue: "Two tracks, year 2",
+    },
     identity: {
       title: "Identity",
       rows: [
         { label: "Name", value: "Rosaire Kakpo" },
         { label: "Brand", value: "THE KRAFTER" },
-        { label: "Role", value: "Frontend Developer × UI/UX Designer" },
+        { label: "Role", value: "Frontend Developer × UI/UX Designer × Tech Content Creator" },
         { label: "Based in", value: "Cotonou, Benin" },
         { label: "Signature", value: "Create • Inspire • Impact" },
       ],
     },
+    academic: {
+      index: "02",
+      kicker: "Education",
+      title: "Two paths, in parallel",
+      note: "Both are ongoing. I publish no graduation date and no distinction.",
+      intro:
+        "I am moving on two academic fronts at once, both in their second year. One feeds the method, the other feeds the language I work in every day.",
+      levelLabel: "Level",
+      programmeLabel: "Track",
+    },
+    communities: {
+      index: "03",
+      kicker: "Communities & engagement",
+      title: "Where I learn as a team",
+      intro:
+        "Three communities, three ways to improve. These are field commitments, not CV lines.",
+      roleLabel: "Role",
+      resultsLabel: "Results",
+      flagshipLabel: "Flagship community",
+      resultNote: "A result earned as a community, distinct from hackathons.",
+    },
+    experiences: {
+      index: "04",
+      kicker: "Hackathons & experiences",
+      title: "On the ground",
+      intro:
+        "Competitions, events and immersions. I keep the three apart on purpose: a ranking and a discovery day are not the same thing.",
+      kinds: {
+        competition: "Competition",
+        event: "Event",
+        immersion: "Immersion",
+      },
+      placementLabel: "Ranking",
+      teamNote: "Team result",
+    },
     philosophy: {
-      index: "01",
+      index: "05",
       kicker: "Philosophy",
       title: "Three convictions",
       items: [
@@ -938,7 +1055,7 @@ export const en: typeof fr = {
       ],
     },
     path: {
-      index: "02",
+      index: "06",
       kicker: "Path",
       title: "How I got here",
       note: "Thematic chapters: I do not publish dates I cannot confirm.",
@@ -966,7 +1083,7 @@ export const en: typeof fr = {
       ],
     },
     approach: {
-      index: "03",
+      index: "09",
       kicker: "Approach",
       title: "Design and development, one gesture",
       text: "I work in short loops: a design intention, a prototype, a component, a test on a real device. Moving back and forth between Figma and the code editor is deliberate: that is where the right details appear: a spacing, an animation speed, a state colour.",
@@ -1050,7 +1167,7 @@ export const en: typeof fr = {
     kicker: "Projects",
     title: "Work",
     intro:
-      "A selection of projects designed and built by THE KRAFTER. Each case study covers context, design decisions and technical construction, no invented numbers.",
+      "Projects designed and built by THE KRAFTER. The ones with a case study open in full; the others stay honest listing cards until their documentation is ready.",
     filterLabel: "Filter by nature",
     all: "All",
     roles: {
@@ -1059,6 +1176,13 @@ export const en: typeof fr = {
       designOnly: "Art direction",
     },
     emptyImage: "Visual not published",
+    statuses: {
+      completed: "Completed",
+      "in-progress": "In progress",
+      experimental: "Experimental",
+      collaborative: "Collaborative",
+      documenting: "Being documented",
+    },
     caseStudy: {
       overview: "Overview",
       context: "Context",

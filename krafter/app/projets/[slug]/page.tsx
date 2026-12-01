@@ -9,8 +9,12 @@ import { SITE_URL, breadcrumb, pageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+/**
+ * Only projects with a real case study get a route: a card without documentation
+ * stays a card, it never opens an empty page.
+ */
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.filter((project) => project.caseStudy).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -41,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  if (!project || !project.caseStudy) notFound();
 
   const url = `${SITE_URL}/projets/${project.slug}`;
   const image =
@@ -55,6 +59,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
     headline: `${project.title} · ${project.tagline.fr}`,
     description: project.summary.fr,
     url,
+    ...(project.collaborative
+      ? {
+          contributor: {
+            "@type": "Organization",
+            name: "TeamKiller",
+          },
+        }
+      : {}),
     image,
     dateCreated: project.year,
     inLanguage: "fr",

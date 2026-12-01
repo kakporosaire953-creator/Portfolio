@@ -9,6 +9,7 @@ import { ContactBand } from "@/components/sections/ContactBand";
 import { ArrowRight } from "@/components/navigation/Glyphs";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/utils/asset";
+import { academicPaths, communities, experiences, placeLabel } from "@/data/journey";
 
 export function AboutView() {
   const { t, locale } = useLocale();
@@ -25,8 +26,8 @@ export function AboutView() {
         }
         lede={t.about.intro}
         meta={[
-          { label: profile.role[locale].split(" × ")[0], value: "Design" },
-          { label: profile.role[locale].split(" × ")[1] ?? "Code", value: "Développement" },
+          { label: t.about.meta.discipline, value: t.about.meta.disciplineValue },
+          { label: t.about.meta.study, value: t.about.meta.studyValue },
           { label: t.contact.locationLabel, value: `${profile.city}, ${profile.country[locale]}` },
         ]}
       />
@@ -69,6 +70,152 @@ export function AboutView() {
               </dl>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FORMATION ------------------------------------------------------- */}
+      <section className="section-tight" aria-labelledby="about-academic-title">
+        <div className="shell">
+          <SectionHead
+            index={t.about.academic.index}
+            kicker={t.about.academic.kicker}
+            meta={<span className="meta">{t.about.academic.note}</span>}
+          >
+            <h2 className="title-2" id="about-academic-title">
+              {t.about.academic.title}
+            </h2>
+          </SectionHead>
+
+          <p className="lede about-section__intro" data-reveal>
+            {t.about.academic.intro}
+          </p>
+
+          <ol className="academic-track" data-reveal-stagger>
+            {academicPaths.map((path, index) => (
+              <li className="academic-node" key={path.id} data-reveal-item>
+                <span className="academic-node__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="academic-node__body">
+                  <h3 className="academic-node__institution">{path.institution}</h3>
+                  <dl className="academic-node__facts">
+                    <div>
+                      <dt>{t.about.academic.programmeLabel}</dt>
+                      <dd>{path.programme[locale]}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.about.academic.levelLabel}</dt>
+                      <dd>{path.level[locale]}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* COMMUNAUTÉS ----------------------------------------------------- */}
+      <section className="section" aria-labelledby="about-communities-title">
+        <div className="shell">
+          <SectionHead
+            index={t.about.communities.index}
+            kicker={t.about.communities.kicker}
+            meta={<span className="meta">{t.about.communities.resultNote}</span>}
+          >
+            <h2 className="title-2" id="about-communities-title">
+              {t.about.communities.title}
+            </h2>
+          </SectionHead>
+
+          <p className="lede about-section__intro" data-reveal>
+            {t.about.communities.intro}
+          </p>
+
+          <div className="community-grid" data-reveal-stagger>
+            {communities.map((community) => (
+              <article
+                className={community.featured ? "community-card is-featured" : "community-card"}
+                key={community.id}
+                data-reveal-item
+              >
+                <header className="community-card__head">
+                  <h3 className="community-card__name">{community.name}</h3>
+                  <span className="community-card__role">{community.role[locale]}</span>
+                  {community.featured ? (
+                    <span className="community-card__flag">{t.about.communities.flagshipLabel}</span>
+                  ) : null}
+                </header>
+                <p className="community-card__text">{community.summary[locale]}</p>
+
+                {community.results.length > 0 ? (
+                  <div className="community-card__results">
+                    <span className="meta">{t.about.communities.resultsLabel}</span>
+                    <ol className="podium">
+                      {community.results.map((result) => (
+                        <li className="podium__item" key={result.place}>
+                          <span className="podium__place" aria-hidden="true">
+                            {result.place}
+                          </span>
+                          <span className="podium__body">
+                            <span className="podium__label">{result.label[locale]}</span>
+                            <span className="podium__note">{placeLabel(result.place, locale)}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HACKATHONS & EXPÉRIENCES ----------------------------------------- */}
+      <section className="section-tight" aria-labelledby="about-experiences-title">
+        <div className="shell">
+          <SectionHead
+            index={t.about.experiences.index}
+            kicker={t.about.experiences.kicker}
+            meta={<span className="meta">{t.about.experiences.teamNote}</span>}
+          >
+            <h2 className="title-2" id="about-experiences-title">
+              {t.about.experiences.title}
+            </h2>
+          </SectionHead>
+
+          <p className="lede about-section__intro" data-reveal>
+            {t.about.experiences.intro}
+          </p>
+
+          <ul className="experience-list" data-reveal-stagger>
+            {experiences.map((experience) => (
+              <li
+                className={`experience-row experience-row--${experience.kind}`}
+                key={experience.id}
+                data-reveal-item
+              >
+                <span className="experience-row__kind">
+                  <span className="experience-row__dot" aria-hidden="true" />
+                  {t.about.experiences.kinds[experience.kind]}
+                </span>
+                <h3 className="experience-row__name">
+                  {experience.name}
+                  {experience.year ? <span className="experience-row__year">{experience.year}</span> : null}
+                </h3>
+                <p className="experience-row__detail">{experience.detail[locale]}</p>
+                {experience.placement ? (
+                  <span className="experience-row__placement">
+                    <span className="meta">{t.about.experiences.placementLabel}</span>
+                    {experience.placement[locale]}
+                  </span>
+                ) : (
+                  <span className="experience-row__placement is-empty" aria-hidden="true" />
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

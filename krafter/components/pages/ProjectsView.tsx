@@ -7,7 +7,7 @@ import { ProjectFlipLink } from "@/components/motion/ProjectFlipLink";
 import { ProjectCover, projectCoverSrc } from "@/components/projects/ProjectCover";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { ArrowRight } from "@/components/navigation/Glyphs";
-import { projects, type ProjectCategory } from "@/data/projects";
+import { catalogue, projects, type ProjectCategory } from "@/data/projects";
 
 type Filter =
   | { group: "root"; id: "all" }
@@ -24,12 +24,12 @@ export function ProjectsView() {
   const { t, locale } = useLocale();
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
 
-  const visible = filter === "all" ? projects : projects.filter((project) => project.category === filter);
+  const visible = filter === "all" ? catalogue : catalogue.filter((project) => project.category === filter);
 
   // Only offer filters that can actually return something: a dead filter is a
   // dead button. Derived from the published set, never hard-coded.
   const availableFilters = FILTERS.filter(
-    (item) => item.group === "root" || projects.some((project) => project.category === item.id),
+    (item) => item.group === "root" || catalogue.some((project) => project.category === item.id),
   );
 
   return (
@@ -45,7 +45,7 @@ export function ProjectsView() {
         }
         lede={t.projects.intro}
         meta={[
-          { label: t.projects.kicker, value: `${projects.length}` },
+          { label: t.projects.kicker, value: `${catalogue.length}` },
           { label: t.projects.caseStudy.year, value: "2024 / 2026" },
           { label: t.contact.locationLabel, value: "Cotonou, Bénin" },
         ]}
@@ -67,47 +67,26 @@ export function ProjectsView() {
             ))}
           </div>
           <span className="projects-count">
-            {String(visible.length).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            {String(visible.length).padStart(2, "0")} / {String(catalogue.length).padStart(2, "0")}
           </span>
         </div>
 
         <div className="projects-grid" data-reveal-stagger>
           {visible.map((project) => (
-            <article className="project-card liquid" key={project.slug} data-reveal-item data-glass>
-              <ProjectFlipLink
-                href={`/projets/${project.slug}`}
-                slug={project.slug}
-                imageSrc={projectCoverSrc(project)}
-                className="project-card__cover"
-                ariaLabel={`${project.title} · ${t.common.viewCase}`}
-                cursorLabel={t.common.cursorView}
-              >
-                <ProjectCover project={project} />
-                <span className="project-card__index">{project.index}</span>
-                <span className="sr-only">{project.title}</span>
-              </ProjectFlipLink>
-
-              <div>
-                <div className="project-card__info">
-                  <h2 className="project-card__title">{project.title}</h2>
-                  <span className="project-card__year">{project.year}</span>
-                </div>
-                <p className="project-card__tagline">{project.tagline[locale]}</p>
-                <div className="project-card__foot">
-                  <div className="project-card__stack">
-                    {project.stack.slice(0, 4).map((tech) => (
-                      <span className="tag" key={tech}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="project-card__cta">
-                    {t.common.viewCase}
-                    <ArrowRight size={12} />
-                  </span>
-                </div>
-              </div>
-            </article>
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              title={project.title}
+              index={project.index}
+              year={project.year}
+              tagline={project.tagline[locale]}
+              statusLabel={project.status ? t.projects.statuses[project.status] : null}
+              stack={project.stack}
+              hasCaseStudy={Boolean(project.caseStudy)}
+              caseLabel={t.common.viewCase}
+              documentingLabel={t.projects.statuses.documenting}
+              cursorLabel={t.common.cursorView}
+            />
           ))}
         </div>
 
@@ -115,5 +94,87 @@ export function ProjectsView() {
 
       <ContactBand />
     </>
+  );
+}
+
+/**
+ * One card. Projects with a real case study link to it; the others stay as
+ * honest listing cards, so no card ever opens an empty page.
+ */
+function ProjectCard({
+  project,
+  title,
+  index,
+  year,
+  tagline,
+  statusLabel,
+  stack,
+  hasCaseStudy,
+  caseLabel,
+  documentingLabel,
+  cursorLabel,
+}: {
+  project: (typeof catalogue)[number];
+  title: string;
+  index: string;
+  year: string;
+  tagline: string;
+  statusLabel: string | null;
+  stack: string[];
+  hasCaseStudy: boolean;
+  caseLabel: string;
+  documentingLabel: string;
+  cursorLabel: string;
+}) {
+  const cover = <ProjectCover project={project} />;
+
+  return (
+    <article className="project-card liquid" data-reveal-item data-glass>
+      {hasCaseStudy ? (
+        <ProjectFlipLink
+          href={`/projets/${project.slug}`}
+          slug={project.slug}
+          imageSrc={projectCoverSrc(project)}
+          className="project-card__cover"
+          ariaLabel={`${title} · ${caseLabel}`}
+          cursorLabel={cursorLabel}
+        >
+          {cover}
+          <span className="project-card__index">{index}</span>
+          <span className="sr-only">{title}</span>
+        </ProjectFlipLink>
+      ) : (
+        <div className="project-card__cover is-plate">
+          {cover}
+          <span className="project-card__index">{index}</span>
+          {(statusLabel ?? documentingLabel) && (
+            <span className="project-card__status">{statusLabel ?? documentingLabel}</span>
+          )}
+        </div>
+      )}
+
+      <div>
+        <div className="project-card__info">
+          <h2 className="project-card__title">{title}</h2>
+          <span className="project-card__year">{year}</span>
+        </div>
+        <p className="project-card__tagline">{tagline}</p>
+        <div className="project-card__foot">
+          <div className="project-card__stack">
+            {stack.slice(0, 4).map((tech) => (
+              <span className="tag" key={tech}>
+                {tech}
+              </span>
+            ))}
+          </div>
+          {hasCaseStudy ? (
+            <span className="project-card__cta">
+              {caseLabel}
+              <ArrowRight size={12} />
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </article>
   );
 }

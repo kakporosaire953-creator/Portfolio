@@ -20,7 +20,15 @@ export type Project = {
   cover: ProjectCover;
   /** Real, verified links only. Empty means nothing is published. */
   links: { live?: string; repo?: string };
-  caseStudy: {
+  /**
+   * Publication state. Only set when it is actually known: a project with no
+   * status renders no badge at all rather than a guess.
+   */
+  status?: ProjectStatus;
+  /** True when the work was shipped with other people. */
+  collaborative?: boolean;
+  /** Present only when there is a full, documented case study behind it. */
+  caseStudy?: {
     overview: Localized;
     context: Localized;
     challenge: Localized;
@@ -35,6 +43,12 @@ export type Project = {
     note?: Localized;
   };
 };
+
+/**
+ * "documenting" is the honest default for the projects Rosaire listed but has
+ * no screenshots, links or case study for yet.
+ */
+export type ProjectStatus = "completed" | "in-progress" | "experimental" | "collaborative" | "documenting";
 
 /**
  * Every real project documented so far, taken from the previous portfolio.
@@ -443,11 +457,150 @@ const allProjects: Project[] = [
 ];
 
 /** Case studies approved for publication by Rosaire. */
-export const PUBLISHED_SLUGS = ["skillbridge", "campusly", "blue-inova"] as const;
+export const PUBLISHED_SLUGS = [
+  "skillbridge",
+  "campusly",
+  "blue-inova",
+  "apple-confidence",
+  "tontine-chain",
+  "portfolio-synnova",
+] as const;
 
+/**
+ * PROJECTS THE OWNER LISTED WITHOUT DOCUMENTATION.
+ *
+ * Rosaire gave the names, nothing else: no screenshots, no links, no stack
+ * confirmations. Rather than invent a stack or a screenshot, each one ships as
+ * an honest card: name, what it is, and a status that says it is still being
+ * documented. A graphic cover is used on purpose: these are typographic plates,
+ * never fake product screenshots.
+ */
+const listedProjects: Project[] = [
+  {
+    slug: "aura",
+    index: "07",
+    title: "Aura",
+    tagline: { fr: "Projet personnel.", en: "Personal project." },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "À préciser", en: "To be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
+      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+    },
+    cover: { kind: "graphic", tone: "orange", label: "AURA" },
+    links: {},
+    status: "documenting",
+  },
+  {
+    slug: "contravo",
+    index: "08",
+    title: "Contravo",
+    tagline: { fr: "Projet personnel.", en: "Personal project." },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "À préciser", en: "To be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
+      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+    },
+    cover: { kind: "graphic", tone: "navy", label: "CONTRAVO" },
+    links: {},
+    status: "documenting",
+  },
+  {
+    slug: "gentube",
+    index: "09",
+    title: "Gentube",
+    tagline: { fr: "Projet personnel.", en: "Personal project." },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "À préciser", en: "To be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
+      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+    },
+    cover: { kind: "graphic", tone: "blue", label: "GENTUBE" },
+    links: {},
+    status: "documenting",
+  },
+  {
+    slug: "bendjo",
+    index: "10",
+    title: "Bendjo",
+    tagline: { fr: "Projet personnel.", en: "Personal project." },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "À préciser", en: "To be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
+      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+    },
+    cover: { kind: "graphic", tone: "orange", label: "BENDJO" },
+    links: {},
+    status: "documenting",
+  },
+  {
+    slug: "waaloge",
+    index: "11",
+    title: "Waaloge",
+    tagline: { fr: "Projet personnel.", en: "Personal project." },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "À préciser", en: "To be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
+      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+    },
+    cover: { kind: "graphic", tone: "navy", label: "WAALOGE" },
+    links: {},
+    status: "documenting",
+  },
+  {
+    slug: "ever-after-events",
+    index: "12",
+    title: "Ever After Events",
+    tagline: {
+      fr: "Projet collaboratif avec TeamKiller.",
+      en: "Collaborative project with TeamKiller.",
+    },
+    year: "2026",
+    category: "design-code",
+    featured: false,
+    role: { fr: "Contribution à préciser", en: "Contribution to be confirmed" },
+    stack: [],
+    summary: {
+      fr: "Travail mené en collaboration avec TeamKiller. Ma contribution exacte reste à documenter : elle sera publiée telle quelle, sans l’élargir.",
+      en: "Work carried out in collaboration with TeamKiller. My exact contribution still has to be documented: it will be published as it is, without enlarging it.",
+    },
+    cover: { kind: "graphic", tone: "blue", label: "EVER AFTER / TEAMKILLER" },
+    links: {},
+    status: "collaborative",
+    collaborative: true,
+  },
+];
+
+/** Documented projects, the ones that own a real case study. */
 export const projects: Project[] = allProjects.filter((project) =>
   (PUBLISHED_SLUGS as readonly string[]).includes(project.slug),
 );
+
+/**
+ * Everything shown on /projets: the documented case studies first, then the
+ * listed projects that only have verified basics. Cards without a case study
+ * link nowhere instead of opening an empty page.
+ */
+export const catalogue: Project[] = [...projects, ...listedProjects];
 
 /** Archived entries: real, but not part of the approved publication set. */
 export const archivedProjects: Project[] = allProjects.filter(
@@ -457,6 +610,10 @@ export const archivedProjects: Project[] = allProjects.filter(
 export const featuredProjects = projects.filter((project) => project.featured);
 
 export function getProject(slug: string): Project | undefined {
+  return catalogue.find((project) => project.slug === slug);
+}
+
+export function getDocumentedProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 

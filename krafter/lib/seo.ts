@@ -108,7 +108,7 @@ export function siteGraph() {
         alternateName: SITE_NAME,
         url: SITE_URL,
         image: `${SITE_URL}/images/portrait-hero.jpg`,
-        jobTitle: "Frontend developer & UI/UX designer",
+        jobTitle: "Frontend developer, UI/UX designer & tech content creator",
         email: `mailto:${profile.email}`,
         sameAs: [profile.github],
         address: {
@@ -119,6 +119,7 @@ export function siteGraph() {
         knowsAbout: [
           "Frontend development",
           "UI/UX design",
+          "Tech content creation",
           "React",
           "Next.js",
           "TypeScript",
