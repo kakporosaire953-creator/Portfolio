@@ -101,10 +101,12 @@ export const metadata: Metadata = {
   // Stated once, in <head>, for crawlers that read it rather than infer it.
   other: {
     "content-language": "fr, en",
-    // Proof of ownership for Google Search Console, URL-prefix property.
-    // Delete this line once the property is verified by another method, or
-    // Google will lose the proof and ask for it again.
-    "google-site-verification": GOOGLE_SITE_VERIFICATION,
+  },
+  // Ownership proof for Google Search Console, URL-prefix property. Next emits
+  // exactly one <meta name="google-site-verification"> from this field, on every
+  // page; removing it would make Google ask for the proof again.
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
   },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false },
