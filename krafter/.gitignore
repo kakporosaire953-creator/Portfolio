@@ -10,3 +10,6 @@ build/
 next-env.d.ts
 tsconfig.tsbuildinfo
 .api-parked/
+
+# Scratch space of the frame generator (the frames themselves are committed)
+.sequence-tmp/

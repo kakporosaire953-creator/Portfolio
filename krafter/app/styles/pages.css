@@ -1545,10 +1545,42 @@
   padding-block: var(--space-section);
   overflow: hidden;
   border-top: 1px solid var(--line);
+  isolation: isolate;
+}
+
+/* The closing volume: the portal sequence's rounded orange mass, returning as a
+   surface the closing question rises into. It is painted, so it costs nothing,
+   and it sits under everything. The radius is animated, never removed. */
+.contact-band__volume {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: -34%;
+  width: min(118%, 1560px);
+  aspect-ratio: 1 / 0.72;
+  transform: translateX(-50%);
+  border-radius: 36%;
+  background:
+    radial-gradient(58% 52% at 34% 22%, rgb(255 141 44 / 0.95), transparent 68%),
+    radial-gradient(62% 58% at 72% 66%, rgb(206 79 0 / 0.9), transparent 70%),
+    linear-gradient(160deg, #ff7a18 0%, #ff6a00 42%, #d85500 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.contact-band__line {
+  display: block;
+  overflow: hidden;
+}
+
+.contact-band__line > span {
+  display: block;
 }
 
 .contact-band__geometry {
   position: absolute;
+  mix-blend-mode: multiply;
+  opacity: 0.3;
   inset: -20% -10% auto auto;
   width: 60%;
   height: 140%;
@@ -1574,12 +1606,26 @@
   display: grid;
 }
 
+/* On the orange volume the emphasised half cannot be orange too: it steps
+   down to the deep navy of the brand. */
 .contact-band__title em {
   font-family: var(--font-sans);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.03em;
-  color: var(--orange);
+  color: var(--navy);
+}
+
+/* The button sits on the volume now, so the orange fill would vanish into it.
+   Navy on orange is the one pairing that stays loud, and it measures 6.1:1. */
+.contact-band .btn--orange {
+  --btn-bg: var(--navy);
+  --btn-fg: var(--paper);
+  box-shadow: 0 16px 34px -20px rgb(8 26 43 / 0.6);
+}
+
+.contact-band .btn--orange:hover {
+  box-shadow: 0 22px 44px -20px rgb(8 26 43 / 0.66);
 }
 
 .contact-band__aside {
@@ -1591,13 +1637,14 @@
 
 .contact-band__text {
   max-width: 26rem;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--navy) 82%, transparent);
   line-height: 1.65;
   font-size: 0.98rem;
 }
 
 .contact-band__mail {
   display: inline-flex;
+  color: var(--navy);
   align-items: center;
   gap: 0.45rem;
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
@@ -1606,12 +1653,31 @@
 }
 
 .contact-band__mail:hover {
-  color: var(--orange);
+  color: var(--paper);
 }
 
+[data-theme="dark"] .contact-band__text {
+  color: rgb(8 26 43 / 0.78);
+}
+
+/* Phone: the volume becomes a band across the bottom instead of a mass, and
+   the copy sits above it. */
 @media (max-width: 860px) {
   .contact-band__inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-band__volume {
+    bottom: -22%;
+    width: 190%;
+    aspect-ratio: 1 / 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-band__volume {
+    transform: translateX(-50%);
+    border-radius: 14%;
   }
 }
 
@@ -1785,13 +1851,23 @@
   grid-column: span 7;
 }
 
+/* The cover is the site's rounded aperture: every project image sits inside
+   the same soft-cornered window, which is what makes the grid read as a
+   sequence of openings rather than as a set of cards. */
 .project-card__cover {
   position: relative;
   display: block;
   overflow: hidden;
+  border-radius: 16px;
   border: 1px solid var(--line);
   aspect-ratio: 16 / 10;
   background: var(--paper-deep);
+  clip-path: inset(0 round 16px);
+}
+
+/* The index sits on the image: one small plate, never a pill. */
+.project-card__index {
+  border-radius: 3px;
 }
 
 .project-card__cover img {
@@ -3341,338 +3417,6 @@
 
 /* Hero domains line */
 
-
-/* --------------------------------------------------------------------------
-   KRAFTER / TURNTABLE
-   The case studies on an invisible cylinder. The plate in front is the one you
-   read; the others turn away into depth. No pin, no scroll hijack, no spinner.
-   -------------------------------------------------------------------------- */
-
-.drum {
-  position: relative;
-  padding-block: clamp(2.8rem, 6vw, 5.4rem) clamp(2rem, 4vw, 3.2rem);
-  overflow: clip;
-}
-
-.drum__viewport {
-  position: relative;
-  margin-top: clamp(1.4rem, 3vw, 2.6rem);
-  padding-block: clamp(1rem, 2vw, 2rem);
-  perspective: 1500px;
-  perspective-origin: 50% 45%;
-  cursor: grab;
-  touch-action: pan-y;
-  outline: none;
-  /* Plates fade at the edges of the stage, not at the edge of the page. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.drum__viewport[data-dragging="true"] {
-  cursor: grabbing;
-}
-
-.drum__viewport:focus-visible {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--orange) 45%, transparent);
-  border-radius: 12px;
-}
-
-.drum__stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(340px, 46vw, 520px);
-  transform-style: preserve-3d;
-}
-
-.drum__plate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(280px, 34vw, 420px);
-  /* The JS transform string carries translate(-50%, -50%) first. */
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  transition: opacity 420ms var(--ease-out-expo);
-}
-
-/* The turntable plate: a screenshot and its caption, no pane around them. The
-   depth of the carousel is already the effect; a glass card on top of it was
-   one surface too many. */
-.drum__card {
-  display: grid;
-  overflow: hidden;
-  background: transparent;
-  transition: transform 620ms var(--ease-out-expo);
-}
-
-.drum__plate[data-front="true"] {
-  z-index: 120;
-}
-
-.drum__plate[data-front="true"] .drum__card:hover,
-.drum__plate[data-front="true"] .drum__card:focus-visible {
-  transform: translateY(-5px);
-}
-
-.drum__media {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.drum__media img,
-.drum__media .graphic-cover {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1200ms var(--ease-out-expo);
-}
-
-.drum__card:hover .drum__media img,
-.drum__card:hover .drum__media .graphic-cover {
-  transform: scale(1.04);
-}
-
-.drum__index {
-  position: absolute;
-  top: 0.7rem;
-  left: 0.7rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.1rem;
-  height: 1.55rem;
-  padding-inline: 0.45rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-}
-
-/* Only the plate in front is readable copy. The others are depth, not text:
-   fading the whole card left ghost words overlapping the front one. */
-.drum__plate[data-front="false"] .drum__caption {
-  /* Turned away plates are covers, not empty placards. */
-  opacity: 0;
-  max-height: 0;
-  padding-block: 0;
-  overflow: hidden;
-}
-
-.drum__plate[data-front="false"] .drum__card {
-  filter: saturate(0.9);
-}
-
-.drum__caption {
-  display: grid;
-  gap: 0.4rem;
-  overflow: hidden;
-  transition:
-    opacity 320ms var(--ease-out-expo),
-    max-height 520ms var(--ease-out-expo),
-    padding 520ms var(--ease-out-expo);
-  padding: clamp(0.85rem, 1.3vw, 1.15rem) clamp(0.95rem, 1.5vw, 1.25rem)
-    clamp(0.9rem, 1.4vw, 1.15rem);
-}
-
-.drum__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.drum__title {
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.drum__year {
-  color: var(--ink-mute);
-}
-
-.drum__tagline {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-.drum__stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.9rem;
-  margin-top: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-}
-
-.drum__case {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  transition: color 280ms var(--ease-out-expo), gap 280ms var(--ease-out-expo);
-}
-
-.drum__card:hover .drum__case,
-.drum__card:focus-visible .drum__case {
-  color: var(--orange);
-  gap: 0.6rem;
-}
-
-/* --- controls ------------------------------------------------------------ */
-
-.drum__controls {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.4rem);
-  margin-top: clamp(1.2rem, 2.6vw, 2.2rem);
-  flex-wrap: wrap;
-}
-
-.drum__nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.drum__arrow {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color 260ms var(--ease-out-expo), background-color 260ms var(--ease-out-expo),
-    color 260ms var(--ease-out-expo);
-}
-
-.drum__arrow:hover,
-.drum__arrow:focus-visible {
-  border-color: var(--orange);
-  color: var(--orange);
-  background: color-mix(in srgb, var(--orange) 6%, transparent);
-}
-
-.drum__arrow-icon--prev {
-  transform: rotate(180deg);
-}
-
-.drum__counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--ink);
-  min-width: 4.5ch;
-  justify-content: center;
-}
-
-.drum__counter-sep {
-  color: var(--ink-mute);
-}
-
-.drum__rail {
-  position: relative;
-  flex: 1 1 120px;
-  height: 1px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.drum__rail-fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--brand-blue), var(--orange));
-  transition: transform 620ms var(--ease-out-expo);
-}
-
-.drum__all {
-  margin-left: auto;
-}
-
-.drum__hint {
-  color: var(--ink-mute);
-  flex: 1 1 auto;
-}
-
-.drum__controls.is-still {
-  justify-content: space-between;
-}
-
-/* --- reduced motion / no 3D: a plain reel with snap points ---------------- */
-
-.drum__viewport.is-still {
-  cursor: default;
-  perspective: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-}
-
-.drum__viewport.is-still .drum__stage {
-  display: flex;
-  gap: clamp(0.8rem, 2vw, 1.4rem);
-  height: auto;
-  padding-inline: var(--gutter);
-  transform-style: flat;
-}
-
-.drum__viewport.is-still .drum__plate {
-  position: relative;
-  top: auto;
-  left: auto;
-  margin: 0;
-  flex: 0 0 auto;
-  width: min(78vw, 380px);
-  opacity: 1 !important;
-  transform: none !important;
-  scroll-snap-align: center;
-}
-
-@media (max-width: 900px) {
-  .drum__stage {
-    height: clamp(320px, 62vw, 440px);
-  }
-
-  .drum__plate {
-    width: min(78vw, 340px);
-  }
-
-  .drum__controls {
-    justify-content: space-between;
-  }
-
-  .drum__rail {
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .drum__all {
-    margin-left: 0;
-  }
-}
-
 /* ==========================================================================
    PARCOURS — Formation, communautés, expériences (page À propos)
    Editorial chronology, no generic vertical timeline template: the nodes are
@@ -4516,5 +4260,341 @@
 @media (max-width: 899px) {
   .related-links {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PORTAL — the homepage's cinematic transition
+   --------------------------------------------------------------------------
+   One pinned passage on desktop. The sequence inside it is the only image
+   sequence on the site (see scripts/build-portal-frames.mjs), and the mask
+   around it keeps its rounded corners from first frame to last: the shape is
+   part of the composition, not an effect that resolves into a rectangle.
+   -------------------------------------------------------------------------- */
+
+.portal {
+  position: relative;
+  background: var(--paper);
+}
+
+.portal__track {
+  position: relative;
+}
+
+/* The element that gets pinned. Its own height is the viewport, so the pin has
+   nothing to measure after the first paint. */
+/* The stage is the composition: the aperture (visual) behind, the copy in
+   front of it. Only the aperture is ever clipped, so a headline can never be
+   cut in half by the mask's own animation. */
+.portal__stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  background: #081a2b;
+  color: #f5f2ea;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.portal__aperture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* The rounded window the sequence opens inside. */
+  clip-path: inset(9% 15% 9% 15% round 46px);
+}
+
+.portal__sequence {
+  position: absolute;
+  inset: 0;
+}
+
+.frame-sequence {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The sequence is 16:10; the aperture is the viewport. "cover" is the honest
+   fit here: the frame is a background, and the copy sits on top of it. */
+.frame-sequence__poster,
+.frame-sequence__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.frame-sequence__canvas {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out-expo);
+}
+
+.frame-sequence__canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* A soft floor under the copy, so the type is never asked to survive on its
+   own against an unknown frame. It is a gradient, not a panel. */
+.portal__stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  z-index: 1;
+  background: linear-gradient(to top, rgb(8 26 43 / 0.8) 0%, rgb(8 26 43 / 0.44) 42%, transparent 100%);
+  pointer-events: none;
+}
+
+.portal__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+  justify-items: start;
+}
+
+.portal__index {
+  color: rgb(245 242 234 / 0.72);
+}
+
+.portal__title {
+  font-size: var(--step-1);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-transform: none;
+  max-width: 22ch;
+}
+
+.portal__line {
+  display: block;
+  overflow: hidden;
+}
+
+.portal__line > span {
+  display: block;
+  will-change: transform;
+}
+
+.portal__line--em > span {
+  color: var(--orange);
+  font-weight: 400;
+  letter-spacing: -0.038em;
+}
+
+.portal__lede {
+  max-width: 34rem;
+  color: rgb(245 242 234 / 0.82);
+  font-size: clamp(0.98rem, 1.05vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.portal__foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(1.2rem, 3vw, 3rem);
+  width: 100%;
+  flex-wrap: wrap;
+  margin-top: clamp(0.4rem, 1.4vw, 1.2rem);
+}
+
+/* The three case studies, as one open list. No cards: a rule, a number, a
+   name, a sentence, an arrow. */
+.portal__links {
+  display: grid;
+  gap: 0;
+  flex: 1 1 34rem;
+  max-width: 44rem;
+  border-top: 1px solid rgb(245 242 234 / 0.22);
+}
+
+.portal__link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 0.9fr) minmax(0, 1.1fr) auto;
+  align-items: baseline;
+  gap: clamp(0.7rem, 1.6vw, 1.6rem);
+  padding: clamp(0.7rem, 1.2vw, 0.95rem) 0;
+  border-bottom: 1px solid rgb(245 242 234 / 0.22);
+  transition: color 320ms var(--ease-out-expo), padding-inline 420ms var(--ease-out-expo);
+}
+
+.portal__link:hover,
+.portal__link:focus-visible {
+  color: var(--orange);
+  padding-inline: 0.5rem 0;
+}
+
+.portal__link-index {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgb(245 242 234 / 0.6);
+}
+
+.portal__link-title {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.portal__link-tagline {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgb(245 242 234 / 0.72);
+}
+
+.portal__link:hover .portal__link-tagline,
+.portal__link:focus-visible .portal__link-tagline {
+  color: rgb(245 242 234 / 0.86);
+}
+
+.portal__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgb(245 242 234 / 0.4);
+}
+
+.portal__all:hover {
+  color: var(--orange);
+}
+
+/* The static composition: the whole section on phones, and the readable twin
+   of the pinned passage everywhere else. Hidden only when the pinned one is
+   actually running, which the component decides. */
+@media (max-width: 1023px), (hover: none), (prefers-reduced-motion: reduce) {
+  .portal__aperture {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .portal__stage::after {
+    display: none;
+  }
+
+  .portal__content {
+    position: relative;
+    padding-block: clamp(2rem, 6vw, 3rem);
+  }
+
+  .portal__sequence {
+    position: relative;
+    inset: auto;
+    display: block;
+    aspect-ratio: 16 / 10;
+  }
+
+  .portal__link {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .portal__link-tagline {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SERVICES INDEX — one list, with a position
+   --------------------------------------------------------------------------
+   The counter is sticky and the rows are not: the value changes as the list is
+   traversed, but the page never moves, never resizes a row, and never hides
+   one. Emphasis only.
+   -------------------------------------------------------------------------- */
+
+.services-index__body {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.services-index__counter {
+  position: sticky;
+  top: clamp(6rem, 18vh, 12rem);
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.35rem;
+}
+
+.services-index__counter-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 1;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.services-index__counter-total {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+
+.services-index__counter-rule {
+  display: block;
+  width: 1px;
+  height: clamp(2rem, 6vh, 3.5rem);
+  margin-top: 0.5rem;
+  background: var(--line);
+}
+
+/* Active row: more ink, more weight, a touch more air on the left. The row's
+   height never changes, so the act of scrolling past it cannot move the page. */
+.services-index__rows .service-row {
+  transition: color 420ms var(--ease-out-expo), padding-inline-start 520ms var(--ease-out-expo),
+    opacity 420ms var(--ease-out-expo);
+}
+
+.services-index__rows .service-row .service-row__title {
+  transition: font-weight 320ms var(--ease-out-expo), color 420ms var(--ease-out-expo);
+}
+
+.services-index__rows .service-row:not(.is-active) .service-row__title {
+  color: var(--ink-soft);
+}
+
+.services-index__rows .service-row:not(.is-active) .service-row__tagline {
+  opacity: 0.72;
+}
+
+.services-index__rows .service-row.is-active {
+  padding-inline-start: 0.75rem;
+}
+
+.services-index__rows .service-row.is-active .service-row__index {
+  color: var(--orange);
+}
+
+.services-index__rows .service-row:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .services-index__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone there is no reading line to speak of: the counter would be one
+     more thing to scroll past. */
+  .services-index__counter {
+    display: none;
+  }
+
+  .services-index__rows .service-row.is-active {
+    padding-inline-start: 0;
   }
 }

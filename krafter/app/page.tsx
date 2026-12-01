@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { SignatureStrip } from "@/components/sections/SignatureStrip";
-import { SelectedWork } from "@/components/sections/SelectedWork";
+import { ProjectPortal } from "@/components/sections/ProjectPortal";
 import { DesignCode } from "@/components/sections/DesignCode";
-import { ServicesPreview } from "@/components/sections/ServicesPreview";
+import { ServicesIndex } from "@/components/sections/ServicesIndex";
 import { JourneyTeaser } from "@/components/sections/JourneyTeaser";
 import { Process } from "@/components/sections/Process";
 import { Competencies } from "@/components/sections/Competencies";
@@ -32,10 +32,10 @@ export default function HomePage() {
       <Hero />
       <SignatureStrip />
       <Competencies />
-      <SelectedWork />
+      <ProjectPortal />
       <DesignCode />
       <JourneyTeaser />
-      <ServicesPreview />
+      <ServicesIndex />
       <Process />
       <ContactBand />
     </>

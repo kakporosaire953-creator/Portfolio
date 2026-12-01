@@ -50,12 +50,16 @@ const GROUPS = [
     items: [
       ["firebase", "siFirebase", "Firebase"],
       ["supabase", "siSupabase", "Supabase"],
+      // REST is not a brand: it has no official mark, so it gets no invented
+      // one. It is listed by name in the family, as a text row.
+      ["rest", null, "REST APIs"],
     ],
   },
   {
     id: "tools",
     items: [
       ["git", "siGit", "Git"],
+      ["github", "siGithub", "GitHub"],
       ["vercel", "siVercel", "Vercel"],
     ],
   },
@@ -64,14 +68,15 @@ const GROUPS = [
 const rows = [];
 for (const group of GROUPS) {
   for (const [key, icon, name] of group.items) {
-    const found = simpleIcons[icon];
-    if (!found) throw new Error(`simple-icons has no ${icon} (${name})`);
+    // `icon: null` is a deliberate "no official mark exists" entry.
+    const found = icon ? simpleIcons[icon] : null;
+    if (icon && !found) throw new Error(`simple-icons has no ${icon} (${name})`);
     rows.push({
       key,
       name,
       group: group.id,
-      hex: `#${found.hex}`,
-      path: found.path,
+      hex: found ? `#${found.hex}` : null,
+      path: found ? found.path : null,
     });
   }
 }
@@ -82,9 +87,8 @@ const body = rows
     key: "${row.key}",
     name: "${row.name}",
     group: "${row.group}",
-    hex: "${row.hex}",
-    path:
-      "${row.path}",
+    hex: ${row.hex ? `"${row.hex}"` : "null"},
+    path: ${row.path ? `\n      "${row.path}"` : "null"},
   },`,
   )
   .join("\n");
@@ -107,10 +111,13 @@ export type Tech = {
   /** The product name, exactly as the brand writes it. */
   name: string;
   group: TechGroupId;
-  /** Official brand colour, used only inside the mark itself. */
-  hex: string;
-  /** 24×24 path data. */
-  path: string;
+  /**
+   * Official brand colour, used on hover only.
+   * null when the product has no official mark (REST APIs).
+   */
+  hex: string | null;
+  /** 24×24 path data, or null for a text-only entry. */
+  path: string | null;
 };
 
 export const techStack: Tech[] = [

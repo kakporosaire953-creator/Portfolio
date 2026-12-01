@@ -15,6 +15,8 @@ type Props = {
   ariaLabel?: string;
   /** Label shown by the pointer companion when hovering the cover. */
   cursorLabel?: string;
+  /** Opt into the rounded portal aperture reveal (projects page). */
+  reveal?: boolean;
 };
 
 /**
@@ -29,6 +31,7 @@ export function ProjectFlipLink({
   children,
   ariaLabel,
   cursorLabel,
+  reveal = false,
 }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
 
@@ -54,6 +57,7 @@ export function ProjectFlipLink({
       onClick={capture}
       data-flip-source={slug}
       data-cursor={cursorLabel}
+      data-portal-reveal={reveal ? "" : undefined}
     >
       {children}
     </Link>

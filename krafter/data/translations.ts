@@ -146,6 +146,12 @@ export const fr = {
       next: "Projet suivant",
       hint: "Faites tourner le carrousel, ou utilisez les flèches du clavier.",
     },
+    portal: {
+      lineA: "Trois projets,",
+      lineB: "une même exigence.",
+      lede: "Un portail s’ouvre sur le travail : des interfaces conçues et construites du premier croquis au dernier déploiement.",
+      visualAlt: "Séquence graphique : un volume orange s’ouvre en portail et révèle le K de THE KRAFTER.",
+    },
     designCode: {
       index: "03",
       kicker: "Expérience interactive",
@@ -934,6 +940,12 @@ export const en: typeof fr = {
       prev: "Previous project",
       next: "Next project",
       hint: "Turn the carousel, or use the arrow keys.",
+    },
+    portal: {
+      lineA: "Three projects,",
+      lineB: "one standard.",
+      lede: "A portal opens onto the work: interfaces designed and built from the first sketch to the final deploy.",
+      visualAlt: "Graphic sequence: an orange volume opens into a portal and reveals the K of THE KRAFTER.",
     },
     designCode: {
       index: "03",

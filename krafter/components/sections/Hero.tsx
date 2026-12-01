@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { OrbitStage } from "@/components/three/OrbitStage";
+import dynamic from "next/dynamic";
+import { OrbitPoster } from "@/components/svg/OrbitPoster";
 import { ArrowRight, ArrowDown } from "@/components/navigation/Glyphs";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useGsap } from "@/lib/animations/gsap/useGsap";
@@ -11,6 +12,19 @@ import { gsap } from "@/lib/animations/gsap/register";
 import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 import { isIntroPlaying, whenIntroIdle } from "@/lib/utils/introState";
 import { asset } from "@/lib/utils/asset";
+import { motionBudget } from "@/lib/motion/budget";
+
+/**
+ * The 3D orbit is decoration. Importing it statically put Three.js (~600 KB
+ * parsed) on the critical path of the busiest page on the site; as a client
+ * chunk it is fetched only after the hero is painted, and never at all when
+ * the visitor cannot afford it. The SVG poster holds the exact composition in
+ * the meantime, so the layout never moves.
+ */
+const OrbitStage = dynamic(
+  () => import("@/components/three/OrbitStage").then((mod) => mod.OrbitStage),
+  { ssr: false, loading: () => <OrbitPoster className="hero__orbit" /> },
+);
 
 /**
  * Hero.
@@ -24,6 +38,12 @@ export function Hero() {
   const { t } = useLocale();
   const reduced = useReducedMotion();
   const scopeRef = useRef<HTMLElement>(null);
+
+  // The budget is a browser-only fact. Reading it during render would make the
+  // server and the client disagree about what the hero contains, so the WebGL
+  // stage arrives one tick after hydration and the poster holds the frame.
+  const [webgl, setWebgl] = useState(true);
+  useEffect(() => setWebgl(motionBudget().webgl), []);
 
   useGsap(
     (scope) => {
@@ -162,7 +182,11 @@ export function Hero() {
         </div>
 
         <div className="hero__visual">
-          <OrbitStage className="hero__orbit" data-parallax="0.05" />
+          {webgl ? (
+            <OrbitStage className="hero__orbit" data-parallax="0.05" />
+          ) : (
+            <OrbitPoster className="hero__orbit" />
+          )}
           <figure className="hero__portrait" data-hero-portrait>
             {/* eslint-disable-next-line @next/next/no-img-element -- hero asset */}
             {/* Two real widths: the 720px file is what a phone actually needs,
