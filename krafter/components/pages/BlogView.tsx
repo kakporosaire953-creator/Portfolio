@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
 import { SectionHead } from "@/components/sections/SectionHead";

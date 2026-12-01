@@ -1551,20 +1551,27 @@
 /* The closing volume: the portal sequence's rounded orange mass, returning as a
    surface the closing question rises into. It is painted, so it costs nothing,
    and it sits under everything. The radius is animated, never removed. */
+/* The closing volume.
+   It is a large rounded field that bleeds off both sides and rises into the
+   section under a broad elliptical crown, so the curve is the form the visitor
+   sees against the paper. The content sits fully inside it: the crown crosses
+   above the first line of type, which keeps every letter on orange (navy on
+   orange is 6.13:1; the same navy straddling paper and orange looks like an
+   accident even where it stays legible). */
 .contact-band__volume {
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -34%;
-  width: min(118%, 1560px);
-  aspect-ratio: 1 / 0.72;
+  bottom: -26%;
+  width: 118%;
+  aspect-ratio: 1 / 0.52;
   transform: translateX(-50%);
-  border-radius: 36%;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
   background:
-    radial-gradient(58% 52% at 34% 22%, rgb(255 141 44 / 0.95), transparent 68%),
-    radial-gradient(62% 58% at 72% 66%, rgb(206 79 0 / 0.9), transparent 70%),
-    linear-gradient(160deg, #ff7a18 0%, #ff6a00 42%, #d85500 100%);
-  opacity: 0.9;
+    radial-gradient(46% 60% at 26% 8%, rgb(255 148 56 / 0.95), transparent 66%),
+    radial-gradient(52% 62% at 78% 34%, rgb(206 79 0 / 0.85), transparent 68%),
+    linear-gradient(168deg, #ff7a18 0%, #ff6a00 46%, #cf5200 100%);
+  opacity: 0.95;
   pointer-events: none;
 }
 
@@ -1577,14 +1584,18 @@
   display: block;
 }
 
+/* The line drawing sits on the orange volume, so it is drawn in the volume's
+   own darker orange rather than in the page ink: multiply over a mid-orange
+   turns a navy hairline into mud. */
+/* The line drawing belongs to the volume, so it is placed inside the crown
+   rather than across the whole section: strokes drawn for a dark field are
+   invisible on paper, and half a drawing is worse than none. */
 .contact-band__geometry {
   position: absolute;
-  mix-blend-mode: multiply;
-  opacity: 0.3;
-  inset: -20% -10% auto auto;
-  width: 60%;
-  height: 140%;
-  opacity: 0.55;
+  inset: 14% -8% -8% auto;
+  width: 58%;
+  height: 104%;
+  opacity: 0.62;
   pointer-events: none;
 }
 
@@ -1607,24 +1618,30 @@
 }
 
 /* On the orange volume the emphasised half cannot be orange too: it steps
-   down to the deep navy of the brand. */
+   down to the deep navy of the brand (6.13:1 on #FF6A00, measured). The dark
+   theme must not hand it `--ink`, which is paper — 2.57:1, unreadable. */
 .contact-band__title em {
   font-family: var(--font-sans);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.03em;
-  color: var(--navy);
+  color: #081a2b;
 }
 
 /* The button sits on the volume now, so the orange fill would vanish into it.
    Navy on orange is the one pairing that stays loud, and it measures 6.1:1. */
+/* The button sits on the volume now, so an orange fill would vanish into it.
+   Navy on orange is the one pairing that stays loud — and it is pinned to the
+   literal brand navy, not to `--navy`, which is almost the same value as
+   `--paper` in the dark theme. */
 .contact-band .btn--orange {
-  --btn-bg: var(--navy);
-  --btn-fg: var(--paper);
+  --btn-bg: #081a2b;
+  --btn-fg: #faf8f3;
   box-shadow: 0 16px 34px -20px rgb(8 26 43 / 0.6);
 }
 
 .contact-band .btn--orange:hover {
+  --btn-bg: #04101b;
   box-shadow: 0 22px 44px -20px rgb(8 26 43 / 0.66);
 }
 
@@ -1637,14 +1654,14 @@
 
 .contact-band__text {
   max-width: 26rem;
-  color: color-mix(in srgb, var(--navy) 82%, transparent);
+  color: rgb(8 26 43 / 0.82);
   line-height: 1.65;
   font-size: 0.98rem;
 }
 
 .contact-band__mail {
   display: inline-flex;
-  color: var(--navy);
+  color: #081a2b;
   align-items: center;
   gap: 0.45rem;
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
@@ -1653,11 +1670,7 @@
 }
 
 .contact-band__mail:hover {
-  color: var(--paper);
-}
-
-[data-theme="dark"] .contact-band__text {
-  color: rgb(8 26 43 / 0.78);
+  color: #faf8f3;
 }
 
 /* Phone: the volume becomes a band across the bottom instead of a mass, and
@@ -1667,10 +1680,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Phone: same form, shallower crown, because the section is taller than it is
+     wide and a deep curve would eat the copy. */
   .contact-band__volume {
-    bottom: -22%;
-    width: 190%;
-    aspect-ratio: 1 / 0.5;
+    bottom: -18%;
+    width: 150%;
+    aspect-ratio: 1 / 0.34;
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
   }
 }
 
@@ -4290,6 +4306,8 @@
   position: relative;
   min-height: 100svh;
   display: grid;
+  /* The copy sits on the bottom third of the frame, where the sequence ends on
+     its own dark field — never floating in the middle of the artwork. */
   align-items: end;
   background: #081a2b;
   color: #f5f2ea;
@@ -4311,10 +4329,15 @@
   inset: 0;
 }
 
+/* The sequence's own ratio comes from the same number the frame generator
+   writes its files at (1280×800), so the poster can never be cropped by a
+   container that guessed differently. */
 .frame-sequence {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: 1280 / 800;
   overflow: hidden;
 }
 
@@ -4326,6 +4349,10 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Anchored to the bottom: the portal's rounded corners are the last thing the
+     sequence shows, and the copy sits on them. Centring the crop on a 16:9
+     screen pushed both the corners and the type onto empty navy. */
+  object-position: 50% 100%;
   object-fit: cover;
   display: block;
 }
@@ -4475,10 +4502,23 @@
 /* The static composition: the whole section on phones, and the readable twin
    of the pinned passage everywhere else. Hidden only when the pinned one is
    actually running, which the component decides. */
-@media (max-width: 1023px), (hover: none), (prefers-reduced-motion: reduce) {
-  .portal__aperture {
+/* The same condition as the ScrollTrigger in ProjectPortal: pinned only when
+   the viewport can hold the composition. A short laptop gets the flat layout,
+   in CSS as well as in JS — the two must never disagree. */
+@media (max-width: 1023px), (max-height: 719px), (hover: none), (prefers-reduced-motion: reduce) {
+  /* The composition lies flat: sequence first, the same copy underneath. */
+  .portal__stage {
     min-height: 0;
-    padding-block: 0;
+    display: block;
+    overflow: visible;
+  }
+
+  .portal__aperture {
+    position: relative;
+    inset: auto;
+    clip-path: inset(0 round 18px);
+    margin-inline: var(--gutter);
+    margin-top: clamp(1rem, 3vw, 2rem);
   }
 
   .portal__stage::after {
@@ -4487,6 +4527,7 @@
 
   .portal__content {
     position: relative;
+    padding-inline: var(--gutter);
     padding-block: clamp(2rem, 6vw, 3rem);
   }
 
@@ -4494,7 +4535,6 @@
     position: relative;
     inset: auto;
     display: block;
-    aspect-ratio: 16 / 10;
   }
 
   .portal__link {

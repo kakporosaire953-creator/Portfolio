@@ -62,12 +62,13 @@ const CORE = ring("data", 14, -120, [30, 34]).concat(ring("tools", 14, 40, [30, 
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-const SIZE_BY_GROUP: Record<TechGroupId, number> = {
-  frontend: 36,
-  creative: 38,
-  data: 30,
-  tools: 30,
-};
+/**
+ * One size for every mark in the families list. Per-family sizes looked
+ * deliberate in the data and chaotic on the page: 36px icons next to 30px ones
+ * in the same row read as a rendering bug, not as hierarchy. The rows are
+ * already differentiated by their number, name and note.
+ */
+const LIST_MARK_SIZE = 34;
 
 function TechMark({ tech, size, showName = true }: { tech: Tech; size: number; showName?: boolean }) {
   if (!tech.path) {
@@ -238,7 +239,7 @@ export function Competencies() {
                 <ul className="competencies-group__list">
                   {items.map((tech) => (
                     <li key={tech.key}>
-                      <TechMark tech={tech} size={SIZE_BY_GROUP[tech.group]} />
+                      <TechMark tech={tech} size={LIST_MARK_SIZE} />
                     </li>
                   ))}
                 </ul>

@@ -161,6 +161,90 @@ for page in real_pages:
         problems.append(f"{rel}: verification tag count {meta}")
 print(f"{PASS if not problems else FAIL}  one h1 per page and exactly one verification tag on every page")
 
+print("\n== LINKS & ASSETS ==")
+broken_links: dict[str, list[str]] = {}
+missing_assets: dict[str, list[str]] = {}
+for page in real_pages:
+    body = page.read_text(encoding="utf-8")
+    rel = str(page.relative_to(OUT))
+    for href in set(re.findall(r'href="(/[^"#?]*)"', body)):
+        if href.startswith("/_next") or href.startswith("/api"):
+            continue
+        target = OUT / href.lstrip("/")
+        ok = (
+            target.exists()
+            or target.with_suffix(".html").exists()
+            or (target / "index.html").exists()
+        )
+        if not ok:
+            broken_links.setdefault(href, []).append(rel)
+    for raw in set(re.findall(r'(?:src|srcSet)="([^"]+)"', body)):
+        for candidate in re.split(r",\s*", raw):
+            path = candidate.strip().split(" ")[0]
+            if not path.startswith("/") or path.startswith("/_next"):
+                continue
+            if not (OUT / path.lstrip("/")).exists():
+                missing_assets.setdefault(path, []).append(rel)
+
+check(not broken_links, "every internal link resolves in the export", str(dict(list(broken_links.items())[:5])))
+check(not missing_assets, "every referenced asset exists", str(dict(list(missing_assets.items())[:5])))
+
+print("\n== ARIA INTEGRITY ==")
+orphans: list[str] = []
+unnamed: list[str] = []
+for page in real_pages:
+    body = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8").split("<body", 1)[-1], flags=re.S)
+    ids = set(re.findall(r'\bid="([^"]+)"', body))
+    for attr in ("aria-controls", "aria-labelledby", "aria-describedby"):
+        for value in re.findall(rf'{attr}="([^"]+)"', body):
+            for ref in value.split():
+                if ref not in ids:
+                    orphans.append(f"{page.relative_to(OUT)}: {attr}={ref}")
+    for match in re.finditer(r"<button\b[^>]*>(.*?)</button>", body, re.S):
+        text = re.sub(r"<[^>]+>", "", match.group(1)).strip()
+        if not text and "aria-label" not in match.group(0):
+            unnamed.append(str(page.relative_to(OUT)))
+check(not orphans, "every ARIA reference points at an element that exists", str(orphans[:5]))
+check(not unnamed, "every button has an accessible name", str(unnamed[:5]))
+
+print("\n== HORIZONTAL OVERFLOW ==")
+# Anything wider than the viewport must have a clipping ancestor. The page shell
+# already clips, so this only guards the elements that opt out of it.
+clippers = {".contact-band", ".portal__aperture", ".portal__stage", ".intro", ".hero", ".designcode"}
+overflow_rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css_all)
+wide = []
+for sel, body in overflow_rules:
+    sel = sel.strip().split("\n")[-1].strip()
+    if not re.search(r"(width|min-width)\s*:", body):
+        continue
+    # `max-width` is a ceiling, not a width: it can never overflow. Only a real
+    # `width` larger than the viewport is a risk.
+    risky = re.search(r"(?<!max-)\bwidth:\s*(?:[2-9]\d\d|1[2-9]\d)vw\b", body)
+    risky = risky or re.search(r"(?<!max-)\bwidth:\s*\d{3,}px", body)
+    if risky:
+        if not any(sel.startswith(c) for c in clippers):
+            wide.append(sel)
+check(not wide, "no unclipped element is wider than the viewport", str(wide))
+check("overflow-x: clip" in (ROOT / "app" / "globals.css").read_text(encoding="utf-8"),
+      "the page shell clips horizontal overflow")
+
+print("\n== DATA CONSISTENCY ==")
+# The constellation, the skills page and the copy must describe the same set.
+skill_text = (ROOT / "data" / "services.ts").read_text(encoding="utf-8")
+tech_text = (ROOT / "data" / "techStack.ts").read_text(encoding="utf-8")
+skill_names = re.findall(r'^\s*name: "([^"]+)"', skill_text, re.M)
+tech_names = re.findall(r'^\s*name: "([^"]+)"', tech_text, re.M)
+check(
+    set(skill_names) == set(tech_names),
+    "the constellation and /competences list the same tools",
+    f"only in skills: {sorted(set(skill_names) - set(tech_names))} / only in marks: {sorted(set(tech_names) - set(skill_names))}",
+)
+home_fr = (ROOT / "data" / "translations.ts").read_text(encoding="utf-8")
+words = {"Seize": 16, "Dix-huit": 18, "Sixteen": 16, "Eighteen": 18}
+for word, number in words.items():
+    if f"{word} outils" in home_fr or f"{word} tools" in home_fr:
+        check(number == len(tech_names), f'the copy says "{word}" and the data holds {len(tech_names)}')
+
 print("\n== CSS HYGIENE ==")
 for path in sorted(set((ROOT / "app").rglob("*.css")) | set(CSS.glob("*.css"))):
     text = path.read_text(encoding="utf-8")
@@ -230,6 +314,19 @@ check_contrast("#081A2B", "#FAF8F3", 7.0, "navy on paper")
 check_contrast("#F5F2EA", "#081A2B", 7.0, "paper on navy")
 check_contrast("#5A6B78", "#FAF8F3", 4.5, "muted ink on paper")
 check_contrast("#93A3AE", "#081A2B", 4.5, "muted ink on navy")
+
+# The closing band's button is navy-on-navy in the dark theme if anyone ties it
+# back to the theme tokens: measured at 1.09:1, i.e. an invisible CTA. It must be
+# pinned to the literal brand values, whatever the theme.
+contact_css = (CSS / "pages.css").read_text(encoding="utf-8")
+btn_block = re.search(r"\.contact-band \.btn--orange \{([^}]*)\}", contact_css)
+check(btn_block is not None, "the closing CTA has its own palette")
+if btn_block:
+    body = btn_block.group(1)
+    check("var(--paper)" not in body and "var(--ink)" not in body,
+          "the closing CTA is not tied to theme tokens (navy/navy would be 1.09:1)")
+check_contrast("#FAF8F3", "#081A2B", 7.0, "closing CTA label")
+check_contrast("#081A2B", "#FF6A00", 4.5, "closing band copy on the orange volume")
 
 print("\n== CLEANUP ==")
 motion_dir = ROOT / "components" / "motion"

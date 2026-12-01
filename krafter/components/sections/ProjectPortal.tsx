@@ -10,7 +10,7 @@ import { gsap } from "@/lib/animations/gsap/register";
 import { useGsap } from "@/lib/animations/gsap/useGsap";
 import { motionBudget } from "@/lib/motion/budget";
 import { useReducedMotion } from "@/lib/utils/useReducedMotion";
-import { projects } from "@/data/projects";
+import { catalogue } from "@/data/projects";
 
 /**
  * PORTAL — the homepage's editorial transition.
@@ -51,52 +51,58 @@ export function ProjectPortal() {
 
       const mm = gsap.matchMedia();
 
-      // The cinematic passage, desktop only: pinning on touch is how scrolling
-      // stops feeling like scrolling.
-      mm.add("(min-width: 1024px) and (hover: hover) and (pointer: fine)", () => {
-        const words = scope.querySelectorAll<HTMLElement>("[data-portal-word]");
-        const meta = scope.querySelectorAll<HTMLElement>("[data-portal-meta]");
+      // The cinematic passage, desktop only — and only where the composition
+      // actually fits. Pinning an element taller than the viewport parks its
+      // bottom edge off-screen for the whole pin, so short laptops (1024×600,
+      // browser chrome included) get the flat composition instead of a cropped
+      // portal. 720px is the measured minimum: stage copy + three links.
+      mm.add(
+        "(min-width: 1024px) and (min-height: 720px) and (hover: hover) and (pointer: fine)",
+        () => {
+          const words = scope.querySelectorAll<HTMLElement>("[data-portal-word]");
+          const meta = scope.querySelectorAll<HTMLElement>("[data-portal-meta]");
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: track,
-            start: "top top",
-            end: "+=110%",
-            scrub: 0.6,
-            pin: stage,
-            pinSpacing: true,
-            anticipatePin: 1,
-          },
-        });
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "+=110%",
+              scrub: 0.6,
+              pin: stage,
+              pinSpacing: true,
+              anticipatePin: 1,
+            },
+          });
 
-        // Only the visual is masked. The copy is a sibling of the mask, never a
-        // child of it: a clip-path that opens over half a second will happily
-        // cut a headline in half on a slow device, and text is not decoration.
-        //
-        // The mask does not open and close: it stays a rounded window the whole
-        // way, because the corner radius is part of the composition, not an
-        // effect that resolves into a rectangle.
-        //
-        // Nothing that can be focused is ever faded out. The links rise into
-        // place once and stay: an element at opacity 0 is still in the tab
-        // order and still clickable, which is the classic way a scroll
-        // animation makes a page unusable with a keyboard.
-        timeline
-          .fromTo(
-            aperture,
-            { clipPath: "inset(9% 15% 9% 15% round 46px)", scale: 0.97 },
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, ease: "none", duration: 1 },
-            0,
-          )
-          .fromTo(words, { yPercent: 108 }, { yPercent: 0, stagger: 0.07, ease: "expo.out", duration: 0.34 }, 0.12)
-          .fromTo(meta, { y: 22 }, { y: 0, stagger: 0.06, ease: "power2.out", duration: 0.24 }, 0.4);
+          // Only the visual is masked. The copy is a sibling of the mask, never a
+          // child of it: a clip-path that opens over half a second will happily
+          // cut a headline in half on a slow device, and text is not decoration.
+          //
+          // The mask does not open and close: it stays a rounded window the whole
+          // way, because the corner radius is part of the composition, not an
+          // effect that resolves into a rectangle.
+          //
+          // Nothing that can be focused is ever faded out. The links rise into
+          // place once and stay: an element at opacity 0 is still in the tab
+          // order and still clickable, which is the classic way a scroll
+          // animation makes a page unusable with a keyboard.
+          timeline
+            .fromTo(
+              aperture,
+              { clipPath: "inset(9% 15% 9% 15% round 46px)", scale: 0.97 },
+              { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, ease: "none", duration: 1 },
+              0,
+            )
+            .fromTo(words, { yPercent: 108 }, { yPercent: 0, stagger: 0.07, ease: "expo.out", duration: 0.34 }, 0.12)
+            .fromTo(meta, { y: 22 }, { y: 0, stagger: 0.06, ease: "power2.out", duration: 0.24 }, 0.4);
 
-        return () => {
-          timeline.scrollTrigger?.kill();
-          timeline.kill();
-          gsap.set([aperture, ...words, ...meta], { clearProps: "all" });
-        };
-      });
+          return () => {
+            timeline.scrollTrigger?.kill();
+            timeline.kill();
+            gsap.set([aperture, ...words, ...meta], { clearProps: "all" });
+          };
+        },
+      );
 
       return () => mm.revert();
     },
@@ -105,6 +111,10 @@ export function ProjectPortal() {
   );
 
   const headline = t.home.portal;
+  // The passage is about the three case studies: `featured` is the flag the
+  // data already carries for exactly that, so the list cannot drift from the
+  // headline (it listed six projects while the heading said "three").
+  const featured = catalogue.filter((project) => project.featured).slice(0, 3);
 
   return (
     <section className="portal" ref={scopeRef} aria-labelledby="portal-title">
@@ -120,6 +130,8 @@ export function ProjectPortal() {
           </div>
 
           <div className="shell portal__content">
+            {/* This is chapter 02 of the homepage: the number belongs to the
+                passage, and it must be readable on the dark frame. */}
             <span className="section-index meta portal__index">
               {t.home.selected.index} / {t.home.selected.kicker}
             </span>
@@ -136,8 +148,12 @@ export function ProjectPortal() {
             <p className="portal__lede">{headline.lede}</p>
 
             <div className="portal__foot">
+              {/* The three documented case studies, the ones this passage is
+                  about. Projects without a published case study are listed on
+                  /projets, where their status is stated — linking them here
+                  would break the promise the heading makes. */}
               <ul className="portal__links">
-                {projects.map((project) => (
+                {featured.map((project) => (
                   <li key={project.slug} data-portal-meta>
                     <Link href={`/projets/${project.slug}`} className="portal__link">
                       <span className="portal__link-index">{project.index}</span>

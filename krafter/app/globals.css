@@ -418,6 +418,32 @@ address {
   transform: translate3d(0, 102%, 0);
 }
 
+/* While the opening scene is on screen the hero is suspended as a whole, not
+   just its masked lines: the rule, the portrait, the orbit and the CTAs are all
+   waiting for the same cue. Without this the visitor saw the first screen
+   through a 6px seam around the intro overlay, and then everything jumped into
+   place. `intro-hold` covers exactly the span between first paint and the
+   entrance, and the failsafe timers in the boot script remove it regardless. */
+/* `intro-hold` is set by the boot script before the first paint and cleared by
+   Hero the moment its entrance starts; `intro-active` is the component's own
+   flag for the same window. Both mean "the hero has not entered yet". */
+html.intro-hold .hero,
+html.intro-active .hero {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-hold .hero,
+  html.intro-active .hero {
+    opacity: 1;
+  }
+
+  html:not(.intro-hold):not(.intro-active) .hero {
+    opacity: 1;
+  }
+}
+
 /* --------------------------------------------------------------------------
    4. LAYOUT PRIMITIVES
    -------------------------------------------------------------------------- */

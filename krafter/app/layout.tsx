@@ -38,7 +38,6 @@ import {
   siteGraph,
   sitePage,
   SITE_URL,
-  SITE_NAME,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -150,9 +149,15 @@ if(!home||seen||noMotion){
   d.classList.remove('js-mask-pending');
 }else{
   d.classList.add('js-mask-pending');
-  setTimeout(function(){d.classList.remove('js-mask-pending');},1200);
-  /* If any chunk fails after paint, the scroll lock must still release. */
-  setTimeout(function(){d.classList.remove('no-scroll');},2600);
+  /* Suspended before the first paint, not after hydration: the hero holds its
+     entrance behind the opening scene from the very first frame. Hero removes
+     it when the timeline actually plays. */
+  d.classList.add('intro-hold');
+  /* The hero stays suspended (intro-hold) until its entrance actually plays,
+     which Hero does on the krafter:intro-done event. These two timers are the
+     guarantee that a failed chunk can never leave the first screen blank. */
+  setTimeout(function(){d.classList.remove('js-mask-pending');},1400);
+  setTimeout(function(){d.classList.remove('no-scroll');d.classList.remove('intro-hold');d.classList.remove('intro-active');},2900);
 }
 }catch(e){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('js-mask-pending');}})();`;
 

@@ -85,12 +85,24 @@ export function Hero() {
         .from(ctas, { autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.08 }, 1.2)
         .from(place, { autoAlpha: 0, y: 10, duration: 0.6 }, 1.4);
 
-      // Wait for KRAFTER / ASSEMBLY so the hero never animates behind it. If the
-      // opening scene is not running, the entrance simply plays now.
-      const cancel = isIntroPlaying() ? whenIntroIdle(() => tl.play(0)) : (tl.play(0), () => undefined);
+      // While the opening scene is on screen the hero keeps its suspended state
+      // (the boot script masks it, GSAP's `from` states are not applied yet), and
+      // that covers the whole intro: header, rules, portrait, CTAs. Releasing the
+      // mask a beat before the entrance played left a hole — text visible, then
+      // jumping, then sliding up. The hero is either suspended or it is entering.
+      // The boot script already set `intro-hold` before the first paint; this is
+      // the only place that clears it, at the moment the entrance starts.
+      const suspended = isIntroPlaying();
+
+      const play = () => {
+        document.documentElement.classList.remove("intro-hold");
+        tl.play(0);
+      };
+
+      const cancel = suspended ? whenIntroIdle(play) : (play(), () => undefined);
       // Without the opening scene in front, nobody wants to wait two seconds
       // for the copy: the same entrance, just brisker.
-      if (!isIntroPlaying()) tl.timeScale(1.7);
+      if (!suspended) tl.timeScale(1.7);
 
       // Desktop only: the portrait and the orbit drift against the pointer,
       // which gives the composition real depth without touching the scroll.
@@ -122,6 +134,7 @@ export function Hero() {
 
       return () => {
         cancel();
+        document.documentElement.classList.remove("intro-hold");
         tl.kill();
         mm.revert();
       };

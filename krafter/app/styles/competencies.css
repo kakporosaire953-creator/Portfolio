@@ -170,6 +170,13 @@
 }
 
 /* A mark with no official logo: a word, set like the labels around it. */
+/* A mark with no official logo: a word, set to the same optical height as the
+   icons beside it, so one missing logo cannot bend the row's baseline. */
+.competencies-mark--text {
+  min-height: var(--mark-size);
+  align-items: center;
+}
+
 .competencies-mark--text .competencies-mark__word {
   font-family: var(--font-mono);
   font-size: 0.62rem;
@@ -178,6 +185,7 @@
   color: var(--ink-soft);
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 2px;
+  line-height: 1.2;
 }
 
 /* The node only places the mark on its ring. The float lives on the mark itself,
