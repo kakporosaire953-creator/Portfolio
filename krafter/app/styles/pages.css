@@ -4632,6 +4632,12 @@
   gap: clamp(0.9rem, 2vw, 2rem);
 }
 
+/* With an odd number of answers the last one takes the full width, so the grid
+   never ends on a ragged empty cell. */
+.about-faq__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .about-faq__item {
   display: grid;
   gap: 0.4rem;

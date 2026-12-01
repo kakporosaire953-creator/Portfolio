@@ -332,11 +332,6 @@ export const fr = {
         "Ce qu’un recruteur ou un client cherche en premier, sans détour et sans superlatif.",
       items: [
         {
-          question: "Qui est Rosaire Kakpo ?",
-          answer:
-            "Rosaire Kakpo, alias THE KRAFTER, est un développeur frontend et designer UI/UX béninois. Il construit des interfaces web en React, Next.js et TypeScript, et en assure lui-même la direction artistique.",
-        },
-        {
           question: "Que fait Rosaire Kakpo ?",
           answer:
             "Il conçoit et développe des sites et produits web : architecture de l’information, direction artistique, composants React typés, animations GSAP et intégration responsive. Il publie ses projets avec le statut réel de chacun.",
@@ -1089,11 +1084,6 @@ export const en: typeof fr = {
       intro:
         "What a recruiter or a client looks for first, without detours and without superlatives.",
       items: [
-        {
-          question: "Who is Rosaire Kakpo?",
-          answer:
-            "Rosaire Kakpo, known as THE KRAFTER, is a frontend developer and UI/UX designer from Benin. He builds web interfaces in React, Next.js and TypeScript, and handles the art direction himself.",
-        },
         {
           question: "What does Rosaire Kakpo do?",
           answer:

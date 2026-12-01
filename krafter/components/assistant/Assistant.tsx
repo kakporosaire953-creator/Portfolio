@@ -199,9 +199,12 @@ export function Assistant() {
           <header className="assistant-panel__head">
             <div className="assistant-panel__heading">
               <span className="meta assistant-panel__kicker">{t.assistant.subtitle}</span>
-              <h2 id="assistant-title" className="assistant-panel__title">
+              {/* A span, not an h2: the dialog is closed and inert on most
+                  visits, and its title must not compete with the page's own
+                  headings. `aria-labelledby` names the dialog just as well. */}
+              <span id="assistant-title" className="assistant-panel__title">
                 {t.assistant.title}
-              </h2>
+              </span>
             </div>
             <div className="assistant-panel__actions">
               <button
