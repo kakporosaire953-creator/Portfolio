@@ -4,6 +4,7 @@ import { SignatureStrip } from "@/components/sections/SignatureStrip";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { DesignCode } from "@/components/sections/DesignCode";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
+import { JourneyTeaser } from "@/components/sections/JourneyTeaser";
 import { Process } from "@/components/sections/Process";
 import { Story } from "@/components/sections/Story";
 import { ContactBand } from "@/components/sections/ContactBand";
@@ -32,6 +33,7 @@ export default function HomePage() {
       <SignatureStrip />
       <SelectedWork />
       <DesignCode />
+      <JourneyTeaser />
       <ServicesPreview />
       <Process />
       <Story />

@@ -5,7 +5,13 @@ export const profile = {
   lastName: "Kakpo",
   fullName: "Rosaire Kakpo",
   brand: "THE KRAFTER",
+  /** Hero line: unchanged, it is the site's signature. */
   role: { fr: "Frontend Developer × UI/UX Designer", en: "Frontend Developer × UI/UX Designer" },
+  /** Full positioning, used where there is room to be precise (About, SEO). */
+  positioning: {
+    fr: "Frontend Developer × UI/UX Designer × Tech Content Creator",
+    en: "Frontend Developer × UI/UX Designer × Tech Content Creator",
+  },
   email: "kakporosaire953@gmail.com",
   github: "https://github.com/kakporosaire953-creator",
   site: "https://kakpo-rosaire.vercel.app",

@@ -11,13 +11,23 @@ mode clair par défaut / mode sombre, et système bilingue FR/EN.
 
 ## Projets publiés
 
-Le site n'expose que les trois projets validés — **SkillBridge**, **Campusly**,
-**Blue Inova** (`/projets`, `/projets/[slug]`, sitemap, accueil). Les trois autres
-projets réels documentés dans l'ancien portfolio (Apple Confidence, Tontine Chain,
-Portfolio Synnova Tocloe) restent dans `data/projects.ts` sous `allProjects`, mais
-sont exclus de la publication via `PUBLISHED_SLUGS` — aucun contenu inventé, rien
-n'est supprimé : ajoutez un slug à ce tableau pour le publier (la route, la carte
-et l'entrée de sitemap sont générées automatiquement).
+Le catalogue de `/projets` publie **douze entrées**, en deux familles explicites
+dans `data/projects.ts` :
+
+1. **Projets documentés** (`PUBLISHED_SLUGS`) : SkillBridge, Campusly, Blue Inova,
+   Apple Confidence, Tontine Chain, Portfolio Synnova Tocloe. Ce sont les seuls à
+   avoir une vraie étude de cas : leur carte s'ouvre sur `/projets/[slug]`, et
+   elles seules reçoivent une route, un sitemap et des métadonnées propres.
+2. **Projets listés sans documentation** (`listedProjects`) : Aura, Contravo,
+   Gentube, Bendjo, Waaloge et Ever After Events (collaboration avec TeamKiller).
+   Le propriétaire a fourni les noms, rien d'autre : aucune capture, aucun lien,
+   aucune stack confirmée. Ils s'affichent donc comme des fiches honnêtes — plaque
+   typographique, statut « en documentation » ou « collaboratif », aucune fausse
+   capture d'écran, aucune technologie inventée. `Project.caseStudy` est optionnel :
+   sans lui, pas de route, donc jamais de page vide.
+
+Le carrousel de l'accueil ne montre que les projets documentés (il tourne sur
+`projects`), la page `/projets` montre l'ensemble (elle tourne sur `catalogue`).
 
 ## 1. Démarrage
 
@@ -73,7 +83,7 @@ krafter/
 │   ├── animations/anime/          helpers de tracé SVG (v4)
 │   ├── assistant/engine.ts        moteur de réponses local
 │   ├── utils/                     reduced-motion, media queries, cn, état de l'intro
-├── data/                          projects.ts, services.ts, articles.ts, translations.ts, profile.ts
+├── data/                          journey.ts, projects.ts, services.ts, articles.ts, translations.ts, profile.ts
 ├── public/                        images optimisées, captures projets, favicon, og.jpg, brand/
 └── types/                         déclarations CSS
 ```
@@ -89,11 +99,11 @@ le nouveau site vit dans `krafter/`.
 
 | Route | Contenu |
 |---|---|
-| `/` | Hero + portrait + scène 3D, signature, projets sélectionnés, Design × Code, services, méthode, profil, histoire THE KRAFTER, journal, CTA contact |
-| `/a-propos` | Portrait éditorial, identité, 3 convictions, trajectoire (chapitres thématiques), approche |
+| `/` | Hero + portrait + scène 3D, signature, projets documentés, Design × Code, **parcours et communauté (teaser)**, services, méthode, histoire THE KRAFTER, CTA contact |
+| `/a-propos` | Portrait éditorial, identité, **formation (deux parcours)**, **communautés et résultats InnerBuild**, **hackathons et expériences**, 3 convictions, trajectoire, approche |
 | `/services` | 4 services détaillés, déroulé en 4 étapes, FAQ accordéon accessible |
-| `/projets` | Galerie filtrée (Tous / Design & dev / Développement / Direction artistique) |
-| `/projets/[slug]` | 3 études de cas (SkillBridge, Campusly, Blue Inova) : vue d'ensemble, contexte, enjeu, approche, design, développement, fiche technique, résultat (honnête), écrans, projet suivant |
+| `/projets` | Catalogue de 12 entrées, filtré (Tous / Design & dev / Développement) : 6 études de cas ouvrables, 6 fiches honnêtes avec statut |
+| `/projets/[slug]` | 6 études de cas (SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain, Portfolio Synnova) : vue d'ensemble, contexte, enjeu, approche, design, développement, fiche technique, résultat (honnête), écrans, projet suivant. Les 6 projets sans documentation n'ont volontairement pas de route |
 | `/competences` | Stack réelle par groupe avec contexte d'usage, méthode, exploration — **aucun pourcentage** |
 | `/blog` | État vide honnête + sujets en préparation (aucun article publié) |
 | `/contact` | Formulaire validé + fallback e-mail réel |
@@ -280,14 +290,38 @@ Aucun chiffre, témoignage, classement ou nombre d'utilisateurs n'a été invent
 Les études de cas affichent d'ailleurs une mention explicite :
 « Aucun indicateur public n'est publié pour ce projet ».
 
+Les informations de parcours vivent dans `data/journey.ts`, une seule source
+bilingue, séparée des traductions d'interface :
+
+- **Formation** : Institut Universitaire Les Cours Sonou (deuxième année) et FLLAC
+  (deuxième année d'anglais). Les deux sont présentés comme des parcours en cours.
+  Aucune date de diplôme, aucune mention, aucun intitulé de programme inventé.
+- **Communautés** : The InnerBuild (mise en avant, avec les résultats 3e place
+  saison 1 et 2e place saison 2, présentés comme des résultats de communauté et
+  non comme des hackathons), Excellence Team et Lynus Labo, listés comme
+  appartenances simples faute d'informations supplémentaires.
+- **Hackathons et expériences** : MIABE Hackathon (8e place obtenue par l'équipe,
+  jamais présentée comme un classement individuel), Arduino Days 2026 (Sèmè City
+  Open Park), Cursor Hackathon 2026 (aucun classement affiché, aucun n'ayant été
+  communiqué), Piscine immersive Epitech 2026 (expérience, explicitement pas une
+  inscription universitaire). Trois natures distinctes visuellement : compétition,
+  événement, immersion.
+
 À valider par le propriétaire :
 
+- **Aura, Contravo, Gentube, Bendjo, Waaloge** : aucune description, stack, année
+  ni statut n'est confirmé. Tant que ce n'est pas le cas, ces fiches restent
+  génériques et marquées « en documentation ».
+- **Ever After Events** : la contribution exacte de Rosaire dans la collaboration
+  avec TeamKiller n'est pas documentée. La fiche l'annonce comme collaborative et
+  laisse la contribution « à préciser » au lieu de l'élargir.
 - **SkillBridge** et **Blue Inova** : périmètre fonctionnel exact (les pages
   décrivent la démarche, la direction et la stack, pas des fonctionnalités non
   documentées). Un encart « à confirmer » le signale sur les études de cas
   concernées.
-- **Tontine Chain** : positionnement exact au hackathon MIABE 2026 (mention neutre
-  « hackathon » sans revendiquer de classement).
+- **Tontine Chain** : positionnement exact au MIABE Hackathon. La fiche du projet
+  reste neutre ; le classement d'équipe (8e) est désormais publié dans la section
+  Hackathons de `/a-propos`, attribué à l'équipe et pas au projet.
 - **Années** des projets (`data/projects.ts`) et liens publics (aucun lien
   « voir le site » n'est affiché tant qu'une URL réelle n'est pas renseignée).
 - **Liens sociaux** : seul GitHub (`kakporosaire953-creator`) est réel ; les
