@@ -18,7 +18,6 @@
   --color-line: var(--line);
 
   --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
@@ -29,12 +28,16 @@
 :root {
   color-scheme: light;
 
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Bodoni Moda Variable", "Bodoni Moda", "Instrument Serif", Georgia,
-    "Times New Roman", serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular,
-    Menlo, monospace;
+  /* TYPOGRAPHY — one sans, one mono, no third voice.
+     Manrope carries everything: display, titles, navigation, body, buttons.
+     IBM Plex Mono is reserved for indices, technical labels, metadata, dates and
+     small uppercase annotations. There is no serif in the system any more. */
+  --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Kept as an alias so older rules degrade to the sans instead of to a serif
+     fallback: any leftover `font-serif` reference now means "display voice". */
+  --font-display: var(--font-sans);
 
   /* Core palette — original brand values */
   --orange: #ff6a00;
@@ -170,7 +173,7 @@
   h5,
   h6 {
     margin: 0;
-    font-weight: 560;
+    font-weight: 600;
     line-height: 0.98;
     letter-spacing: -0.035em;
     text-wrap: balance;
@@ -256,35 +259,41 @@
   font-size: var(--step-1);
   line-height: 0.92;
   letter-spacing: -0.042em;
-  font-weight: 570;
+  font-weight: 600;
 }
 
 .title-2 {
   font-size: var(--step-2);
   line-height: 1.02;
   letter-spacing: -0.032em;
-  font-weight: 540;
+  font-weight: 500;
 }
 
 .title-3 {
   font-size: var(--step-3);
   line-height: 1.2;
   letter-spacing: -0.018em;
-  font-weight: 560;
+  font-weight: 600;
 }
 
-.serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  font-style: italic;
-}
-
-.serif-up {
-  font-family: var(--font-serif);
-  font-weight: 500;
+/* Manrope ships no italic, and this system forbids synthesised obliques: a
+   browser-faked slant is the fastest way to make a page look unfinished. Every
+   `em` therefore stays upright and carries emphasis through weight or colour. */
+em,
+i,
+cite,
+address {
   font-style: normal;
-  letter-spacing: -0.01em;
+}
+
+/* The editorial accent is no longer a second typeface: it is the same Manrope
+   at a lighter weight, tracked tighter. `em` inside a heading reads as emphasis
+   through weight and colour, not through a borrowed italic. */
+.serif,
+.serif-up {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .lede {
@@ -510,7 +519,7 @@
   padding: 0.92rem 1.5rem;
   border-radius: 999px;
   font-size: 0.85rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   font-family: var(--font-sans);
@@ -581,7 +590,7 @@
   align-items: center;
   gap: 0.55rem;
   font-size: 0.78rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -610,6 +619,36 @@
     inset 0 -1px 0 rgb(8 26 43 / 0.04),
     var(--glass-shadow);
   isolation: isolate;
+}
+
+/* Specular highlight: only on surfaces that opt in with [data-glass] (the header
+   capsule today). Painted under the content, driven by GlassSheen through
+   --glass-x / --glass-y, absent until the pointer is actually over it. */
+.glass[data-glass]::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out-expo);
+  background: radial-gradient(
+    42% 120% at var(--glass-x, 50%) var(--glass-y, 0%),
+    color-mix(in srgb, var(--glass-sheen) 55%, transparent),
+    transparent 72%
+  );
+}
+
+.glass[data-glass]:hover::after,
+.glass[data-glass]:focus-within::after {
+  opacity: 1;
+}
+
+/* The children must sit above the sheen. */
+.glass[data-glass] > * {
+  position: relative;
+  z-index: 1;
 }
 
 .glass::before {

@@ -51,7 +51,7 @@ export function WorkCard({
         <div>
           <div className="work-card__meta">
             {project.stack.slice(0, 4).map((tech) => (
-              <span key={tech} className="tag">
+              <span key={tech} className="work-card__tech">
                 {tech}
               </span>
             ))}

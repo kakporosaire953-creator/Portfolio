@@ -1,0 +1,341 @@
+/* ==========================================================================
+   COMPETENCIES — homepage
+   An open editorial chapter: copy on the left, a constellation of real brand
+   marks on the right, four open families below. No card, no panel, no shadow,
+   no rounded container: only type, marks and two hairlines.
+   ========================================================================== */
+
+.competencies {
+  position: relative;
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--line);
+}
+
+.competencies__top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.competencies__head {
+  display: grid;
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+  align-content: center;
+  max-width: 34rem;
+}
+
+.competencies__title {
+  font-size: min(clamp(2.6rem, 5.6vw, 4.9rem), 15vw);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* The emphasised half of the heading: same Manrope, lighter weight, orange.
+   The accent is a change of voice, not a second typeface. */
+.competencies__title-em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--orange);
+  letter-spacing: -0.04em;
+}
+
+.competencies__lede {
+  max-width: 32rem;
+}
+
+/* --- the constellation --------------------------------------------------- */
+
+.competencies__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: min(640px, 52vw);
+  justify-self: end;
+  isolation: isolate;
+}
+
+.competencies__orbit,
+.competencies__orbit-line,
+.competencies__disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Thin structural rings: the only "border" in the section, and it is a
+   geometric rule, not a container. */
+.competencies__orbit-line {
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+}
+
+.competencies__orbit-line--outer {
+  inset: 6%;
+}
+
+.competencies__orbit-line--middle {
+  inset: 24%;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--line) 52%, transparent);
+}
+
+.competencies__disc {
+  inset: 34%;
+  background:
+    radial-gradient(60% 60% at 42% 36%, color-mix(in srgb, var(--orange) 9%, transparent), transparent 72%),
+    radial-gradient(60% 60% at 66% 70%, color-mix(in srgb, var(--brand-blue) 8%, transparent), transparent 74%);
+  filter: blur(2px);
+}
+
+.competencies__orbit {
+  border: 0;
+  border-radius: 0;
+}
+
+/* The node only places the mark on its ring. The float lives on the mark itself,
+   in the standalone `translate` property, so GSAP's entrance (which writes
+   `transform`) never fights it and the -50% centring stays percentage based. */
+.competencies__node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: block;
+  transform: translate(-50%, -50%);
+}
+
+/* Only the marks inside the constellation float; the ones in the lists below are
+   read as data, not as scenery. The custom property is inherited from the node. */
+.competencies__node .competencies-mark {
+  animation: competency-float 9s var(--ease-in-out-quint) infinite alternate;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes competency-float {
+  from {
+    translate: 0 -3px;
+  }
+  to {
+    translate: 0 4px;
+  }
+}
+
+/* --- one mark ------------------------------------------------------------ */
+
+.competencies-mark {
+  --mark-size: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.competencies-mark svg {
+  width: var(--mark-size);
+  height: var(--mark-size);
+  flex: none;
+  color: var(--ink);
+  opacity: 0.86;
+  transition: opacity 320ms var(--ease-out-expo), color 320ms var(--ease-out-expo);
+}
+
+.competencies-mark__name {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  transition: color 320ms var(--ease-out-expo);
+}
+
+/* Inside the stage every mark is a mark and a name, floating. */
+.competencies__node .competencies-mark {
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.competencies__node .competencies-mark__name {
+  font-size: 0.54rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+/* Resting state: one ink, so the constellation reads as a composition and not as
+   a rainbow. The official colour of each brand (--brand, from simple-icons) is
+   revealed on hover only, and taken away again on leave. */
+.competencies__node:hover .competencies-mark svg,
+.competencies__node:focus-within .competencies-mark svg,
+.competencies-group li:hover .competencies-mark svg {
+  color: var(--brand, var(--ink));
+  opacity: 1;
+}
+
+/* A brand whose official colour is near-black (Next.js, Vercel, Three.js) would
+   disappear against the ink of the list: in the dark theme those keep the paper
+   colour instead of their own. */
+[data-theme="dark"] .competencies-mark svg {
+  color: #f5f2ea;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .competencies__node:hover .competencies-mark svg,
+[data-theme="dark"] .competencies__node:focus-within .competencies-mark svg,
+[data-theme="dark"] .competencies-group li:hover .competencies-mark svg {
+  color: var(--brand, #f5f2ea);
+  opacity: 1;
+}
+
+/* --- the four open families --------------------------------------------- */
+
+.competencies-groups {
+  display: grid;
+  margin-top: clamp(2.6rem, 5vw, 4.4rem);
+  border-top: 1px solid var(--line);
+}
+
+.competencies-group {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 3vw, 2.6rem);
+  align-items: baseline;
+  padding-block: clamp(1.1rem, 2.2vw, 1.7rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.competencies-group__index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  padding-top: 0.2rem;
+}
+
+.competencies-group__body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.competencies-group__title {
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.competencies-group__note {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  max-width: 40ch;
+}
+
+.competencies-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem clamp(1rem, 2vw, 1.7rem);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.competencies-group__list li {
+  display: flex;
+}
+
+.competencies__foot {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.competencies__cta {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+}
+
+/* --- tablet -------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .competencies__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 3rem);
+  }
+
+  .competencies__stage {
+    justify-self: center;
+    max-width: min(480px, 82vw);
+  }
+
+  .competencies-group {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.5rem clamp(0.8rem, 2vw, 1.4rem);
+    align-items: start;
+  }
+
+  .competencies-group__index {
+    grid-row: 1 / span 2;
+  }
+
+  .competencies-group__list {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: 0.6rem;
+  }
+}
+
+/* --- narrow tablets: the ring gets crowded before the phone breakpoint ---- */
+
+@media (max-width: 860px) and (min-width: 768px) {
+  .competencies__stage {
+    max-width: min(420px, 76vw);
+  }
+
+  .competencies__node .competencies-mark svg {
+    width: calc(var(--mark-size) * 0.82);
+    height: calc(var(--mark-size) * 0.82);
+  }
+}
+
+/* --- mobile: the constellation folds into a mark row --------------------- */
+
+/* --- tablet: the labels would collide with the marks, so they step back ---- */
+
+@media (max-width: 900px) {
+  .competencies__node .competencies-mark__name {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .competencies__stage {
+    display: none;
+  }
+
+  .competencies-groups {
+    margin-top: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .competencies-group__list {
+    gap: 0.7rem 1rem;
+    justify-content: flex-start;
+  }
+
+  /* Names stay: an icon alone would ask the visitor to guess the tool. */
+  .competencies-group__list .competencies-mark__name {
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .competencies__node .competencies-mark {
+    animation: none;
+  }
+
+  .competencies-mark svg,
+  .competencies-mark__name {
+    transition: none;
+  }
+}

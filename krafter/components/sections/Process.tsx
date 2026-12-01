@@ -315,9 +315,8 @@ export function Process() {
                   </span>
 
                   <article
-                    className="process-step__card liquid"
+                    className="process-step__card"
                     data-step-card
-                    data-glass
                     onPointerEnter={onCardPointerEnter}
                     onPointerMove={onCardPointerMove}
                     onPointerLeave={onCardPointerLeave}

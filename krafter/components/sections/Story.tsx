@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * THE KRAFTER — the brand story.
+ *
+ * This is the only canonical copy on the site: it closes the About page and is
+ * deliberately absent from the homepage. Its chapter numbers continue the About
+ * page rather than the old homepage order.
+ */
+
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { KrafterGeometry } from "@/components/svg/KrafterGeometry";
 import { BrandLogo } from "@/components/brand/BrandLogo";

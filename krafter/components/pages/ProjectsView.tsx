@@ -129,7 +129,7 @@ function ProjectCard({
   const cover = <ProjectCover project={project} />;
 
   return (
-    <article className="project-card liquid" data-reveal-item data-glass>
+    <article className="project-card" data-reveal-item>
       {hasCaseStudy ? (
         <ProjectFlipLink
           href={`/projets/${project.slug}`}
@@ -162,7 +162,7 @@ function ProjectCard({
         <div className="project-card__foot">
           <div className="project-card__stack">
             {stack.slice(0, 4).map((tech) => (
-              <span className="tag" key={tech}>
+              <span className="project-card__tech" key={tech}>
                 {tech}
               </span>
             ))}

@@ -1,12 +1,11 @@
 /* ==========================================================================
-   THE KRAFTER, OPENING SCENE
-   Paper on the left, the portrait on the right. The photograph is cut into
-   vertical bands that settle into one image as the page becomes ready; the
-   official lockup and one status line carry the brand.
+   THE KRAFTER — OPENING SCENE
+   One mark, on liquid glass. Nothing else: no portrait, no percentage, no
+   progress bar, no status text, no frame, no second title.
 
-   Rules: it stays light even when the visitor later chooses the dark theme,
-   because it is the brand, not the interface. Nothing moves under
-   prefers-reduced-motion, and the overlay is skipped entirely in that case.
+   The glass is painted entirely in CSS — layered radial gradients, a blurred
+   refraction body and one slow specular drift — so the first paint is the scene
+   and there is nothing to download before it can be shown.
    ========================================================================== */
 
 .intro {
@@ -14,128 +13,78 @@
   inset: 0;
   z-index: 320;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1.02fr) auto;
-  grid-template-areas:
-    "figure"
-    "col";
-  background: #f6f2e9;
+  place-items: center;
+  /* The field keeps its own paper/navy values instead of inheriting the theme
+     tokens: it is the brand, not the interface, and it must not flash between
+     themes on the first paint of a session. */
+  background: #f7f4ec;
   color: #0b1a2a;
   overflow: hidden;
-  clip-path: inset(0% 0% 0% 0%);
-  will-change: clip-path;
+  isolation: isolate;
+  animation: intro-backstop 1ms linear 3.4s forwards;
 }
 
-/* Hairline frame: the whole scene sits inside one quiet rule. */
-.intro__rule {
+/* --- the glass ----------------------------------------------------------- */
+
+.intro__glass {
   position: absolute;
-  inset: clamp(0.7rem, 1.4vw, 1.3rem);
-  border: 1px solid rgb(11 26 42 / 0.1);
+  inset: 0;
   pointer-events: none;
-  z-index: 3;
 }
 
-.intro__glow {
+/* 1. The pane: the ambient light the glass is sitting on. */
+.intro__pane {
   position: absolute;
-  inset: -25% 30% 30% -20%;
+  inset: -18%;
   background:
-    radial-gradient(46% 44% at 26% 30%, rgb(255 106 0 / 0.13), transparent 70%),
-    radial-gradient(50% 46% at 42% 78%, rgb(30 111 217 / 0.12), transparent 72%);
-  filter: blur(4px);
-  pointer-events: none;
+    radial-gradient(38% 34% at 26% 24%, rgb(255 106 0 / 0.16), transparent 68%),
+    radial-gradient(34% 30% at 78% 20%, rgb(30 111 217 / 0.13), transparent 70%),
+    radial-gradient(52% 44% at 62% 84%, rgb(242 178 62 / 0.14), transparent 72%),
+    radial-gradient(64% 60% at 50% 50%, #fffdf7 0%, #f5f1e6 54%, #ece6d6 100%);
+  filter: blur(6px);
 }
 
-/* --- the portrait ------------------------------------------------------- */
-
-.intro__figure {
-  grid-area: figure;
-  position: relative;
-  overflow: hidden;
-  min-height: 0;
-  /* The gaps between the bands show this warm surface: it gives the portrait
-     its striped relief without darkening the scene. */
-  background: radial-gradient(120% 90% at 66% 16%, #cbbca2 0%, #b9a88c 58%, #a6947a 100%);
+/* 2. The refraction: a wide, soft caustic that drifts. Its slow scale/translate
+      is what makes the surface read as liquid rather than as a flat tint. */
+.intro__caustic {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(28% 22% at 38% 42%, rgb(255 255 255 / 0.72), transparent 62%),
+    radial-gradient(22% 18% at 64% 56%, rgb(255 255 255 / 0.5), transparent 66%),
+    radial-gradient(40% 30% at 50% 62%, rgb(8 26 43 / 0.06), transparent 70%);
+  filter: blur(18px);
+  mix-blend-mode: soft-light;
+  animation: intro-drift 7s var(--ease-in-out-quint) infinite alternate;
 }
 
-.slice-portrait {
+/* 3. The rim: a hairline of specular light around the whole viewport, so the
+      glass has an edge without a border box. */
+.intro__rim {
   position: absolute;
   inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.6) 0%, transparent 18%),
+    linear-gradient(to top, rgb(8 26 43 / 0.07) 0%, transparent 22%);
+  opacity: 0.75;
 }
 
-.slice-portrait__still,
-.slice-portrait__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+/* --- the mark ------------------------------------------------------------ */
 
-.slice-portrait__still {
-  object-fit: cover;
-  object-position: center 10%;
-  filter: saturate(0.96);
-  transform: scale(1.01);
-  transition: opacity 700ms var(--ease-out-expo);
-}
-
-.slice-portrait__canvas {
-  opacity: 0;
-  transition: opacity 900ms var(--ease-out-expo);
-}
-
-.slice-portrait__canvas.is-live {
-  opacity: 1;
-}
-
-/* A soft paper edge where the photograph meets the type. */
-.intro__figure::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 42%;
-  background: linear-gradient(to top, #f6f2e9 2%, rgb(246 242 233 / 0.55) 38%, transparent 100%);
-  pointer-events: none;
-}
-
-/* --- the left column ---------------------------------------------------- */
-
-.intro__col {
-  grid-area: col;
+.intro__mark {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(1.4rem, 3vh, 2.4rem);
-  padding: clamp(1.6rem, 4vw, 3.2rem) clamp(1.3rem, 5vw, 3.6rem) clamp(1.5rem, 3.4vw, 2.8rem);
-}
-
-.intro__tag,
-.intro__place {
-  font-family: var(--font-mono);
-  font-size: clamp(0.54rem, 0.7vw, 0.64rem);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgb(11 26 42 / 0.5);
-}
-
-.intro__centre {
   display: grid;
-  justify-items: center;
-  gap: clamp(1.3rem, 3.4vh, 2.2rem);
-  text-align: center;
-  /* Optical centre: slightly above the geometric middle reads as balanced. */
-  transform: translateY(-2.5%);
+  place-items: center;
+  will-change: transform, opacity;
 }
 
 .intro__logo {
   display: block;
-  height: auto;
-  width: clamp(196px, 52vw, 252px);
+  width: clamp(168px, 40vw, 236px);
   aspect-ratio: 760 / 663;
-  filter: drop-shadow(0 16px 26px rgb(11 26 42 / 0.12));
-  animation: intro-breathe 7.5s var(--ease-in-out-quint) infinite;
+  filter: drop-shadow(0 18px 30px rgb(8 26 43 / 0.14));
+  animation: intro-mark-in 620ms var(--ease-out-expo) both;
 }
 
 .intro__logo .brand-logo__img {
@@ -145,228 +94,41 @@
   max-width: none;
 }
 
-@keyframes intro-breathe {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
+@keyframes intro-mark-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
   }
-  50% {
-    transform: translateY(-5px) scale(1.008);
-  }
-}
-
-/* --- status line and segmented gauge ------------------------------------ */
-
-.intro__load {
-  display: grid;
-  justify-items: center;
-  gap: 0.85rem;
-  margin-top: clamp(0.2rem, 1.2vh, 0.7rem);
-}
-
-.intro__label {
-  font-family: var(--font-mono);
-  font-size: clamp(0.56rem, 0.72vw, 0.66rem);
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
-  text-transform: uppercase;
-  color: rgb(11 26 42 / 0.62);
-}
-
-.intro__gauge {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: clamp(168px, 22vw, 214px);
-}
-
-.intro__band {
-  flex: 1;
-  height: 6px;
-  background: rgb(11 26 42 / 0.05);
-  box-shadow: inset 0 0 0 1px rgb(11 26 42 / 0.2);
-  transition: background-color 220ms linear, box-shadow 220ms linear;
-}
-
-.intro__band[data-on="1"] {
-  background: #0b1a2a;
-  box-shadow: inset 0 0 0 1px #0b1a2a;
-}
-
-/* --- bottom line -------------------------------------------------------- */
-
-.intro__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.intro__skip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid rgb(11 26 42 / 0.16);
-  border-radius: 999px;
-  background: transparent;
-  color: #0b1a2a;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 240ms var(--ease-out-expo), background-color 240ms var(--ease-out-expo);
-}
-
-.intro__skip span {
-  padding: 0.1rem 0.3rem;
-  border-radius: 3px;
-  background: rgb(11 26 42 / 0.07);
-  font-size: 0.5rem;
-  letter-spacing: 0.12em;
-}
-
-.intro__skip:hover,
-.intro__skip:focus-visible {
-  border-color: #ff6a00;
-  background: rgb(255 106 0 / 0.07);
-}
-
-/* --- desktop: portrait on the right, type on paper ---------------------- */
-
-@media (min-width: 900px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 33vw);
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "col figure";
-  }
-
-  .intro__col {
-    padding: clamp(2rem, 4.6vh, 3.4rem) clamp(2rem, 4.4vw, 4.2rem) clamp(1.8rem, 4vh, 3rem);
-  }
-
-  .intro__figure::after {
-    inset: 0;
-    width: 18%;
-    height: auto;
-    background: linear-gradient(to right, #f6f2e9 0%, rgb(246 242 233 / 0.42) 58%, transparent 100%);
-  }
-
-  .intro__centre {
-    gap: clamp(1.6rem, 4vh, 2.6rem);
-  }
-
-  .intro__logo {
-    width: clamp(238px, 24vw, 330px);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* --- dark theme: the same scene, after dark ------------------------------ */
-
-[data-theme="dark"] .intro {
-  background: #061019;
-  color: #f5f2ea;
-}
-
-[data-theme="dark"] .intro__rule {
-  border-color: rgb(255 255 255 / 0.1);
-}
-
-[data-theme="dark"] .intro__glow {
-  background:
-    radial-gradient(48% 46% at 28% 26%, rgb(255 106 0 / 0.2), transparent 70%),
-    radial-gradient(52% 48% at 48% 82%, rgb(38 120 214 / 0.18), transparent 74%);
-}
-
-[data-theme="dark"] .intro__tag,
-[data-theme="dark"] .intro__place,
-[data-theme="dark"] .intro__label {
-  color: rgb(245 242 234 / 0.56);
-}
-
-[data-theme="dark"] .intro__band {
-  background: rgb(255 255 255 / 0.04);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
-}
-
-[data-theme="dark"] .intro__band[data-on="1"] {
-  background: #f5f2ea;
-  box-shadow: inset 0 0 0 1px #f5f2ea;
-}
-
-[data-theme="dark"] .intro__skip {
-  border-color: rgb(255 255 255 / 0.16);
-  color: #f5f2ea;
-}
-
-[data-theme="dark"] .intro__skip span {
-  background: rgb(255 255 255 / 0.09);
-}
-
-[data-theme="dark"] .intro__figure {
-  /* In the light scene the gaps show warm paper. After dark, the same gaps are
-     cut through a deep navy plate, as in the reference: the stripes stay
-     visible while the photograph stays whole. */
-  background: radial-gradient(120% 90% at 62% 14%, #16293c 0%, #0f2031 56%, #071320 100%);
-}
-
-[data-theme="dark"] .intro__figure::after {
-  background: linear-gradient(to top, #061019 2%, rgb(6 16 25 / 0.55) 38%, transparent 100%);
-}
-
-/* The photograph itself is cooled at the edge only, never crushed: the glow of
-   the dark scene should feel lit, not dimmed. */
-[data-theme="dark"] .slice-portrait__canvas {
-  filter: saturate(0.96) brightness(0.97);
-}
-
-/* The lockup is shown at a size where its own navy reads fine; it only needs
-   a warm breath behind it, as if lit from the room, not a neon outline. */
-[data-theme="dark"] .intro__logo {
-  position: relative;
-  filter: drop-shadow(0 22px 34px rgb(0 0 0 / 0.6));
-}
-
-[data-theme="dark"] .intro__logo::before {
-  content: "";
-  position: absolute;
-  inset: -34% -30%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    rgb(255 106 0 / 0.16) 0%,
-    rgb(255 106 0 / 0.05) 46%,
-    transparent 72%
-  );
-  pointer-events: none;
-}
-
-[data-theme="dark"] .intro__logo .brand-logo__img {
-  filter:
-    drop-shadow(0 0 1px rgb(255 255 255 / 0.32))
-    drop-shadow(0 0 14px rgb(255 236 214 / 0.16));
-}
-
-@media (min-width: 900px) {
-  [data-theme="dark"] .intro__figure::after {
-    background: linear-gradient(to right, #061019 0%, rgb(6 16 25 / 0.5) 58%, transparent 100%);
+@keyframes intro-drift {
+  from {
+    transform: translate3d(-1.2%, 1%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1.4%, -1.2%, 0) scale(1.06);
   }
 }
 
-/* The boot script hides the overlay before paint when motion is reduced. */
+/* While the overlay is up the hero holds its entrance, so the two reveals never
+   cross. `.intro-active` is set by the component, removed on exit, and the boot
+   script's no-scroll timeout is the guarantee it cannot get stuck. */
+html.intro-active {
+  overflow: hidden;
+}
+
+/* The boot script hides the overlay before paint when motion is reduced or the
+   session already saw it. */
 html.intro-off .intro {
   display: none;
 }
 
-/* Backstop: if a chunk ever fails to load after paint, the opening scene fades
-   itself out instead of trapping the visitor behind a frozen overlay. */
-.intro {
-  animation: intro-backstop 1ms linear 9s forwards;
-}
-
+/* Backstop: if a chunk fails after paint, the scene leaves on its own instead of
+   trapping the visitor behind a frozen surface. */
 @keyframes intro-backstop {
   to {
     opacity: 0;
@@ -375,12 +137,60 @@ html.intro-off .intro {
   }
 }
 
+/* --- dark ---------------------------------------------------------------- */
+
+[data-theme="dark"] .intro {
+  background: #061019;
+  color: #f5f2ea;
+}
+
+[data-theme="dark"] .intro__pane {
+  background:
+    radial-gradient(38% 34% at 26% 22%, rgb(255 122 24 / 0.24), transparent 66%),
+    radial-gradient(34% 30% at 78% 20%, rgb(38 120 214 / 0.28), transparent 70%),
+    radial-gradient(54% 46% at 60% 86%, rgb(255 122 24 / 0.16), transparent 74%),
+    radial-gradient(66% 62% at 50% 50%, #0d2133 0%, #081826 56%, #050d15 100%);
+}
+
+[data-theme="dark"] .intro__caustic {
+  background:
+    radial-gradient(26% 20% at 40% 42%, rgb(255 255 255 / 0.18), transparent 64%),
+    radial-gradient(20% 16% at 62% 58%, rgb(255 255 255 / 0.12), transparent 68%);
+  mix-blend-mode: screen;
+}
+
+[data-theme="dark"] .intro__rim {
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.12) 0%, transparent 20%),
+    linear-gradient(to top, rgb(0 0 0 / 0.4) 0%, transparent 24%);
+}
+
+[data-theme="dark"] .intro__logo {
+  filter: drop-shadow(0 24px 38px rgb(0 0 0 / 0.62));
+}
+
+/* The artwork's navy would sink into a near-black field: a whisper of light
+   behind it keeps the lockup legible without tinting the logo itself. */
+[data-theme="dark"] .intro__mark::before {
+  content: "";
+  position: absolute;
+  inset: -46% -34%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgb(255 236 214 / 0.16) 0%,
+    rgb(255 106 0 / 0.07) 46%,
+    transparent 72%
+  );
+}
+
+/* --- reduced motion: the same scene, already assembled ------------------- */
+
 @media (prefers-reduced-motion: reduce) {
   .intro,
   .intro__logo,
-  .slice-portrait__still,
-  .slice-portrait__canvas {
+  .intro__caustic {
     animation: none;
-    transition: none;
   }
 }

@@ -135,7 +135,7 @@ export const fr = {
 
   home: {
     selected: {
-      index: "01",
+      index: "02",
       kicker: "Travaux sélectionnés",
       title: "Projets qui tiennent debout",
       intro:
@@ -147,7 +147,7 @@ export const fr = {
       hint: "Faites tourner le carrousel, ou utilisez les flèches du clavier.",
     },
     designCode: {
-      index: "02",
+      index: "03",
       kicker: "Expérience interactive",
       title: "Design × Code",
       intro:
@@ -186,8 +186,39 @@ export const fr = {
       ],
       hint: "Continuez à faire défiler",
     },
+    competencies: {
+      index: "01",
+      kicker: "Compétences",
+      titleLead: "Ce que je",
+      titleEm: "maîtrise",
+      intro:
+        "Seize outils, quatre familles, aucune barre de progression. Ce sont ceux que j’utilise réellement, du premier composant React au dernier déploiement.",
+      cta: "Explorer mes compétences",
+      groups: [
+        {
+          id: "frontend",
+          label: "Frontend Engineering",
+          note: "Les fondations, puis React et Next.js pour construire des interfaces typées et rapides.",
+        },
+        {
+          id: "creative",
+          label: "UI/UX & Creative Development",
+          note: "De la maquette Figma au mouvement : le design et son exécution dans le même geste.",
+        },
+        {
+          id: "data",
+          label: "Data & Intégrations",
+          note: "Authentification, base de données et services tiers, branchés proprement.",
+        },
+        {
+          id: "tools",
+          label: "Outils & Workflow",
+          note: "Versionner, livrer, recommencer : le quotidien de la mise en production.",
+        },
+      ],
+    },
     services: {
-      index: "07",
+      index: "05",
       kicker: "Services",
       title: "Ce que je fais",
       intro:
@@ -195,7 +226,7 @@ export const fr = {
       cta: "Voir le détail des services",
     },
     process: {
-      index: "08",
+      index: "06",
       kicker: "Méthode",
       title: "Comment je travaille",
       intro:
@@ -245,7 +276,7 @@ export const fr = {
       ],
     },
     story: {
-      index: "05",
+      index: "09",
       kicker: "La marque",
       titleLead: "L’histoire de",
       titleEm: "THE KRAFTER",
@@ -261,7 +292,7 @@ export const fr = {
       signatureLine: "Designed in Benin. Built for the digital world.",
     },
     journey: {
-      index: "06",
+      index: "04",
       kicker: "Parcours & communauté",
       title: "Ce qui m’a construit",
       intro:
@@ -325,7 +356,7 @@ export const fr = {
       ],
     },
     faq: {
-      index: "10",
+      index: "07",
       kicker: "Questions directes",
       title: "Les réponses courtes",
       intro:
@@ -359,7 +390,7 @@ export const fr = {
       ],
     },
     academic: {
-      index: "02",
+      index: "01",
       kicker: "Formation",
       title: "Deux parcours, en parallèle",
       note: "Les deux sont en cours. Je ne publie ni date de diplôme ni mention.",
@@ -369,7 +400,7 @@ export const fr = {
       programmeLabel: "Parcours",
     },
     communities: {
-      index: "03",
+      index: "02",
       kicker: "Communautés & engagement",
       title: "Là où j’apprends en équipe",
       intro:
@@ -380,7 +411,7 @@ export const fr = {
       resultNote: "Résultat obtenu en communauté, distinct des hackathons.",
     },
     experiences: {
-      index: "04",
+      index: "03",
       kicker: "Hackathons & expériences",
       title: "Sur le terrain",
       intro:
@@ -394,7 +425,7 @@ export const fr = {
       teamNote: "Résultat d’équipe",
     },
     philosophy: {
-      index: "05",
+      index: "04",
       kicker: "Philosophie",
       title: "Trois convictions",
       items: [
@@ -441,7 +472,7 @@ export const fr = {
       ],
     },
     approach: {
-      index: "09",
+      index: "05",
       kicker: "Approche",
       title: "Design et développement, même geste",
       text: "Je travaille en boucle courte : une intention de design, un prototype, un composant, un test sur appareil réel. Les allers-retours entre Figma et l’éditeur de code sont volontaires : c’est là que naissent les détails justes : un espacement, une vitesse d’animation, une couleur d’état.",
@@ -451,6 +482,11 @@ export const fr = {
         "Animation pensée dès la maquette (GSAP, anime.js, Three.js)",
         "Contrôle d’accessibilité avant livraison",
       ],
+    },
+    selected: {
+      index: "08",
+      kicker: "Projets sélectionnés",
+      note: "Six études de cas documentées.",
     },
     cta: {
       title: "La suite ?",
@@ -724,7 +760,7 @@ export const fr = {
     answerBlog:
       "Le journal est en préparation : aucun article n’est publié à ce jour. Trois sujets sont annoncés sur la page Journal.",
     answerDesign:
-      "La direction artistique est éditoriale et architecturale : typographie Instrument Sans et Bodoni Moda, palette paper / navy / orange, beaucoup d’espace négatif et un orange utilisé avec intention.",
+      "La direction artistique est éditoriale et architecturale : une seule typographie, Manrope, épaulée par IBM Plex Mono pour les index et les annotations, palette paper / navy / orange, beaucoup d’espace négatif et un orange utilisé avec intention.",
     answerMotion:
       "GSAP orchestre les timelines (hero, révélations au scroll, section Design × Code épinglée, transitions Flip), anime.js dessine les tracés SVG, Three.js anime la scène orbitale du hero.",
   },
@@ -888,7 +924,7 @@ export const en: typeof fr = {
 
   home: {
     selected: {
-      index: "01",
+      index: "02",
       kicker: "Selected work",
       title: "Projects that hold up",
       intro:
@@ -900,7 +936,7 @@ export const en: typeof fr = {
       hint: "Turn the carousel, or use the arrow keys.",
     },
     designCode: {
-      index: "02",
+      index: "03",
       kicker: "Interactive experience",
       title: "Design × Code",
       intro:
@@ -939,8 +975,39 @@ export const en: typeof fr = {
       ],
       hint: "Keep scrolling",
     },
+    competencies: {
+      index: "01",
+      kicker: "Competencies",
+      titleLead: "What I",
+      titleEm: "master",
+      intro:
+        "Sixteen tools, four families, no progress bars. These are the ones I actually use, from the first React component to the last deploy.",
+      cta: "Explore my competencies",
+      groups: [
+        {
+          id: "frontend",
+          label: "Frontend Engineering",
+          note: "The foundations, then React and Next.js to build fast, typed interfaces.",
+        },
+        {
+          id: "creative",
+          label: "UI/UX & Creative Development",
+          note: "From the Figma frame to the motion: design and its execution in one gesture.",
+        },
+        {
+          id: "data",
+          label: "Data & Integrations",
+          note: "Authentication, databases and third-party services, wired properly.",
+        },
+        {
+          id: "tools",
+          label: "Tools & Workflow",
+          note: "Version, ship, repeat: the everyday of getting to production.",
+        },
+      ],
+    },
     services: {
-      index: "07",
+      index: "05",
       kicker: "Services",
       title: "What I do",
       intro:
@@ -948,7 +1015,7 @@ export const en: typeof fr = {
       cta: "See services in detail",
     },
     process: {
-      index: "08",
+      index: "06",
       kicker: "Method",
       title: "How I work",
       intro:
@@ -998,7 +1065,7 @@ export const en: typeof fr = {
       ],
     },
     story: {
-      index: "05",
+      index: "09",
       kicker: "The brand",
       titleLead: "The story of",
       titleEm: "THE KRAFTER",
@@ -1014,7 +1081,7 @@ export const en: typeof fr = {
       signatureLine: "Designed in Benin. Built for the digital world.",
     },
     journey: {
-      index: "06",
+      index: "04",
       kicker: "Background & community",
       title: "What built me",
       intro:
@@ -1078,7 +1145,7 @@ export const en: typeof fr = {
       ],
     },
     faq: {
-      index: "10",
+      index: "07",
       kicker: "Straight answers",
       title: "The short answers",
       intro:
@@ -1112,7 +1179,7 @@ export const en: typeof fr = {
       ],
     },
     academic: {
-      index: "02",
+      index: "01",
       kicker: "Education",
       title: "Two paths, in parallel",
       note: "Both are ongoing. I publish no graduation date and no distinction.",
@@ -1122,7 +1189,7 @@ export const en: typeof fr = {
       programmeLabel: "Track",
     },
     communities: {
-      index: "03",
+      index: "02",
       kicker: "Communities & engagement",
       title: "Where I learn as a team",
       intro:
@@ -1133,7 +1200,7 @@ export const en: typeof fr = {
       resultNote: "A result earned as a community, distinct from hackathons.",
     },
     experiences: {
-      index: "04",
+      index: "03",
       kicker: "Hackathons & experiences",
       title: "On the ground",
       intro:
@@ -1147,7 +1214,7 @@ export const en: typeof fr = {
       teamNote: "Team result",
     },
     philosophy: {
-      index: "05",
+      index: "04",
       kicker: "Philosophy",
       title: "Three convictions",
       items: [
@@ -1194,7 +1261,7 @@ export const en: typeof fr = {
       ],
     },
     approach: {
-      index: "09",
+      index: "05",
       kicker: "Approach",
       title: "Design and development, one gesture",
       text: "I work in short loops: a design intention, a prototype, a component, a test on a real device. Moving back and forth between Figma and the code editor is deliberate: that is where the right details appear: a spacing, an animation speed, a state colour.",
@@ -1204,6 +1271,11 @@ export const en: typeof fr = {
         "Motion considered from the mockup stage (GSAP, anime.js, Three.js)",
         "Accessibility checks before delivery",
       ],
+    },
+    selected: {
+      index: "08",
+      kicker: "Selected projects",
+      note: "Six documented case studies.",
     },
     cta: {
       title: "What next?",
@@ -1475,7 +1547,7 @@ export const en: typeof fr = {
     answerBlog:
       "The journal is being prepared: no article is published yet. Three topics are announced on the Journal page.",
     answerDesign:
-      "The art direction is editorial and architectural: Instrument Sans and Bodoni Moda, a paper / navy / orange palette, generous negative space and orange used with intent.",
+      "The art direction is editorial and architectural: one typeface, Manrope, supported by IBM Plex Mono for indices and annotations, a paper / navy / orange palette, generous negative space and orange used with intent.",
     answerMotion:
       "GSAP drives the timelines (hero, scroll reveals, pinned Design × Code section, Flip transitions), anime.js draws the SVG paths, Three.js animates the hero orbital scene.",
   },

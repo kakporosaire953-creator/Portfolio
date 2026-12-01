@@ -345,8 +345,7 @@ function DrumCard({
   return (
     <Link
       href={`/projets/${project.slug}`}
-      className="drum__card liquid"
-      data-glass
+      className="drum__card"
       data-cursor={t.common.cursorView}
       aria-label={`${project.title} · ${t.common.viewCase}`}
       onFocus={onFocus}
@@ -363,7 +362,7 @@ function DrumCard({
         <span className="drum__tagline">{project.tagline[locale]}</span>
         <span className="drum__stack">
           {project.stack.slice(0, 3).map((item) => (
-            <span className="tag" key={item}>
+            <span className="drum__tech" key={item}>
               {item}
             </span>
           ))}

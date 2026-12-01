@@ -40,7 +40,7 @@ export function DesignCodePanel({ id }: PanelProps) {
         <svg viewBox="0 0 480 380" role="img" aria-label="Interface design">
           {frame}
           <rect x="24" y="24" width="196" height="332" fill="var(--paper-soft)" />
-          <text x="48" y="128" fontFamily="var(--font-serif)" fontSize="76" fontStyle="italic" fill="var(--ink)">
+          <text x="48" y="128" fontFamily="var(--font-sans)" fontSize="76" fontWeight="700" fill="var(--ink)">
             Aa
           </text>
           <rect x="48" y="158" width="120" height="6" fill="var(--orange)" />
@@ -143,7 +143,7 @@ export function DesignCodePanel({ id }: PanelProps) {
             <rect x="336" y="34" width="34" height="5" />
             <rect x="380" y="34" width="22" height="5" />
           </g>
-          <text x="48" y="118" fontFamily="var(--font-serif)" fontSize="42" fontStyle="italic" fill="var(--ink)">
+          <text x="48" y="118" fontFamily="var(--font-sans)" fontSize="42" fontWeight="600" fill="var(--ink)">
             Impact.
           </text>
           <rect x="48" y="136" width="130" height="5" fill="var(--orange)" />
