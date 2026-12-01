@@ -198,6 +198,9 @@ Voir `03-nettoyage-reputation.md`.
 | `https://kakpo-rosaire.vercel.app/sitemap.xml` | 12 URL, `lastmod` `2026-10-26` |
 | `https://kakpo-rosaire.vercel.app/a-propos/` | réponse directe, FAQ et pied de page rendus, titre attendu |
 | `https://kakpo-rosaire.vercel.app/competences/` | liens contextuels rendus |
+| Balise `google-site-verification` | une seule occurrence par page dans l'export (accueil, À propos, Journal, 404, étude de cas), positionnée dans le `<head>` |
+
+La présence de la balise sur la production n'a pas pu être relue directement : les requêtes sortantes de cet environnement vers la production échouent, et l'outil de récupération de pages ne restitue pas le contenu du `<head>`. Ce qui est vérifié ici est l'export généré par le build déployé, commit `dbb38a9`. Dans la Search Console, la vérification elle-même tranchera.
 
 Fait après la fusion du lot : le déploiement Vercel porte les changements.
 
