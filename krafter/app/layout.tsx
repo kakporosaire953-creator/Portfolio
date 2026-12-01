@@ -26,6 +26,7 @@ import { BASE_PATH, asset } from "@/lib/utils/asset";
 import {
   SITE_DESCRIPTION,
   SITE_TITLE,
+  GOOGLE_SITE_VERIFICATION,
   OG_IMAGE,
   siteGraph,
   sitePage,
@@ -100,6 +101,10 @@ export const metadata: Metadata = {
   // Stated once, in <head>, for crawlers that read it rather than infer it.
   other: {
     "content-language": "fr, en",
+    // Proof of ownership for Google Search Console, URL-prefix property.
+    // Delete this line once the property is verified by another method, or
+    // Google will lose the proof and ask for it again.
+    "google-site-verification": GOOGLE_SITE_VERIFICATION,
   },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false },
