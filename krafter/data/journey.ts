@@ -142,7 +142,6 @@ export const experiences: Experience[] = [
   {
     id: "arduino-days",
     name: "Arduino Days 2026",
-    year: "2026",
     kind: "event",
     detail: {
       fr: "Participation à l’événement organisé à Sèmè City Open Park : matériel, capteurs et culture du prototype.",
@@ -152,7 +151,6 @@ export const experiences: Experience[] = [
   {
     id: "cursor-hackathon",
     name: "Cursor Hackathon 2026",
-    year: "2026",
     kind: "competition",
     detail: {
       fr: "Participation au hackathon. Aucun classement individuel n’a été communiqué, donc aucun n’est affiché.",
@@ -162,7 +160,6 @@ export const experiences: Experience[] = [
   {
     id: "epitech-pool",
     name: "Piscine immersive Epitech 2026",
-    year: "2026",
     kind: "immersion",
     detail: {
       fr: "Participation à l’expérience immersive organisée par Epitech. Une expérience intensive, pas une inscription universitaire.",

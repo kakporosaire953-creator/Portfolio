@@ -109,7 +109,11 @@ export function DesignCode() {
               <SplitHeading as="h2" className="title-1 designcode__title" id="designcode-title">
                 {t.home.designCode.title}
               </SplitHeading>
-              <p className="lede designcode__intro">{t.home.designCode.intro}</p>
+              {/* Hidden on phones, so this copy of the intro is for desktop only.
+                  The visible text is the one in `.designcode__mobile`. */}
+              <p className="lede designcode__intro" aria-hidden="true">
+                {t.home.designCode.intro}
+              </p>
 
               <div className="designcode__steps">
                 {steps.map((step, index) => (
@@ -163,9 +167,9 @@ export function DesignCode() {
         <span className="section-index meta">
           {t.home.designCode.index} / {t.home.designCode.kicker}
         </span>
-        <SplitHeading as="h2" className="title-1 designcode__title">
-          {t.home.designCode.title}
-        </SplitHeading>
+        {/* The sticky composition above already carries the h2 and the intro;
+            this mobile block is the same section laid out vertically, so it must
+            not repeat the heading for a crawler. */}
         <p className="lede designcode__intro" style={{ marginBottom: "2rem" }}>
           {t.home.designCode.intro}
         </p>
@@ -174,7 +178,7 @@ export function DesignCode() {
           {steps.map((step, index) => (
             <div className="designcode__mobile-item" key={`m-${step.id}`} data-reveal>
               <div className="designcode__mobile-head">
-                <span className="designcode__mobile-label">{step.label}</span>
+                <h3 className="designcode__mobile-label">{step.label}</h3>
                 <span className="meta">
                   0{index + 1} · {step.caption}
                 </span>

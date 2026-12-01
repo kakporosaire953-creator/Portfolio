@@ -276,6 +276,9 @@ export function ProjectDrum() {
               <DrumCard
                 project={project}
                 locale={locale}
+                /* Only the card facing the visitor loads eagerly; the rest of
+                   the drum is decoration until it is rotated into view. */
+                eager={index === 0}
                 onFocus={() => !still && goTo(index, 0.7)}
               />
             </div>
@@ -330,10 +333,12 @@ export function ProjectDrum() {
 function DrumCard({
   project,
   locale,
+  eager,
   onFocus,
 }: {
   project: Project;
   locale: "fr" | "en";
+  eager: boolean;
   onFocus: () => void;
 }) {
   const { t } = useLocale();
@@ -347,7 +352,7 @@ function DrumCard({
       onFocus={onFocus}
     >
       <span className="drum__media">
-        <ProjectCover project={project} priority />
+        <ProjectCover project={project} priority={eager} />
         <span className="drum__index num">{project.index}</span>
       </span>
       <span className="drum__caption">

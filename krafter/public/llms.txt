@@ -1,0 +1,47 @@
+# THE KRAFTER, portfolio of Rosaire Kakpo
+
+> Portfolio of Rosaire Kakpo (THE KRAFTER), frontend developer and UI/UX designer
+> based in Cotonou, Benin. React, Next.js, TypeScript, GSAP, design systems.
+
+This file is a short navigation aid for systems that choose to read it. It is
+not a substitute for the HTML, the sitemap or the structured data, and it is not
+required by Google. Everything below is a real, public page.
+
+## Identity
+- Name: Rosaire Kakpo
+- Creative identity: THE KRAFTER
+- Role: Frontend Developer × UI/UX Designer, tech content creator
+- Location: Cotonou, Benin
+- Education: Institut Universitaire Les Cours Sonou (second year);
+  FLLAC (second year of English)
+- Communities: The InnerBuild (3rd place season one, 2nd place season two),
+  Excellence Team, Lynus Labo
+- Experiences: MIABE Hackathon (8th place as a team), Arduino Days 2026,
+  Cursor Hackathon 2026, Epitech immersive pool 2026
+- Languages: French, English
+
+## Main pages
+- [Home](https://kakpo-rosaire.vercel.app/): positioning, selected projects, method
+- [About](https://kakpo-rosaire.vercel.app/a-propos): background, education,
+  communities, hackathons, short answers
+- [Projects](https://kakpo-rosaire.vercel.app/projets): twelve projects, six with
+  full case studies
+- [Services](https://kakpo-rosaire.vercel.app/services): frontend development,
+  UI/UX design, digital products, e-commerce
+- [Skills](https://kakpo-rosaire.vercel.app/competences): tools actually used
+- [Contact](https://kakpo-rosaire.vercel.app/contact): email and contact form
+
+## Documented case studies
+- [SkillBridge](https://kakpo-rosaire.vercel.app/projets/skillbridge)
+- [Campusly](https://kakpo-rosaire.vercel.app/projets/campusly)
+- [Blue Inova](https://kakpo-rosaire.vercel.app/projets/blue-inova)
+- [Apple Confidence](https://kakpo-rosaire.vercel.app/projets/apple-confidence)
+- [Tontine Chain](https://kakpo-rosaire.vercel.app/projets/tontine-chain)
+- [Portfolio Synnova](https://kakpo-rosaire.vercel.app/projets/portfolio-synnova)
+
+## Notes on accuracy
+- No performance score, client count, testimonial or award is published unless
+  it is verified.
+- Aura, Contravo, Gentube, Bendjo, Waaloge and Ever After Events are listed but
+  still being documented: they have no case study page.
+- Epitech appears only as an immersive experience, never as a current school.

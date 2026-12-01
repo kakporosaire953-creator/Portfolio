@@ -120,11 +120,13 @@ export function Hero() {
           <h1 className="hero__name" id="hero-title" data-hero-name>
             <span className="line-mask hero__name-line">
               <span>{t.hero.firstName}</span>
-            </span>
+            </span>{" "}
             <span className="line-mask hero__name-line hero__name-line--serif">
               <span>
                 {t.hero.lastName}
-                <span className="hero__name-dot">.</span>
+                <span className="hero__name-dot" aria-hidden="true">
+                  .
+                </span>
               </span>
             </span>
           </h1>
@@ -163,8 +165,13 @@ export function Hero() {
           <OrbitStage className="hero__orbit" data-parallax="0.05" />
           <figure className="hero__portrait" data-hero-portrait>
             {/* eslint-disable-next-line @next/next/no-img-element -- hero asset */}
+            {/* Two real widths: the 720px file is what a phone actually needs,
+                the 1254px one is for the desktop plate. Smaller LCP payload on
+                mobile without a layout shift, since both are square. */}
             <img
               src={asset("/images/portrait-hero.jpg")}
+              srcSet={`${asset("/images/portrait-hero-720.jpg")} 720w, ${asset("/images/portrait-hero.jpg")} 1254w`}
+              sizes="(max-width: 767px) 56vw, (max-width: 1023px) 56vw, 420px"
               alt={t.hero.portraitAlt}
               width={1254}
               height={1254}

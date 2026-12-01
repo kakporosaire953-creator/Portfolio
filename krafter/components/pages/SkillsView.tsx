@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { ArrowRight } from "@/components/navigation/Glyphs";
 import { skillGroups } from "@/data/services";
 
 /**
@@ -201,6 +203,29 @@ export function SkillsView() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Contextual internal links: each one names where it leads, so the trail
+          between skills, work and services stays readable for crawlers and
+          for people. */}
+      <section className="section-tight" aria-labelledby="skills-related-title">
+        <div className="shell">
+          <h2 className="related-links__title" id="skills-related-title">
+            {t.skills.related.title}
+          </h2>
+
+          <ul className="related-links" data-reveal-stagger>
+            {t.skills.related.links.map((link) => (
+              <li className="related-links__item" key={link.href} data-reveal-item>
+                <Link href={link.href} className="related-links__link">
+                  <span className="related-links__label">{link.label}</span>
+                  <span className="related-links__text">{link.text}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
