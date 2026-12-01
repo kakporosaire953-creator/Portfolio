@@ -106,7 +106,7 @@ export function CaseStudyView({ project }: { project: Project }) {
               <span className="case-aside__label">{t.projects.caseStudy.stack}</span>
               <div className="case-aside__tags">
                 {project.stack.map((tech) => (
-                  <span className="tag" key={tech}>
+                  <span className="case-aside__tech" key={tech}>
                     {tech}
                   </span>
                 ))}

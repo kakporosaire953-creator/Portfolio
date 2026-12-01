@@ -79,11 +79,11 @@ export function ServicesView() {
             <h2 className="title-2">{t.services.listTitle}</h2>
           </SectionHead>
 
-          <div className="service-blocks">
+          <div className="service-blocks" data-reveal-stagger>
             {services.map((service) => (
-              <article className="service-block" id={service.id} key={service.id} data-reveal>
-                <span className="num-band service-block__band" aria-hidden="true">
-                  <span className="num-band__num">{service.index}</span>
+              <article className="service-block" id={service.id} key={service.id} data-reveal-item>
+                <span className="service-block__index" aria-hidden="true">
+                  {service.index}
                 </span>
                 <div className="service-block__head">
                   <h3 className="service-block__title">{service.title[locale]}</h3>
@@ -134,9 +134,9 @@ export function ServicesView() {
 
           <ol className="process-grid" data-reveal-stagger>
             {processSteps.map((step) => (
-              <li className="process-card liquid" key={step.index} data-reveal-item data-glass>
-                <span className="num-band process-card__band" aria-hidden="true">
-                  <span className="num-band__num">{step.index}</span>
+              <li className="process-card" key={step.index} data-reveal-item>
+                <span className="process-card__index" aria-hidden="true">
+                  {step.index}
                 </span>
                 <div className="process-card__body">
                   <h3 className="process-card__title">{step.label[locale]}</h3>

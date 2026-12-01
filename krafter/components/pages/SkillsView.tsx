@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
@@ -35,63 +34,12 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 export function SkillsView() {
   const { t, locale } = useLocale();
-  const wallRef = useRef<HTMLDivElement>(null);
 
   const total = skillGroups.reduce((sum, group) => sum + group.items.length, 0);
   const shipped = skillGroups.reduce(
     (sum, group) => sum + group.items.filter((item) => SHIPPED_HERE.has(item.name)).length,
     0,
   );
-
-  /**
-   * One delegated listener for the whole wall: the spotlight follows the pointer
-   * through CSS variables on the card under it, so nothing re-renders and the
-   * cleanup is a single call.
-   */
-  useEffect(() => {
-    const wall = wallRef.current;
-    if (!wall) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    let current: HTMLElement | null = null;
-    let frame = 0;
-    let point = { x: 0, y: 0 };
-
-    const paint = () => {
-      frame = 0;
-      if (!current) return;
-      const rect = current.getBoundingClientRect();
-      current.style.setProperty("--mx", `${point.x - rect.left}px`);
-      current.style.setProperty("--my", `${point.y - rect.top}px`);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      const card = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-tool]");
-      if (card !== current) {
-        current?.removeAttribute("data-lit");
-        current = card ?? null;
-        current?.setAttribute("data-lit", "");
-      }
-      if (!current) return;
-      point = { x: event.clientX, y: event.clientY };
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    const onLeave = () => {
-      current?.removeAttribute("data-lit");
-      current = null;
-    };
-
-    wall.addEventListener("pointermove", onMove, { passive: true });
-    wall.addEventListener("pointerleave", onLeave, { passive: true });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      wall.removeEventListener("pointermove", onMove);
-      wall.removeEventListener("pointerleave", onLeave);
-      current?.removeAttribute("data-lit");
-    };
-  }, []);
 
   return (
     <>
@@ -132,7 +80,7 @@ export function SkillsView() {
             </div>
           </dl>
 
-          <div className="tool-wall" ref={wallRef}>
+          <div className="tool-wall">
             {skillGroups.map((group, groupIndex) => (
               <section className="tool-group" key={group.id} data-reveal-stagger>
                 <header className="tool-group__head">

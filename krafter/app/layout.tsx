@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/instrument-sans/wght-italic.css";
-import "@fontsource-variable/bodoni-moda";
-import "@fontsource-variable/bodoni-moda/wght-italic.css";
-import "@fontsource-variable/jetbrains-mono";
+// MANROPE — one voice for the whole site: display, titles, navigation, body and
+// buttons. Variable, so the scale can move in real 400/500/600/700/800 steps
+// instead of synthesising weights it never had.
+import "@fontsource-variable/manrope";
+// IBM PLEX MONO — indices, technical labels, metadata, dates and small uppercase
+// annotations only. Never a paragraph. Static files at the three weights the
+// design actually uses.
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
 import "./styles/chrome.css";
 import "./styles/pages.css";
 import "./styles/glass.css";
 import "./styles/accents.css";
 import "./styles/intro.css";
+import "./styles/competencies.css";
 
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -143,9 +149,9 @@ if(!home||seen||noMotion){
   d.classList.remove('js-mask-pending');
 }else{
   d.classList.add('js-mask-pending');
-  setTimeout(function(){d.classList.remove('js-mask-pending');},3200);
+  setTimeout(function(){d.classList.remove('js-mask-pending');},1200);
   /* If any chunk fails after paint, the scroll lock must still release. */
-  setTimeout(function(){d.classList.remove('no-scroll');},9000);
+  setTimeout(function(){d.classList.remove('no-scroll');},2600);
 }
 }catch(e){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('js-mask-pending');}})();`;
 

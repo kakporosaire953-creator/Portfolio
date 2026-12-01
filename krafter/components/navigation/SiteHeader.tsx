@@ -46,7 +46,7 @@ export function SiteHeader() {
   // dialog is open, so there is never two competing "close" affordances.
   return (
     <header className={cn("site-header", compact && "is-compact")}>
-      <div className="site-header__inner glass">
+      <div className="site-header__inner glass" data-glass>
         <Link href="/" className="site-header__brand" aria-label={`THE KRAFTER · ${t.nav.home}`}>
           <span className="site-header__logo">
             <BrandLogo variant="header" />

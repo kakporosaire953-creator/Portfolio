@@ -6,7 +6,7 @@ import { DesignCode } from "@/components/sections/DesignCode";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
 import { JourneyTeaser } from "@/components/sections/JourneyTeaser";
 import { Process } from "@/components/sections/Process";
-import { Story } from "@/components/sections/Story";
+import { Competencies } from "@/components/sections/Competencies";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { fr } from "@/data/translations";
 import { pageMetadata } from "@/lib/seo";
@@ -31,12 +31,12 @@ export default function HomePage() {
     <>
       <Hero />
       <SignatureStrip />
+      <Competencies />
       <SelectedWork />
       <DesignCode />
       <JourneyTeaser />
       <ServicesPreview />
       <Process />
-      <Story />
       <ContactBand />
     </>
   );

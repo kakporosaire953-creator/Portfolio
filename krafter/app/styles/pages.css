@@ -73,30 +73,30 @@
   font-size: var(--step-display);
   /* Fallback for engines without container queries, then the real cap: the
      name can never be wider than the column that masks it. ROSAIRE measures
-     3.96em at weight 620, so 24cqw keeps a margin under the mask edge. */
-  font-size: min(var(--step-display), 24cqw);
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  font-weight: 620;
+     3.67em in Manrope 800 at this tracking, so 25cqw keeps a margin under the
+     mask edge. Re-measured after the type change, not carried over. */
+  font-size: min(var(--step-display), 25cqw);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
+/* The second line keeps the same typeface — the whole point of the redesign —
+   and changes voice through weight and case instead of through a serif. */
 .hero__name-line--serif {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-weight: 500;
   text-transform: none;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   font-size: clamp(3.4rem, 10.4vw, 10.4rem);
-  /* Kakpo. measures 3.57em with its optical left padding. */
-  font-size: min(clamp(3.4rem, 10.4vw, 10.4rem), 27cqw);
+  /* "Kakpo." measures 3.01em in Manrope 500 at this tracking. */
+  font-size: min(clamp(3.4rem, 10.4vw, 10.4rem), 28cqw);
   line-height: 0.92;
-  padding-left: 0.06em;
 }
 
 .hero__name-dot {
   color: var(--orange);
-  font-style: normal;
 }
 
 .hero__role {
@@ -112,7 +112,7 @@
   margin-top: clamp(2rem, 4.5vw, 3.4rem);
   max-width: 24ch;
   font-size: clamp(1.1rem, 1.6vw, 1.45rem);
-  font-weight: 560;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -378,7 +378,7 @@
 
 .signature-strip__word {
   font-size: clamp(1.05rem, 2vw, 1.55rem);
-  font-weight: 520;
+  font-weight: 500;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -496,7 +496,7 @@
 .work-card__title {
   font-size: clamp(1.35rem, 2.2vw, 2rem);
   letter-spacing: -0.035em;
-  font-weight: 570;
+  font-weight: 600;
 }
 
 .work-card__year {
@@ -696,7 +696,7 @@
 
 .designcode__step-label {
   font-size: clamp(1rem, 1.5vw, 1.35rem);
-  font-weight: 540;
+  font-weight: 500;
   letter-spacing: -0.02em;
   display: flex;
   align-items: baseline;
@@ -818,7 +818,7 @@
 
 .designcode__mobile-label {
   font-size: 1.3rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -882,7 +882,7 @@
 
 .service-row__title {
   font-size: clamp(1.2rem, 2.4vw, 2.1rem);
-  font-weight: 550;
+  font-weight: 500;
   letter-spacing: -0.035em;
 }
 
@@ -896,24 +896,16 @@
   color: var(--ink-mute);
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  transition: color 320ms var(--ease-out-expo), border-color 320ms var(--ease-out-expo),
-    background-color 320ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+  transition: color 320ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
 }
 
 .service-row:hover {
   padding-inline: clamp(0.4rem, 1.2vw, 1.2rem);
-  background: color-mix(in srgb, var(--orange) 4%, transparent);
 }
 
 .service-row:hover .service-row__arrow {
-  color: #fff;
-  background: var(--orange);
-  border-color: var(--orange);
-  transform: rotate(45deg);
+  color: var(--orange);
+  transform: translate(3px, -3px);
 }
 
 @media (max-width: 860px) {
@@ -934,42 +926,25 @@
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  gap: clamp(1.2rem, 2.6vw, 2.6rem);
+  border-top: 1px solid var(--line);
 }
 
-/* Services keeps four equal cards side by side: the number becomes the same
-   band as the home timeline, standing on the card's inner edge. */
+/* Services: the four steps are not cards either. Each one is a column set on a
+   hairline, numbered, with its own measure. */
 .process-card {
-  background: var(--paper);
-  padding: clamp(1rem, 1.6vw, 1.35rem);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(0.85rem, 1.4vw, 1.15rem);
   align-content: start;
-  align-items: stretch;
-  min-height: 15rem;
+  gap: 0.4rem;
+  padding-top: clamp(1rem, 1.8vw, 1.5rem);
+  border-top: 1px solid var(--line);
 }
 
-/* Two-class selectors on purpose: accents.css loads after this file, so a
-   single class would lose the cascade and the band would keep its page size. */
-.process-card .process-card__band {
-  --num-band-w: 32px;
-  height: auto;
-  align-self: stretch;
-  border-radius: 3px;
-}
-
-.process-card__band .num-band__num {
-  font-size: 0.94rem;
-  letter-spacing: 0.08em;
-}
-
-/* The band warms as the pointer crosses the card it belongs to. */
-.process-card:hover .num-band::before,
-.process-card:focus-within .num-band::before {
-  opacity: 0.5;
+.process-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
 }
 
 .process-card__body {
@@ -981,7 +956,7 @@
 
 .process-card__title {
   font-size: 1.02rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -1001,10 +976,6 @@
 @media (max-width: 560px) {
   .process-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .process-card {
-    min-height: 0;
   }
 }
 
@@ -1171,73 +1142,24 @@
   opacity: 0.4;
 }
 
-/* --- the card itself ------------------------------------------------------ */
+/* --- the step itself ----------------------------------------------------- */
 
+/* An open editorial block: the number sits on the axis, the copy stands beside
+   it with nothing drawn around it. The connector line and the active state do
+   the only signalling needed. */
 .process-step__card {
   position: relative;
   display: grid;
   gap: 0.5rem;
   width: 100%;
   max-width: min(30rem, 100%);
-  padding: clamp(1.05rem, 1.8vw, 1.5rem) clamp(1.15rem, 2vw, 1.7rem)
-    clamp(1.15rem, 2vw, 1.6rem);
-  /* Squarer than the global glass radius: an editorial sheet, not a widget. */
-  border-radius: 14px;
-  overflow: hidden;
+  padding-block: clamp(0.4rem, 1vw, 0.8rem);
   will-change: transform;
 }
 
-/* Detail level: a slow sheen that crosses the pane once per hover. It lives
-   under the copy (z-index 0) and only exists while the pointer is on the card. */
-.process-step__card::before {
-  content: "";
-  position: absolute;
-  inset: -30% -60%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(-42%) rotate(8deg);
-  background: linear-gradient(
-    100deg,
-    transparent 38%,
-    color-mix(in srgb, var(--glass-rim) 52%, transparent) 50%,
-    transparent 62%
-  );
-  transition: transform 1100ms var(--ease-out-expo), opacity 420ms var(--ease-out-expo);
-}
-
-.process-step__card:hover::before,
-.process-step__card:focus-within::before {
-  opacity: 1;
-  transform: translateX(42%) rotate(8deg);
-}
-
-[data-theme="dark"] .process-step__card::before {
-  background: linear-gradient(
-    100deg,
-    transparent 38%,
-    rgb(255 255 255 / 0.1) 50%,
-    transparent 62%
-  );
-}
-
-/* The lift itself is animated by GSAP once the section has taken over; this
-   transform is the no-JS fallback and is overridden by the inline tween. */
-.process-step__card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--brand-blue) 34%, var(--glass-rim));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--glass-rim) 80%, transparent),
-    inset 0 -1px 0 rgb(8 26 43 / 0.06),
-    0 30px 62px -38px rgb(8 26 43 / 0.55);
-}
-
-.process-step.is-current .process-step__card {
-  border-color: color-mix(in srgb, var(--brand-blue) 26%, var(--glass-rim));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--glass-rim) 80%, transparent),
-    inset 0 -1px 0 rgb(8 26 43 / 0.06),
-    0 26px 56px -40px rgb(8 26 43 / 0.5);
+.process-step__card:hover .process-step__title,
+.process-step.is-current .process-step__title {
+  color: color-mix(in srgb, var(--orange) 62%, var(--ink));
 }
 
 .process-step__head {
@@ -1251,22 +1173,13 @@
 .process-step__icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--brand-blue) 22%, var(--line));
-  background: color-mix(in srgb, var(--brand-blue) 7%, transparent);
   color: var(--brand-blue-deep);
-  transition:
-    background-color 420ms var(--ease-out-expo),
-    border-color 420ms var(--ease-out-expo),
-    transform 520ms var(--ease-out-expo);
+  transition: transform 520ms var(--ease-out-expo), color 420ms var(--ease-out-expo);
 }
 
 .process-step__card:hover .process-step__icon {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--brand-blue) 40%, var(--line));
-  background: color-mix(in srgb, var(--brand-blue) 12%, transparent);
+  color: var(--orange);
 }
 
 .process-step__index {
@@ -1285,6 +1198,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  transition: color 420ms var(--ease-out-expo);
 }
 
 .process-step__text {
@@ -1382,121 +1296,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   ABOUT PREVIEW
-   -------------------------------------------------------------------------- */
-
-.about-preview {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1.6rem, 4vw, 4rem);
-  align-items: center;
-}
-
-.about-preview__media {
-  position: relative;
-}
-
-.about-preview__frame {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  aspect-ratio: 4 / 5;
-}
-
-.about-preview__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.about-preview__tag {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 0.55rem 0.8rem;
-  background: var(--orange);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.about-preview__rule {
-  position: absolute;
-  top: -0.9rem;
-  left: -0.9rem;
-  width: 4rem;
-  height: 4rem;
-  border-top: 1px solid var(--orange);
-  border-left: 1px solid var(--orange);
-}
-
-.about-preview__content {
-  display: grid;
-  gap: 1.2rem;
-  align-content: start;
-}
-
-.about-preview__title {
-  font-size: var(--step-1);
-}
-
-.about-preview__role {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--orange);
-}
-
-.about-preview__paragraphs {
-  display: grid;
-  gap: 0.9rem;
-  max-width: 34rem;
-}
-
-.about-preview__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin-top: 0.4rem;
-}
-
-.about-preview__fact {
-  background: var(--paper);
-  padding: 0.8rem 0.9rem;
-}
-
-.about-preview__fact dt {
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  margin-bottom: 0.2rem;
-}
-
-.about-preview__fact dd {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 520;
-}
-
-@media (max-width: 860px) {
-  .about-preview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-preview__frame {
-    aspect-ratio: 3 / 3.4;
-  }
-}
-
-/* --------------------------------------------------------------------------
    STORY BAND
    -------------------------------------------------------------------------- */
 
@@ -1535,11 +1334,12 @@
   margin-top: 0.9rem;
 }
 
+/* The brand name in the heading: same typeface, lighter weight, orange. */
 .story__title em {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   color: var(--orange);
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: -0.045em;
 }
 
 .story__paragraphs {
@@ -1548,30 +1348,38 @@
   max-width: 36rem;
 }
 
+/* The brand story gets a larger opening paragraph: it is the closing chapter of
+   the page, and it should read like one. */
+.story__paragraphs p:first-child {
+  font-size: clamp(1.05rem, 1.15vw, 1.24rem);
+  line-height: 1.62;
+  color: #e7ecef;
+}
+
 .story__paragraphs p {
   color: #c8d3da;
   line-height: 1.7;
 }
 
+/* The three principles close the page: no boxes, one rule above, three columns of
+   type. They are a sentence, not three cards. */
 .story__principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: rgb(255 255 255 / 0.14);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  margin-top: 1.8rem;
+  gap: clamp(1.2rem, 3vw, 2.6rem);
+  margin-top: clamp(1.8rem, 3.4vw, 2.6rem);
+  padding-top: clamp(1.2rem, 2.4vw, 1.8rem);
+  border-top: 1px solid rgb(255 255 255 / 0.16);
 }
 
 .story__principle {
-  background: #081a2b;
-  padding: 1rem;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .story__principle-title {
   font-size: 0.95rem;
-  font-weight: 560;
+  font-weight: 600;
   color: #f5f2ea;
   display: flex;
   align-items: center;
@@ -1594,8 +1402,7 @@
 
 .story__signature {
   margin-top: 1.6rem;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-size: 1.1rem;
   color: #f5f2ea;
 }
@@ -1603,7 +1410,6 @@
 .story__signature span {
   display: block;
   font-family: var(--font-mono);
-  font-style: normal;
   font-size: 0.56rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1618,6 +1424,13 @@
 
   .story__principles {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 0;
+  }
+
+  .story__principle {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
   }
 }
 
@@ -1632,13 +1445,21 @@
   align-items: start;
 }
 
+/* An empty state is an editorial statement, not a panel: a rule above it, the
+   type, and the link out. */
 .blog-empty {
   position: relative;
-  border: 1px solid var(--line);
-  padding: clamp(1.5rem, 3vw, 2.6rem);
   display: grid;
   gap: 0.8rem;
-  background: var(--paper-soft);
+  justify-items: start;
+  padding-top: clamp(1.2rem, 2.4vw, 1.8rem);
+  border-top: 1px solid var(--line);
+  max-width: 62ch;
+}
+
+.blog-empty.is-subscribe {
+  border-top-color: var(--line-strong);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .blog-empty__badge {
@@ -1678,16 +1499,11 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Dense rows get the same band, at the smallest size it stays legible in. */
-.blog-upcoming .blog-upcoming__band {
-  --num-band-w: 24px;
-  --num-band-h: 2.7rem;
-  padding-block: 0.2rem 0.45rem;
-}
-
-.blog-upcoming .blog-upcoming__band .num-band__num {
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
+.blog-upcoming__index {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
 }
 
 /* The topic label is a single word group on wide screens; on a phone it has to
@@ -1701,7 +1517,7 @@
 
 .blog-upcoming__title {
   font-size: 1rem;
-  font-weight: 520;
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
@@ -1754,13 +1570,12 @@
   line-height: 0.9;
   letter-spacing: -0.05em;
   text-transform: uppercase;
-  font-weight: 620;
+  font-weight: 700;
   display: grid;
 }
 
 .contact-band__title em {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.03em;
@@ -1823,13 +1638,12 @@
   font-size: clamp(2.6rem, 8vw, 7.5rem);
   line-height: 0.88;
   letter-spacing: -0.055em;
-  font-weight: 620;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .page-head__title em {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.03em;
@@ -1946,6 +1760,8 @@
   padding-block: clamp(2rem, 4vw, 3.4rem);
 }
 
+/* Projects: open rows. No panel, no blur, no lift — the screenshot and the
+   type do all of the work. */
 .project-card {
   grid-column: span 6;
   display: grid;
@@ -2012,7 +1828,7 @@
 
 .project-card__title {
   font-size: clamp(1.15rem, 1.8vw, 1.6rem);
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -2041,7 +1857,16 @@
 .project-card__stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.3rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.project-card__tech {
+  white-space: nowrap;
 }
 
 .project-card__cta {
@@ -2124,7 +1949,7 @@
   font-size: clamp(2.6rem, 7.5vw, 7rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
-  font-weight: 620;
+  font-weight: 700;
 }
 
 .case-hero__tagline {
@@ -2217,7 +2042,12 @@
 .case-aside__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.25rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .case-content {
@@ -2250,7 +2080,7 @@
 
 .case-section__title {
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -2285,12 +2115,12 @@
   color: var(--ink-mute);
 }
 
+/* An honesty note is a margin note: a rule on the left, no panel behind it. */
 .case-note {
   display: grid;
   gap: 0.4rem;
-  padding: 1rem 1.1rem;
-  border-left: 2px solid var(--orange);
-  background: color-mix(in srgb, var(--orange) 5%, transparent);
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 1px solid var(--orange);
 }
 
 .case-note__label {
@@ -2350,7 +2180,7 @@
 .case-next__title {
   font-size: clamp(1.8rem, 4vw, 3.4rem);
   letter-spacing: -0.04em;
-  font-weight: 570;
+  font-weight: 600;
   display: inline-flex;
   align-items: baseline;
   gap: 0.8rem;
@@ -2446,7 +2276,7 @@
 .tool-counts__value {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 620;
+  font-weight: 700;
   font-size: clamp(1.7rem, 2.6vw, 2.15rem);
   line-height: 1;
   letter-spacing: -0.02em;
@@ -2493,55 +2323,44 @@
   color: var(--ink-mute);
 }
 
-/* The lattice: 1px gaps over a hairline ground, so the wall reads as one
-   drawn surface rather than a pile of loose cards. */
+/* The wall is not a wall of cards. Each family is a numbered chapter and each
+   tool is a row: name on the left, context on the right, one hairline between.
+   The list itself is the structure; nothing is drawn around it. */
+.tool-group {
+  display: grid;
+  gap: 0;
+}
+
+.tool-group__head {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  align-items: baseline;
+  padding-bottom: 0.7rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tool-group:first-child .tool-group__head {
+  margin-top: 0;
+}
+
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
 }
 
 .tool-card {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: 0.5rem;
-  padding: clamp(1rem, 1.6vw, 1.35rem);
-  background: var(--paper);
-  isolation: isolate;
-  transition: background-color 420ms var(--ease-out-expo);
-}
-
-/* The spotlight: a single delegated listener moves --mx / --my, nothing
-   re-renders, and the light is capped so it never becomes a glowing card. */
-.tool-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    220px 220px at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--brand-blue) 12%, transparent),
-    transparent 70%
-  );
-  transition: opacity 320ms var(--ease-out-expo);
-}
-
-.tool-card[data-lit]::after {
-  opacity: 1;
-}
-
-.tool-card[data-lit] {
-  background: var(--paper-soft);
+  grid-template-columns: 3rem minmax(0, 0.42fr) minmax(0, 0.58fr) auto;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  align-items: baseline;
+  padding-block: clamp(0.75rem, 1.4vw, 1rem);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 320ms var(--ease-out-expo);
 }
 
 .tool-card > * {
@@ -2550,47 +2369,47 @@
 }
 
 .tool-card__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem;
+  display: contents;
 }
 
 .tool-card__name {
-  font-size: 0.98rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
+  order: 2;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .tool-card__num {
+  order: 1;
   font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.1em;
-  color: color-mix(in srgb, var(--ink-mute) 70%, transparent);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--ink-mute) 80%, transparent);
   font-variant-numeric: tabular-nums;
-  flex: none;
 }
 
 .tool-card__context {
-  font-size: 0.835rem;
+  order: 3;
+  font-size: 0.88rem;
   line-height: 1.55;
   color: var(--ink-mute);
-  max-width: 30ch;
 }
 
 /* The flag is the only element allowed to carry the accent, so the eye reads
    the shipped tools first. */
 .tool-card__flag {
+  order: 4;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.52rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--orange) 82%, var(--ink-mute));
+  white-space: nowrap;
+  justify-self: end;
 }
 
 .tool-card__flag-dot {
@@ -2607,81 +2426,29 @@
   outline-offset: -1px;
 }
 
-[data-theme="dark"] .tool-card::after {
-  background: radial-gradient(
-    220px 220px at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--brand-blue) 22%, transparent),
-    transparent 70%
-  );
-}
+@media (max-width: 900px) {
+  .tool-card {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.3rem clamp(0.8rem, 2vw, 1.2rem);
+  }
 
-.skills-aside {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.2rem, 2.4vw, 2.2rem);
-  padding-block: clamp(1.4rem, 3vw, 2.4rem);
-  border-top: 1px solid var(--line);
-}
+  .tool-card__num {
+    grid-row: 1 / span 3;
+  }
 
-.skills-panel {
-  display: grid;
-  gap: 0.9rem;
-  align-content: start;
-}
+  .tool-card__name,
+  .tool-card__context,
+  .tool-card__flag {
+    grid-column: 2;
+  }
 
-.skills-panel__title {
-  font-size: 1.05rem;
-  font-weight: 560;
-  letter-spacing: -0.02em;
-}
+  .tool-card__flag {
+    justify-self: start;
+  }
 
-.skills-panel__list {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.skills-panel__list li {
-  display: flex;
-  gap: 0.55rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-.skills-panel__list li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--orange);
-  margin-top: 0.6rem;
-  flex: none;
-}
-
-.skills-note {
-  margin-top: clamp(1.8rem, 3vw, 2.6rem);
-  padding: 1rem 1.1rem;
-  border-left: 2px solid var(--orange);
-  background: color-mix(in srgb, var(--orange) 5%, transparent);
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  max-width: 62ch;
-}
-
-/* A row is never left with a hole: the last card of an incomplete row closes
-   it, and being wider, it simply breathes more. */
-.tool-card:last-child:nth-child(3n + 1) {
-  grid-column: 1 / -1;
-}
-
-.tool-card:last-child:nth-child(3n + 1) .tool-card__top {
-  justify-content: flex-start;
-  gap: 1.1rem;
-}
-
-.tool-card:last-child:nth-child(3n + 1) .tool-card__context {
-  max-width: 68ch;
+  .tool-group__head {
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -2718,20 +2485,8 @@
   }
 }
 
-@media (max-width: 560px) {
-  .tool-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tool-card:last-child:nth-child(odd),
-  .tool-card:last-child:nth-child(3n + 1) {
-    grid-column: auto;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .tool-card,
-  .tool-card::after {
+  .tool-card {
     transition: none;
   }
 }
@@ -2739,75 +2494,6 @@
 /* --------------------------------------------------------------------------
    ABOUT PAGE
    -------------------------------------------------------------------------- */
-
-.about-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(1.6rem, 4vw, 4rem);
-  align-items: end;
-  padding-block: clamp(2rem, 4vw, 3.4rem);
-}
-
-.about-hero__media {
-  position: relative;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-}
-
-.about-hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 25%;
-}
-
-.about-hero__caption {
-  position: absolute;
-  left: 0.8rem;
-  bottom: 0.8rem;
-  padding: 0.35rem 0.65rem;
-  background: rgb(10 10 10 / 0.55);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.about-hero__content {
-  display: grid;
-  gap: 1.2rem;
-  align-content: end;
-  padding-bottom: 0.4rem;
-}
-
-.about-hero__title {
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
-.about-hero__title em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--orange);
-  font-weight: 500;
-}
-
-.about-identity {
-  display: grid;
-  border-top: 1px solid var(--line);
-}
-
-.about-identity__row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
-  gap: 1rem;
-  padding: 0.62rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
-}
 
 .about-identity__row dt {
   font-family: var(--font-mono);
@@ -2821,28 +2507,28 @@
   margin: 0;
 }
 
+/* Convictions: three open columns under one hairline. No box, no fill. */
 .philosophy-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  gap: clamp(1.4rem, 3vw, 3rem);
+  border-top: 1px solid var(--line);
 }
 
 .philosophy-card {
-  background: var(--paper);
-  padding: clamp(1.1rem, 2vw, 1.8rem);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(0.85rem, 1.4vw, 1.15rem);
-  align-items: stretch;
-  align-content: start;
+  align-items: start;
+  padding-top: clamp(1.1rem, 2vw, 1.6rem);
 }
 
-.philosophy-card .philosophy-card__band {
-  --num-band-w: 30px;
-  height: auto;
-  align-self: stretch;
+.philosophy-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  padding-top: 0.28rem;
 }
 
 .philosophy-card__body {
@@ -2854,7 +2540,7 @@
 
 .philosophy-card__title {
   font-size: 1.05rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -2877,10 +2563,13 @@
   border-bottom: 1px solid var(--line);
 }
 
-.path-item .path-item__band {
-  --num-band-w: 26px;
-  --num-band-h: 3.4rem;
+.path-item__index {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
   align-self: start;
+  padding-top: 0.15rem;
 }
 
 .path-item__label {
@@ -2893,7 +2582,7 @@
 
 .path-item__title {
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-  font-weight: 550;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -2939,6 +2628,12 @@
 
   .philosophy-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 0;
+  }
+
+  .philosophy-card {
+    border-top: 1px solid var(--line);
   }
 
   .path-item {
@@ -2947,13 +2642,11 @@
     align-items: start;
   }
 
-  .path-item .path-item__band {
-    --num-band-w: 24px;
-    --num-band-h: 3.2rem;
+  .path-item__index {
     grid-row: 1 / span 3;
   }
 
-  .path-item > :not(.path-item__band) {
+  .path-item > :not(.path-item__index) {
     grid-column: 2;
   }
 }
@@ -2976,10 +2669,13 @@
   border-top: 1px solid var(--line);
 }
 
-.service-block .service-block__band {
-  --num-band-w: 32px;
-  --num-band-h: 5rem;
+.service-block__index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
   align-self: start;
+  padding-top: 0.4rem;
 }
 
 .service-block__head {
@@ -2992,7 +2688,7 @@
 .service-block__title {
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
   letter-spacing: -0.035em;
-  font-weight: 560;
+  font-weight: 600;
 }
 
 .service-block__tagline {
@@ -3001,11 +2697,27 @@
   line-height: 1.5;
 }
 
+/* Deliverables read as a typographic list, not as a row of pills. */
 .service-block__deliverables {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.4rem;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.service-block__deliverables .tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
 }
 
 .service-block__body {
@@ -3080,7 +2792,7 @@
   padding: 1rem 0;
   text-align: left;
   font-size: 1rem;
-  font-weight: 520;
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
@@ -3146,9 +2858,7 @@
     align-items: start;
   }
 
-  .service-block .service-block__band {
-    --num-band-w: 26px;
-    --num-band-h: 3.6rem;
+  .service-block__index {
     grid-row: 1 / span 2;
   }
 
@@ -3212,6 +2922,7 @@
   border-color: var(--orange);
 }
 
+/* Availability is a status line, not a badge: a dot and a sentence. */
 .contact-availability {
   display: inline-flex;
   align-items: center;
@@ -3221,18 +2932,16 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
   justify-self: start;
 }
 
+/* The form keeps its functional frames (inputs, buttons) but not a panel of its
+   own: it sits directly on the page, closed by a rule at the top. */
 .contact-form {
   display: grid;
-  gap: 1.1rem;
-  padding: clamp(1.2rem, 2.4vw, 2rem);
-  border: 1px solid var(--line);
-  background: var(--paper-soft);
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+  padding-top: clamp(1.2rem, 2.2vw, 1.8rem);
+  border-top: 1px solid var(--line-strong);
 }
 
 .contact-form__head {
@@ -3246,7 +2955,7 @@
 
 .contact-form__title {
   font-size: 1.1rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -3367,7 +3076,7 @@
 
 .form-status__title {
   font-size: 0.98rem;
-  font-weight: 560;
+  font-weight: 600;
 }
 
 .form-status__text {
@@ -3412,9 +3121,9 @@
 }
 
 .notfound__code {
-  font-family: var(--font-serif);
-  font-style: italic;
   font-size: clamp(4rem, 16vw, 12rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
   line-height: 0.8;
   color: var(--orange);
 }
@@ -3422,7 +3131,7 @@
 .notfound__title {
   font-size: clamp(1.6rem, 4vw, 3rem);
   letter-spacing: -0.04em;
-  font-weight: 560;
+  font-weight: 600;
 }
 
 .notfound__text {
@@ -3633,69 +3342,6 @@
 /* Hero domains line */
 
 
-/* Disciplines row (moved out of the hero so the first screen stays quiet) */
-.about-preview__fields {
-  display: grid;
-  gap: 0.7rem;
-  margin-top: clamp(1.8rem, 3vw, 2.6rem);
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-}
-
-.about-preview__disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1rem;
-}
-
-.about-preview__disciplines li {
-  font-size: 0.86rem;
-  color: var(--ink-soft);
-  letter-spacing: -0.01em;
-}
-
-.about-preview__disciplines li:not(:last-child)::after {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin-left: 1rem;
-  border-radius: 999px;
-  background: var(--orange);
-  vertical-align: middle;
-}
-
-/* Design × Code: vertical progress rail, scrubbed by the section itself */
-.designcode__progress {
-  position: absolute;
-  left: calc(var(--gutter) * -0.55);
-  top: 12%;
-  bottom: 12%;
-  width: 1px;
-  background: var(--line);
-  overflow: hidden;
-  display: none;
-}
-
-.designcode__progress-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--orange);
-  transform-origin: top center;
-  transform: scaleY(0);
-}
-
-@media (min-width: 1024px) {
-  .designcode__inner {
-    position: relative;
-  }
-
-  .designcode__progress {
-    display: block;
-  }
-}
-
 /* --------------------------------------------------------------------------
    KRAFTER / TURNTABLE
    The case studies on an invisible cylinder. The plate in front is the one you
@@ -3750,37 +3396,23 @@
   transition: opacity 420ms var(--ease-out-expo);
 }
 
+/* The turntable plate: a screenshot and its caption, no pane around them. The
+   depth of the carousel is already the effect; a glass card on top of it was
+   one surface too many. */
 .drum__card {
   display: grid;
   overflow: hidden;
-  border-radius: calc(var(--glass-radius) + 4px);
-  padding: 0;
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 var(--glass-sheen),
-    0 34px 60px -44px rgb(8 26 43 / 0.55);
-  transition:
-    border-color 480ms var(--ease-out-expo),
-    box-shadow 480ms var(--ease-out-expo),
-    transform 620ms var(--ease-out-expo);
+  background: transparent;
+  transition: transform 620ms var(--ease-out-expo);
 }
 
 .drum__plate[data-front="true"] {
   z-index: 120;
 }
 
-.drum__plate[data-front="true"] .drum__card {
-  border-color: color-mix(in srgb, var(--orange) 26%, var(--glass-border));
-  box-shadow:
-    inset 0 1px 0 var(--glass-sheen),
-    0 40px 70px -46px color-mix(in srgb, var(--orange) 40%, rgb(8 26 43 / 0.6));
-}
-
 .drum__plate[data-front="true"] .drum__card:hover,
 .drum__plate[data-front="true"] .drum__card:focus-visible {
   transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--orange) 48%, var(--glass-border));
 }
 
 .drum__media {
@@ -3788,7 +3420,7 @@
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-bottom: 1px solid color-mix(in srgb, var(--glass-rim) 45%, var(--line));
+  border-bottom: 1px solid var(--line);
 }
 
 .drum__media img,
@@ -3858,7 +3490,7 @@
 
 .drum__title {
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  font-weight: 620;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -3875,8 +3507,13 @@
 .drum__stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem 0.9rem;
   margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
 }
 
 .drum__case {
@@ -4077,12 +3714,10 @@
 }
 
 .academic-node__institution {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .academic-node__facts {
@@ -4107,27 +3742,39 @@
 
 /* Communities --------------------------------------------------------------- */
 
+/* Communities: open columns, set apart by whitespace and one hairline. The
+   flagship simply gets more room and a rule of its own colour. */
 .community-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.9rem, 1.6vw, 1.4rem);
-  align-items: stretch;
+  gap: clamp(1.4rem, 3.2vw, 3rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
 }
 
 .community-card {
   display: grid;
   align-content: start;
   gap: 0.9rem;
-  padding: clamp(1.2rem, 2vw, 1.8rem);
-  border: 1px solid var(--line);
-  background: var(--paper);
+  padding-top: clamp(1.1rem, 2vw, 1.6rem);
 }
 
 .community-card.is-featured {
   grid-column: span 2;
-  border-color: color-mix(in srgb, var(--orange) 42%, var(--line));
-  background:
-    linear-gradient(160deg, color-mix(in srgb, var(--orange) 6%, var(--paper)) 0%, var(--paper) 58%);
+  border-top: 0;
+  position: relative;
+}
+
+/* The flagship carries the accent as a single heavy rule on the section's own
+   hairline — no chip, no fill, no border around the block. */
+.community-card.is-featured::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--orange);
 }
 
 .community-card__head {
@@ -4139,7 +3786,7 @@
 
 .community-card__name {
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
-  font-weight: 580;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -4154,11 +3801,9 @@
 .community-card__flag {
   font-family: var(--font-mono);
   font-size: 0.54rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--orange);
-  border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
-  padding: 0.16rem 0.42rem;
 }
 
 .community-card__text {
@@ -4186,11 +3831,12 @@
   gap: 0.7rem;
 }
 
+/* The placement is a numeral, so it is set as one: Manrope, heavy, tight. */
 .podium__place {
-  font-family: var(--font-serif);
-  font-style: italic;
   font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 700;
   line-height: 0.9;
+  letter-spacing: -0.05em;
   color: var(--orange);
 }
 
@@ -4267,7 +3913,7 @@
   display: grid;
   gap: 0.2rem;
   font-size: clamp(0.98rem, 1.4vw, 1.12rem);
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
 }
@@ -4298,10 +3944,18 @@
 @media (max-width: 1023px) {
   .community-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 0;
   }
 
+  .community-card,
   .community-card.is-featured {
     grid-column: auto;
+    border-top: 1px solid var(--line);
+  }
+
+  .community-card.is-featured::before {
+    display: none;
   }
 
   .experience-row {
@@ -4399,7 +4053,7 @@
 }
 
 .journey-stat__value {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.9rem, 3.2vw, 2.6rem);
   line-height: 0.95;
   color: var(--ink);
@@ -4431,10 +4085,10 @@
 }
 
 .journey-place__num {
-  font-family: var(--font-serif);
-  font-style: italic;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
   line-height: 0.9;
+  letter-spacing: -0.04em;
   color: var(--orange);
 }
 
@@ -4587,11 +4241,13 @@
   align-content: start;
 }
 
+/* The direct answer is the first thing a visitor and a crawler read on this page:
+   it is set as a statement, at display size, not as a caption. */
 .about-answer__title {
-  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .about-answer__body {
@@ -4626,6 +4282,115 @@
   color: var(--ink);
 }
 
+/* Identification: one rule above, one below, label and value on the same
+   reading line. Nothing encloses it. */
+.about-identity-section {
+  padding-top: 0;
+}
+
+.about-identity {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.about-identity__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.24fr) minmax(0, 0.76fr);
+  gap: clamp(0.8rem, 2vw, 2rem);
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+  .about-identity__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+/* Selected projects on the About page: open rows, the title is the link. */
+.about-projects {
+  border-top: 1px solid var(--line);
+}
+
+.about-projects__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+  gap: clamp(0.8rem, 2vw, 2rem);
+  align-items: baseline;
+  padding-block: clamp(0.9rem, 1.8vw, 1.3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-projects__index {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+}
+
+.about-projects__link {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.about-projects__title {
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.about-projects__link:hover .about-projects__title {
+  color: var(--orange);
+}
+
+.about-projects__tagline {
+  font-size: 0.88rem;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+.about-projects__year {
+  font-size: 0.58rem;
+  justify-self: end;
+}
+
+.about-projects__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.about-projects__cta:hover {
+  color: var(--orange);
+}
+
+@media (max-width: 767px) {
+  .about-projects__row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    row-gap: 0.35rem;
+  }
+
+  .about-projects__index {
+    grid-row: 1 / span 3;
+  }
+
+  .about-projects__year,
+  .about-projects__cta {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
 .about-faq {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4648,7 +4413,7 @@
 
 .about-faq__question {
   font-size: 1rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -4737,7 +4502,7 @@
 
 .related-links__label {
   font-size: 1rem;
-  font-weight: 560;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 

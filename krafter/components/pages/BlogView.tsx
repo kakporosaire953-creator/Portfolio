@@ -33,7 +33,7 @@ export function BlogView() {
       <section className="section-tight">
         <div className="shell">
           {articles.length === 0 ? (
-            <div className="blog-empty liquid" data-reveal data-glass>
+            <div className="blog-empty" data-reveal>
               <span className="blog-empty__badge">
                 <span className="orange-dot" aria-hidden="true" />
                 {t.blog.emptyTitle}
@@ -74,8 +74,8 @@ export function BlogView() {
           <div className="blog-upcoming" data-reveal>
             {t.blog.upcoming.map((topic, index) => (
               <div className="blog-upcoming__item" key={topic.title}>
-                <span className="num-band blog-upcoming__band" aria-hidden="true">
-                  <span className="num-band__num">0{index + 1}</span>
+                <span className="blog-upcoming__index" aria-hidden="true">
+                  0{index + 1}
                 </span>
                 <span className="blog-upcoming__title">
                   {topic.title}
@@ -88,7 +88,7 @@ export function BlogView() {
             ))}
           </div>
 
-          <div className="blog-empty liquid" style={{ marginTop: "2rem" }} data-reveal data-glass>
+          <div className="blog-empty is-subscribe" style={{ marginTop: "2rem" }} data-reveal>
             <h2 className="blog-empty__title">{t.blog.subscribeTitle}</h2>
             <p className="blog-empty__text">{t.blog.subscribeText}</p>
             <a href={`mailto:${profile.email}?subject=Journal%20THE%20KRAFTER`} className="btn btn--ghost btn--sm" style={{ justifySelf: "start" }}>

@@ -208,7 +208,7 @@
   transform: rotate(180deg);
   font-family: var(--font-sans);
   font-size: clamp(1.06rem, 1.45vw, 1.34rem);
-  font-weight: 640;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;

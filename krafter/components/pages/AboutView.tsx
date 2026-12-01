@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { SplitHeading } from "@/components/motion/SplitHeading";
 import { PageHead } from "@/components/layout/PageHead";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { Story } from "@/components/sections/Story";
 import { ArrowRight } from "@/components/navigation/Glyphs";
 import { profile } from "@/data/profile";
-import { asset } from "@/lib/utils/asset";
+import { projects } from "@/data/projects";
 import { academicPaths, communities, experiences, placeLabel } from "@/data/journey";
 
+const pad = (value: number) => String(value).padStart(2, "0");
+
+/**
+ * ABOUT — one continuous editorial page.
+ *
+ * Reading order is deliberate: who I am, what I study, where I learn in a team,
+ * what I have done in the field, the work itself, and the brand story as the
+ * closing chapter. No portrait: the owner will supply one later, and until then
+ * the page is typography, rules and facts rather than a placeholder.
+ */
 export function AboutView() {
   const { t, locale } = useLocale();
 
@@ -21,7 +31,8 @@ export function AboutView() {
         kicker={t.about.kicker}
         title={
           <>
-            {t.about.title.split(" ").slice(0, -1).join(" ")} <em>{t.about.title.split(" ").slice(-1)}</em>
+            {t.about.title.split(" ").slice(0, -1).join(" ")}{" "}
+            <em>{t.about.title.split(" ").slice(-1)}</em>
           </>
         }
         lede={t.about.intro}
@@ -38,9 +49,7 @@ export function AboutView() {
         <div className="shell">
           <div className="about-answer">
             <div className="about-answer__copy">
-              <span className="section-index meta">
-                {t.about.answer.kicker}
-              </span>
+              <span className="section-index meta">{t.about.answer.kicker}</span>
               <h2 className="about-answer__title" id="about-answer-title">
                 {t.about.answer.title}
               </h2>
@@ -60,44 +69,17 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="section-tight">
+      {/* IDENTIFICATION — an open definition list, no panel around it. */}
+      <section className="section-tight about-identity-section" aria-label={t.about.identity.title}>
         <div className="shell">
-          <div className="about-hero">
-            <figure className="about-hero__media" data-reveal-image>
-              {/* eslint-disable-next-line @next/next/no-img-element -- local optimised asset */}
-              <img
-                src={asset("/images/portrait-editorial.jpg")}
-                alt={t.hero.portraitAlt}
-                width={719}
-                height={1273}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption className="about-hero__caption">{t.about.portraitCaption}</figcaption>
-            </figure>
-
-            <div className="about-hero__content">
-              <SplitHeading as="h2" className="about-hero__title">
-                {t.home.story.titleLead} <em>{t.home.story.titleEm}</em>
-              </SplitHeading>
-              <div className="about-preview__paragraphs">
-                {t.home.story.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="body-sm">
-                    {paragraph}
-                  </p>
-                ))}
+          <dl className="about-identity">
+            {t.about.identity.rows.map((row) => (
+              <div className="about-identity__row" key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
               </div>
-
-              <dl className="about-identity">
-                {t.about.identity.rows.map((row) => (
-                  <div className="about-identity__row" key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -122,7 +104,7 @@ export function AboutView() {
             {academicPaths.map((path, index) => (
               <li className="academic-node" key={path.id} data-reveal-item>
                 <span className="academic-node__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
+                  {pad(index + 1)}
                 </span>
                 <div className="academic-node__body">
                   <h3 className="academic-node__institution">{path.institution}</h3>
@@ -250,17 +232,20 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="section">
+      {/* CONVICTIONS ----------------------------------------------------- */}
+      <section className="section" aria-labelledby="about-philosophy-title">
         <div className="shell">
           <SectionHead index={t.about.philosophy.index} kicker={t.about.philosophy.kicker}>
-            <h2 className="title-2">{t.about.philosophy.title}</h2>
+            <h2 className="title-2" id="about-philosophy-title">
+              {t.about.philosophy.title}
+            </h2>
           </SectionHead>
 
           <div className="philosophy-grid" data-reveal-stagger>
             {t.about.philosophy.items.map((item, index) => (
-              <article className="philosophy-card liquid" key={item.title} data-reveal-item data-glass>
-                <span className="num-band philosophy-card__band" aria-hidden="true">
-                  <span className="num-band__num">0{index + 1}</span>
+              <article className="philosophy-card" key={item.title} data-reveal-item>
+                <span className="philosophy-card__index" aria-hidden="true">
+                  {pad(index + 1)}
                 </span>
                 <div className="philosophy-card__body">
                   <h3 className="philosophy-card__title">{item.title}</h3>
@@ -272,35 +257,13 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="section-tight">
-        <div className="shell">
-          <SectionHead
-            index={t.about.path.index}
-            kicker={t.about.path.kicker}
-            meta={<span className="meta">{t.about.path.note}</span>}
-          >
-            <h2 className="title-2">{t.about.path.title}</h2>
-          </SectionHead>
-
-          <div className="path-list" data-reveal-stagger>
-            {t.about.path.chapters.map((chapter) => (
-              <article className="path-item" key={chapter.label} data-reveal-item>
-                <span className="num-band path-item__band" aria-hidden="true">
-                  <span className="num-band__num">0{t.about.path.chapters.indexOf(chapter) + 1}</span>
-                </span>
-                <span className="path-item__label">{chapter.label}</span>
-                <h3 className="path-item__title">{chapter.title}</h3>
-                <p className="path-item__text">{chapter.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      {/* APPROCHE -------------------------------------------------------- */}
+      <section className="section-tight" aria-labelledby="about-approach-title">
         <div className="shell">
           <SectionHead index={t.about.approach.index} kicker={t.about.approach.kicker}>
-            <h2 className="title-2">{t.about.approach.title}</h2>
+            <h2 className="title-2" id="about-approach-title">
+              {t.about.approach.title}
+            </h2>
           </SectionHead>
 
           <div className="approach-grid">
@@ -315,20 +278,38 @@ export function AboutView() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
 
-          <div className="center-cta" style={{ justifyContent: "flex-start", marginTop: "2.6rem" }}>
-            <Link href="/projets" className="btn btn--ghost">
-              {t.common.ctaProjects}
-              <ArrowRight size={13} />
-            </Link>
-            <Link href="/contact" className="arrow-link" style={{ marginLeft: "1.4rem" }}>
-              {t.about.cta.title}
-              <ArrowRight size={13} />
-            </Link>
+      {/* TRAJECTOIRE ----------------------------------------------------- */}
+      <section className="section-tight" aria-labelledby="about-path-title">
+        <div className="shell">
+          <SectionHead
+            index={t.about.path.index}
+            kicker={t.about.path.kicker}
+            meta={<span className="meta">{t.about.path.note}</span>}
+          >
+            <h2 className="title-2" id="about-path-title">
+              {t.about.path.title}
+            </h2>
+          </SectionHead>
+
+          <div className="path-list" data-reveal-stagger>
+            {t.about.path.chapters.map((chapter, index) => (
+              <article className="path-item" key={chapter.label} data-reveal-item>
+                <span className="path-item__index" aria-hidden="true">
+                  {pad(index + 1)}
+                </span>
+                <span className="path-item__label">{chapter.label}</span>
+                <h3 className="path-item__title">{chapter.title}</h3>
+                <p className="path-item__text">{chapter.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* FAQ ------------------------------------------------------------- */}
       <section className="section-tight" aria-labelledby="about-faq-title">
         <div className="shell">
           <SectionHead index={t.about.faq.index} kicker={t.about.faq.kicker}>
@@ -351,6 +332,48 @@ export function AboutView() {
           </div>
         </div>
       </section>
+
+      {/* PROJETS SÉLECTIONNÉS — the work, right before the name behind it. */}
+      <section className="section" aria-labelledby="about-projects-title">
+        <div className="shell">
+          <SectionHead
+            index={t.about.selected.index}
+            kicker={t.about.selected.kicker}
+            meta={
+              <Link href="/projets" className="arrow-link">
+                {t.common.ctaProjects}
+                <ArrowRight size={13} />
+              </Link>
+            }
+          >
+            <h2 className="title-2" id="about-projects-title">
+              {t.home.selected.title}
+            </h2>
+          </SectionHead>
+
+          <ol className="about-projects" data-reveal-stagger>
+            {projects.map((project) => (
+              <li className="about-projects__row" key={project.slug} data-reveal-item>
+                <span className="about-projects__index" aria-hidden="true">
+                  {project.index}
+                </span>
+                <Link href={`/projets/${project.slug}`} className="about-projects__link">
+                  <span className="about-projects__title">{project.title}</span>
+                  <span className="about-projects__tagline">{project.tagline[locale]}</span>
+                </Link>
+                <span className="about-projects__year meta">{project.year}</span>
+                <Link href={`/projets/${project.slug}`} className="about-projects__cta">
+                  {t.common.viewCase}
+                  <ArrowRight size={12} />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* THE KRAFTER — the closing chapter. One canonical version site-wide. */}
+      <Story />
 
       <ContactBand />
     </>
