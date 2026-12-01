@@ -76,7 +76,11 @@
      3.67em in Manrope 800 at this tracking, so 25cqw keeps a margin under the
      mask edge. Re-measured after the type change, not carried over. */
   font-size: min(var(--step-display), 25cqw);
-  line-height: 0.84;
+  /* The mask is a fixed-height window around each line (`.line-mask` clips), so
+     the line box has to be taller than the cap height or the tops get sliced —
+     which is what 0.84 did to ROSAIRE. The tight look comes from the negative
+     margin on `.hero__name-line`, not from cutting the glyphs. */
+  line-height: 0.98;
   letter-spacing: -0.045em;
   font-weight: 800;
   text-transform: uppercase;
@@ -92,7 +96,7 @@
   font-size: clamp(3.4rem, 10.4vw, 10.4rem);
   /* "Kakpo." measures 3.01em in Manrope 500 at this tracking. */
   font-size: min(clamp(3.4rem, 10.4vw, 10.4rem), 28cqw);
-  line-height: 0.92;
+  line-height: 1.02;
 }
 
 .hero__name-dot {
@@ -1552,26 +1556,28 @@
    surface the closing question rises into. It is painted, so it costs nothing,
    and it sits under everything. The radius is animated, never removed. */
 /* The closing volume.
-   It is a large rounded field that bleeds off both sides and rises into the
-   section under a broad elliptical crown, so the curve is the form the visitor
-   sees against the paper. The content sits fully inside it: the crown crosses
-   above the first line of type, which keeps every letter on orange (navy on
-   orange is 6.13:1; the same navy straddling paper and orange looks like an
-   accident even where it stays legible). */
+   A rounded mass that fills the lower two thirds of the band and bleeds off
+   both sides, so the curve the visitor sees against the paper is the top edge
+   of a volume rather than the edge of a rectangle. Everything readable sits
+   inside it (the crown crosses above the kicker), which keeps every letter on
+   orange — navy on orange is 6.13:1, but navy straddling the paper/orange seam
+   looks like an accident even where it stays legible.
+   `height` is a percentage of the band, not an aspect ratio: the band's height
+   depends on its copy, so a fixed ratio put the crown above the section and the
+   band read as a flat orange rectangle. */
 .contact-band__volume {
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -26%;
-  width: 118%;
-  aspect-ratio: 1 / 0.52;
+  bottom: 0;
+  width: 124%;
+  height: 92%;
   transform: translateX(-50%);
-  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
   background:
     radial-gradient(46% 60% at 26% 8%, rgb(255 148 56 / 0.95), transparent 66%),
     radial-gradient(52% 62% at 78% 34%, rgb(206 79 0 / 0.85), transparent 68%),
     linear-gradient(168deg, #ff7a18 0%, #ff6a00 46%, #cf5200 100%);
-  opacity: 0.95;
   pointer-events: none;
 }
 
@@ -1680,13 +1686,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Phone: same form, shallower crown, because the section is taller than it is
-     wide and a deep curve would eat the copy. */
+  /* Phone: same form, taller field, gentler crown — the band is narrow, so a
+     deep curve would eat the copy. */
   .contact-band__volume {
-    bottom: -18%;
-    width: 150%;
-    aspect-ratio: 1 / 0.34;
-    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+    height: 96%;
+    width: 168%;
+    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
   }
 }
 
@@ -4519,6 +4524,18 @@
     clip-path: inset(0 round 18px);
     margin-inline: var(--gutter);
     margin-top: clamp(1rem, 3vw, 2rem);
+  }
+
+  /* The aperture stops being a full-bleed layer here, so the sequence has to
+     stop being one too. It kept `position: absolute` while its parent went back
+     into the flow, which left the parent with no in-flow content and therefore
+     zero height: the whole portal — poster and canvas — was invisible on every
+     phone and on any device reporting `hover: none`. The ratio is on
+     `.frame-sequence`, so putting it back in the flow restores the height. */
+  .portal__sequence {
+    position: relative;
+    inset: auto;
+    height: auto;
   }
 
   .portal__stage::after {

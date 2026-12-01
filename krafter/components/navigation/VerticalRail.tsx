@@ -7,8 +7,6 @@ import { navItems, isActivePath } from "@/data/profile";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { NavGlyph } from "./Glyphs";
 import { cn } from "@/lib/utils/cn";
-import { gsap, registerGsap } from "@/lib/animations/gsap/register";
-import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 
 /**
  * Layer B — the right-hand vertical rail.
@@ -22,25 +20,17 @@ import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 export function VerticalRail() {
   const { t } = useLocale();
   const pathname = usePathname();
-  const reduced = useReducedMotion();
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    if (reduced) return;
-    registerGsap();
-    const ctx = gsap.context(() => {
-      gsap.from(".rail__thread", { autoAlpha: 0, duration: 0.8, delay: 0.4 });
-      gsap.from(".rail__item", {
-        autoAlpha: 0,
-        x: 16,
-        duration: 0.55,
-        stagger: 0.05,
-        delay: 0.5,
-        ease: "power2.out",
-      });
-    });
-    return () => ctx.revert();
-  }, [reduced]);
+  // No entrance tween here on purpose.
+  //
+  // This used to be `gsap.from(".rail__item", { autoAlpha: 0 })`, which hides
+  // the items at creation and reveals them over 0.55s. The rail is navigation:
+  // if that tween is reverted, overwritten or never finishes, the labels stay
+  // at opacity 0 and the rail becomes an empty glass pill — which is exactly
+  // what happened. A delay before the affordance appears is a bug of its own on
+  // a control this small, so the rail simply is there, and the thread (the only
+  // decorative part) does the one entrance.
 
   useEffect(() => {
     let frame = 0;

@@ -288,7 +288,18 @@ export function FrameSequence({ className, label }: FrameSequenceProps) {
   }, [enabled, tier]);
 
   return (
-    <div ref={containerRef} className={className} data-frame-sequence role="img" aria-label={label}>
+    <div
+      ref={containerRef}
+      /* The base class carries the element's own ratio and positioning; callers
+         pass a modifier. Replacing it instead of composing it meant `.frame-sequence`
+         never matched, so `aspect-ratio` was absent and — with the poster and the
+         canvas both absolute — the wrapper measured 0px tall. The sequence was
+         invisible wherever it was not explicitly sized by a parent. */
+      className={className ? `frame-sequence ${className}` : "frame-sequence"}
+      data-frame-sequence
+      role="img"
+      aria-label={label}
+    >
       {/* The poster is the sequence's first frame: the static fallback, the
           SSR paint, and the thing that makes a failed decode invisible. */}
       <img

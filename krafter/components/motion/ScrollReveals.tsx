@@ -119,6 +119,39 @@ export function ScrollReveals() {
       });
     });
 
+    // FAILSAFE — content must never depend on an animation to exist.
+    //
+    // Every reveal here hides its element first (`gsap.from` with autoAlpha) and
+    // shows it when its ScrollTrigger fires. Measured on the live page, the
+    // competency families sat at `opacity: 0; visibility: hidden` at every
+    // scroll position: the trigger existed and its zone was correct, but the
+    // tween never rendered. Nothing in the page could recover from that, so half
+    // a section was simply blank.
+    //
+    // This releases anything still hidden once it is within the viewport, and
+    // again on every scroll. It is cheap (a rect check per hidden element, only
+    // while hidden elements exist) and it cannot fight the entrance: an element
+    // that is already animating is no longer at its hidden start state.
+    const release = () => {
+      const hidden = document.querySelectorAll<HTMLElement>(
+        "[data-reveal][style], [data-reveal-item][style], [data-reveal-stagger][style]",
+      );
+      if (!hidden.length) return;
+      const vh = window.innerHeight;
+      hidden.forEach((el) => {
+        if (el.getAttribute("data-reveal-released") === "true") return;
+        const rect = el.getBoundingClientRect();
+        const seen = rect.top < vh - 40 && rect.bottom > -40;
+        if (!seen) return;
+        if (getComputedStyle(el).opacity !== "0") return;
+        el.setAttribute("data-reveal-released", "true");
+        gsap.set(el, { clearProps: "all" });
+        gsap.set(el.querySelectorAll<HTMLElement>("[data-reveal-item]"), { clearProps: "all" });
+      });
+    };
+    release();
+    window.addEventListener("scroll", release, { passive: true });
+
     // GSAP has written the initial states: masked copy can be revealed.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => document.documentElement.classList.remove("js-mask-pending"));
@@ -152,6 +185,7 @@ export function ScrollReveals() {
       window.removeEventListener("load", onLoad);
       window.removeEventListener("krafter:locale-change", onLocale);
       window.removeEventListener("krafter:intro-done", onIntroDone);
+      window.removeEventListener("scroll", release);
       ctx.revert();
     };
   }, [pathname, reduced]);
