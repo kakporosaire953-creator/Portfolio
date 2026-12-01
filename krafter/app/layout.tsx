@@ -25,6 +25,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Assistant } from "@/components/assistant/Assistant";
 import { Intro } from "@/components/layout/Intro";
 import { ScrollReveals } from "@/components/motion/ScrollReveals";
+import { PortalReveal } from "@/components/motion/PortalReveal";
 import { CursorFollower } from "@/components/motion/CursorFollower";
 import { GlassSheen } from "@/components/motion/GlassSheen";
 import { profile } from "@/data/profile";
@@ -180,6 +181,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <Assistant />
           <ScrollReveals />
+          <PortalReveal />
           <CursorFollower />
           <GlassSheen />
           <div className="atmosphere" aria-hidden="true" />

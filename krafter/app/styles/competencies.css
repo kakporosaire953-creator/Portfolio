@@ -58,8 +58,7 @@
 }
 
 .competencies__orbit,
-.competencies__orbit-line,
-.competencies__disc {
+.competencies__orbit-line {
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -76,23 +75,109 @@
   inset: 6%;
 }
 
+.competencies__orbit-line--inner {
+  inset: 38%;
+  border-color: color-mix(in srgb, var(--line) 34%, transparent);
+}
+
 .competencies__orbit-line--middle {
-  inset: 24%;
+  inset: 23%;
   border-style: dashed;
   border-color: color-mix(in srgb, var(--line) 52%, transparent);
 }
 
-.competencies__disc {
-  inset: 34%;
-  background:
-    radial-gradient(60% 60% at 42% 36%, color-mix(in srgb, var(--orange) 9%, transparent), transparent 72%),
-    radial-gradient(60% 60% at 66% 70%, color-mix(in srgb, var(--brand-blue) 8%, transparent), transparent 74%);
-  filter: blur(2px);
-}
 
 .competencies__orbit {
   border: 0;
   border-radius: 0;
+}
+
+/* --- the core: the K, and the halo it sits in ----------------------------- */
+
+.competencies__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.competencies__core-halo {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 46%,
+    color-mix(in srgb, var(--orange) 14%, transparent),
+    transparent 72%
+  );
+  filter: blur(6px);
+}
+
+.competencies__core-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--orange) 26%, transparent);
+}
+
+/* The letter is the site's own typeface at display weight — the mark of the
+   wordmark, not a second logo. */
+.competencies__core-letter {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 4.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+/* --- orbital motion ------------------------------------------------------- */
+/* One revolution every 90–150 seconds. Slow enough that no one watches it
+   "spin": the composition simply never freezes. Reduced motion stops all of it
+   and leaves the same composition standing. */
+.competencies__orbit--outer {
+  animation: competency-orbit 150s linear infinite;
+}
+
+.competencies__orbit--middle {
+  animation: competency-orbit 118s linear infinite reverse;
+}
+
+@keyframes competency-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Counter-rotation: the ring turns, the marks keep standing up. Without this
+   the brand marks would slowly tilt, which reads as a bug, not a motion. */
+.competencies__orbit--outer .competencies__mark-holder,
+.competencies__orbit--middle .competencies__mark-holder {
+  animation: competency-orbit 150s linear infinite reverse;
+}
+
+.competencies__orbit--middle .competencies__mark-holder {
+  animation-duration: 118s;
+  animation-direction: normal;
+}
+
+/* A mark with no official logo: a word, set like the labels around it. */
+.competencies-mark--text .competencies-mark__word {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
 }
 
 /* The node only places the mark on its ring. The float lives on the mark itself,
@@ -161,6 +246,19 @@
   font-size: 0.54rem;
   letter-spacing: 0.05em;
   text-transform: none;
+}
+
+/* Hover: the mark itself grows a little and takes its brand colour. Nothing
+   else in the composition moves, because the composition is the point. */
+.competencies__node:hover .competencies-mark svg,
+.competencies-group li:hover .competencies-mark svg {
+  transform: scale(1.12);
+}
+
+.competencies__node .competencies-mark svg,
+.competencies-group li .competencies-mark svg {
+  transition: transform 420ms var(--ease-out-expo), opacity 320ms var(--ease-out-expo),
+    color 320ms var(--ease-out-expo);
 }
 
 /* Resting state: one ink, so the constellation reads as a composition and not as
@@ -313,6 +411,13 @@
     display: none;
   }
 
+  /* The stage is display:none, so its animations would keep ticking for
+     nothing. */
+  .competencies__orbit,
+  .competencies__mark-holder {
+    animation: none;
+  }
+
   .competencies-groups {
     margin-top: clamp(2rem, 8vw, 2.8rem);
   }
@@ -330,8 +435,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .competencies__node .competencies-mark {
+  .competencies__node .competencies-mark,
+  .competencies__orbit,
+  .competencies__mark-holder {
     animation: none;
+  }
+
+  .competencies__node .competencies-mark svg,
+  .competencies-group li .competencies-mark svg {
+    transform: none;
   }
 
   .competencies-mark svg,

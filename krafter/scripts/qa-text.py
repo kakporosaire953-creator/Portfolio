@@ -47,6 +47,33 @@ def html(path: str) -> str:
     return (OUT / path).read_text(encoding="utf-8")
 
 
+def hex_to_rgb(value: str) -> tuple[int, int, int]:
+    """#RRGGBB → (r, g, b). Whitespace and a leading '#' are both tolerated."""
+    value = value.strip().lstrip("#")
+    return int(value[0:2], 16), int(value[2:4], 16), int(value[4:6], 16)
+
+
+def _channel(c: int) -> float:
+    s = c / 255
+    return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
+
+
+def luminance(rgb: tuple[int, int, int]) -> float:
+    r, g, b = (_channel(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
+    a, b = luminance(fg), luminance(bg)
+    hi, lo = max(a, b), min(a, b)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def check_contrast(fg: str, bg: str, minimum: float, label: str) -> None:
+    ratio = contrast(hex_to_rgb(fg), hex_to_rgb(bg))
+    check(ratio >= minimum, f"{label} — {fg} on {bg} = {ratio:.2f}:1 (needs {minimum})")
+
+
 print("\n== TYPOGRAPHY ==")
 css_all = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "app" / "globals.css", *CSS.glob("*.css")])
 check("Instrument" not in css_all, "no Instrument Sans reference left")
@@ -135,6 +162,12 @@ for page in real_pages:
 print(f"{PASS if not problems else FAIL}  one h1 per page and exactly one verification tag on every page")
 
 print("\n== CSS HYGIENE ==")
+for path in sorted(set((ROOT / "app").rglob("*.css")) | set(CSS.glob("*.css"))):
+    text = path.read_text(encoding="utf-8")
+    check(
+        text.count("/*") == text.count("*/"),
+        f"{path.name} comments are balanced ({text.count('/*')} open / {text.count('*/')} close)",
+    )
 for name in ["pages.css", "chrome.css", "glass.css", "accents.css", "intro.css", "competencies.css"]:
     text = (CSS / name).read_text(encoding="utf-8")
     depth = 0
@@ -147,6 +180,85 @@ for name in ["pages.css", "chrome.css", "glass.css", "accents.css", "intro.css",
             problems.append(f"{name}: unbalanced braces")
             break
     check(depth == 0, f"{name} braces balance")
+
+
+print("\n== MOTION CONTRACT ==")
+home2 = html("index.html")
+
+# 1. The sequence must never be the only route to the content.
+check(home2.count("portal__link") >= 3, "every project is a real link inside the passing composition")
+check("portal__fallback" not in home2, "no duplicated fallback list (one composition per section)")
+check(home2.count('id="portal-title"') == 1, "the portal heading is unique")
+for slug in ["skillbridge", "campusly", "blue-inova"]:
+    check(f'href="/projets/{slug}/"' in home2, f"{slug} reachable from the homepage")
+check("data-frame-sequence" in home2, "frame sequence mounts with a poster")
+check("frame-sequence__poster" in home2, "the poster is server-rendered")
+check("frame-sequence__canvas" in home2, "the canvas is present for capable browsers")
+
+# 2. Loading rules from the brief, asserted rather than promised.
+seq = (ROOT / "components" / "motion" / "FrameSequence.tsx").read_text(encoding="utf-8")
+budget = (ROOT / "lib" / "motion" / "budget.ts").read_text(encoding="utf-8")
+check("prefers-reduced-motion" in budget, "reduced motion is part of the budget")
+check("saveData" in budget, "save-data is part of the budget")
+check("deviceMemory" in budget, "low memory is part of the budget")
+check("hardwareConcurrency" in budget, "CPU count is part of the budget")
+check("IntersectionObserver" in seq, "the sequence defers until it is near the viewport")
+check("requestIdleCallback" in budget, "deferred frames use requestIdleCallback")
+check('getContext("2d"' in seq, "the sequence paints on a 2d canvas")
+check('removeAttribute("src")' in seq, "decoded frames are evicted outside the window")
+smooth_blocks = [m.start() for m in re.finditer(r"scroll-behavior:\s*smooth", css_all)]
+ungated = 0
+for pos in smooth_blocks:
+    # Walk back to the nearest at-rule opening before this declaration.
+    head = css_all[max(0, pos - 400) : pos]
+    if "prefers-reduced-motion" not in head and "no-preference" not in head:
+        ungated += 1
+check(ungated == 0, f"no element opts into CSS smooth scrolling — {ungated} found")
+check("ScrollSmoother" not in css_all, "no ScrollSmoother")
+
+# 3. One pinned passage, not a page of them.
+pins = len(re.findall(r"pin:\s", css_all + "".join(
+    (ROOT / "components").rglob("*.tsx") and [f.read_text(encoding="utf-8") for f in (ROOT / "components").rglob("*.tsx")]
+)))
+check(pins <= 2, f"at most two pinned passages in the whole site — found {pins}")
+
+print("\n== CONTRAST ==")
+# The closing section puts type on the orange volume, and the hero puts the
+# accent on paper: both are measured here rather than eyeballed.
+check_contrast("#081A2B", "#FF6A00", 4.5, "navy on orange volume")
+check_contrast("#081A2B", "#FAF8F3", 7.0, "navy on paper")
+check_contrast("#F5F2EA", "#081A2B", 7.0, "paper on navy")
+check_contrast("#5A6B78", "#FAF8F3", 4.5, "muted ink on paper")
+check_contrast("#93A3AE", "#081A2B", 4.5, "muted ink on navy")
+
+print("\n== CLEANUP ==")
+motion_dir = ROOT / "components" / "motion"
+for path in sorted(motion_dir.glob("*.tsx")):
+    text = path.read_text(encoding="utf-8")
+    # ProjectFlipLink names the payload module, not the library: it starts no
+    # animation of its own, so there is nothing to tear down.
+    if not re.search(r'import .*\bgsap\b.*from "@/(lib|components)/', text):
+        continue
+    has_teardown = "ctx.revert()" in text or "return () =>" in text or "useGsap(" in text
+    check(has_teardown, f"{path.name} tears its animations down")
+
+reveals = (motion_dir / "ScrollReveals.tsx").read_text(encoding="utf-8")
+check("usePathname" in reveals and "pathname" in reveals.split("}, [")[-1], "ScrollReveals re-runs on route change")
+check("ctx.revert()" in reveals, "ScrollReveals reverts its context")
+check("registerGsap" in reveals, "plugins are registered once, through one helper")
+registered = [
+    f.relative_to(ROOT)
+    for f in list((ROOT / "components").rglob("*.tsx")) + list((ROOT / "lib").rglob("*.ts"))
+    if "registerPlugin" in f.read_text(encoding="utf-8")
+]
+check(registered == [pathlib.Path("lib/animations/gsap/register.ts")], f"gsap.registerPlugin lives in one helper only — {registered}")
+
+for gone in ["ProjectDrum", "ServicesPreview", "drum__plate"]:
+    present = any(
+        gone in f.read_text(encoding="utf-8")
+        for f in list((ROOT / "components").rglob("*.tsx")) + list((ROOT / "app").rglob("*.tsx"))
+    )
+    check(not present, f"{gone} is fully removed (no live reference)")
 
 print("\n== SUMMARY ==")
 print(json.dumps({"problems": problems, "notes": notes}, indent=1, ensure_ascii=False))

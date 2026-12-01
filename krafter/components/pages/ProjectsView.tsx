@@ -129,13 +129,14 @@ function ProjectCard({
   const cover = <ProjectCover project={project} />;
 
   return (
-    <article className="project-card" data-reveal-item>
+    <article className="project-card" data-portal-card>
       {hasCaseStudy ? (
         <ProjectFlipLink
           href={`/projets/${project.slug}`}
           slug={project.slug}
           imageSrc={projectCoverSrc(project)}
           className="project-card__cover"
+          reveal
           ariaLabel={`${title} · ${caseLabel}`}
           cursorLabel={cursorLabel}
         >
@@ -144,7 +145,7 @@ function ProjectCard({
           <span className="sr-only">{title}</span>
         </ProjectFlipLink>
       ) : (
-        <div className="project-card__cover is-plate">
+        <div className="project-card__cover is-plate" data-portal-reveal>
           {cover}
           <span className="project-card__index">{index}</span>
           {(statusLabel ?? documentingLabel) && (
@@ -155,12 +156,18 @@ function ProjectCard({
 
       <div>
         <div className="project-card__info">
-          <h2 className="project-card__title">{title}</h2>
-          <span className="project-card__year">{year}</span>
+          <h2 className="project-card__title">
+            <span className="line-mask" data-portal-line>
+              <span>{title}</span>
+            </span>
+          </h2>
+          <span className="project-card__year" data-portal-meta>
+            {year}
+          </span>
         </div>
         <p className="project-card__tagline">{tagline}</p>
         <div className="project-card__foot">
-          <div className="project-card__stack">
+          <div className="project-card__stack" data-portal-meta>
             {stack.slice(0, 4).map((tech) => (
               <span className="project-card__tech" key={tech}>
                 {tech}
