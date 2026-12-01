@@ -8,6 +8,27 @@ Tant que ce n'est pas fait, aucune donnée terrain (impressions, clics, position
 
 ## 1. Google Search Console
 
+### 1.0 Balise de vérification : déjà en place
+
+La méthode **préfixe d'URL** est préparée dans le code. Le jeton
+`akszElkvlXDFlrXOR-3T8rtxnmCTRCg8bRTDEHmXoWc` est déclaré une seule fois, dans
+`krafter/lib/seo.ts` (`GOOGLE_SITE_VERIFICATION`), puis publié par le champ
+`verification.google` des métadonnées du layout racine. Résultat : **une** balise
+
+```html
+<meta name="google-site-verification" content="akszElkvlXDFlrXOR-3T8rtxnmCTRCg8bRTDEHmXoWc"/>
+```
+
+dans le `<head>` de chaque page, page 404 comprise.
+
+Deux conséquences pratiques :
+
+- Dans la Search Console, choisir **Préfixe d'URL** et saisir
+  `https://kakpo-rosaire.vercel.app/`. La méthode par balise meta ne vérifie pas
+  une propriété de type **Domaine** : celle-ci exige un enregistrement DNS TXT.
+- Ne pas retirer la balise après vérification. Si elle disparaît, Google perd la
+  preuve et redemande la vérification.
+
 ### 1.1 Vérifier le domaine
 
 **Méthode recommandée : propriété de domaine** (couvre `https://` et `http://`, avec et sans `www`, et tous les sous-domaines).
@@ -18,7 +39,7 @@ Tant que ce n'est pas fait, aucune donnée terrain (impressions, clics, position
 4. Comme le domaine appartient à Vercel : projet Vercel, **Settings**, **Domains**, puis la zone DNS gérée par Vercel, ajouter l'enregistrement TXT fourni.
 5. Revenir dans la Search Console et cliquer sur « Vérifier ». La propagation DNS peut prendre de quelques minutes à quelques heures.
 
-**Méthode de secours : préfixe d'URL** (`https://kakpo-rosaire.vercel.app/`), vérifiée par un fichier HTML ou une balise meta. Plus rapide, mais ne couvre pas `http://` ni les sous-domaines.
+**Alternative immédiate : préfixe d'URL** (`https://kakpo-rosaire.vercel.app/`), vérifiée par la balise meta déjà en place. Plus rapide, mais ne couvre pas `http://` ni les sous-domaines.
 
 ### 1.2 Soumettre le sitemap
 
