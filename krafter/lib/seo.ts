@@ -15,6 +15,16 @@ export const SITE_URL = (
 export const SITE_NAME = "THE KRAFTER";
 
 /**
+ * Google Search Console ownership proof, URL-prefix property.
+ *
+ * It lives here rather than inline in the layout so the value can be compared
+ * with the one in the Search Console, and rotated in one place if the token
+ * ever changes. It is a public identifier, not a secret: it only proves that
+ * whoever deploys this site controls the property.
+ */
+export const GOOGLE_SITE_VERIFICATION = "akszElkvlXDFlrXOR-3T8rtxnmCTRCg8bRTDEHmXoWc";
+
+/**
  * Canonical form of an in-site path.
  *
  * The static export serves every page as `directory/index.html`, so the URL
