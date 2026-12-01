@@ -77,7 +77,7 @@ export function ContactBand() {
   return (
     <section className="contact-band" ref={scopeRef} aria-labelledby="contact-band-title">
       <span className="contact-band__volume" data-contact-volume aria-hidden="true" />
-      <KrafterGeometry className="contact-band__geometry" />
+      <KrafterGeometry className="contact-band__geometry" tone="dark" />
 
       <div className="shell contact-band__inner">
         <div>

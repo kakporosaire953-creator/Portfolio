@@ -164,8 +164,12 @@ export function DesignCode() {
       </div>
 
       <div className="designcode__mobile shell">
-        <span className="section-index meta">
-          {t.home.designCode.index} / {t.home.designCode.kicker}
+        {/* The sticky composition above already prints the chapter label and is
+            only hidden by CSS on phones, so repeating it here would double the
+            heading in the document for every crawler and screen reader that
+            reads both. The visible label above is the one that counts. */}
+        <span className="section-index meta" aria-hidden="true">
+          {t.home.designCode.index}
         </span>
         {/* The sticky composition above already carries the h2 and the intro;
             this mobile block is the same section laid out vertically, so it must

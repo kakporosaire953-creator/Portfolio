@@ -65,10 +65,12 @@ export function SiteHeader() {
             type="button"
             className="site-header__menu"
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            /* The panel is portalled into <body> after hydration, so before that
+               the id does not exist and `aria-controls` pointed at nothing. The
+               attribute is only meaningful while the panel is mounted. */
+            aria-controls={portalReady ? "mobile-navigation" : undefined}
             aria-label={menuOpen ? t.nav.close : t.header.menuLabel}
             onClick={() => setMenuOpen((value) => !value)}
-            inert={menuOpen}
           >
             <span className="site-header__menu-label">{t.nav.menu}</span>
             <span className="site-header__menu-bars" aria-hidden="true">

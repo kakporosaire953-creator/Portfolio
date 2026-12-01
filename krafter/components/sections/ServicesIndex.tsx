@@ -33,21 +33,43 @@ export function ServicesIndex() {
     const rows = rowsRef.current.filter((row): row is HTMLAnchorElement => Boolean(row));
     if (rows.length === 0) return;
 
-    // A band across the middle of the viewport: the row inside it is active.
-    // -42% top / -42% bottom leaves a 16% strip, which is the reading line.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const index = rows.indexOf(entry.target as HTMLAnchorElement);
-          if (index >= 0) setActive(index);
-        }
-      },
-      { rootMargin: "-42% 0px -42% 0px", threshold: 0 },
-    );
+    // A band across the middle of the viewport: the row crossing it is the one
+    // being read. Rows are taller than the band, so two can intersect at once
+    // during a transition — the one whose centre is nearest the line wins,
+    // otherwise the counter jumps backwards while scrolling forwards.
+    const LINE = 0.5;
+    let frame = 0;
 
-    rows.forEach((row) => observer.observe(row));
-    return () => observer.disconnect();
+    const measure = () => {
+      frame = 0;
+      const viewportLine = window.innerHeight * LINE;
+      let best = -1;
+      let bestDistance = Infinity;
+      rows.forEach((row, index) => {
+        const rect = row.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const centre = rect.top + rect.height / 2;
+        const distance = Math.abs(centre - viewportLine);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
+      });
+      if (best >= 0) setActive((current) => (current === best ? current : best));
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [reduced]);
 
   return (

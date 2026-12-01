@@ -141,10 +141,6 @@ export const fr = {
       intro:
         "Une sélection courte, servie par des études de cas complètes. Le reste du travail, y compris les projets en cours et les collaborations, vit sur la page Projets.",
       meta: "2024 / 2026",
-      drumRole: "Carrousel de projets",
-      prev: "Projet précédent",
-      next: "Projet suivant",
-      hint: "Faites tourner le carrousel, ou utilisez les flèches du clavier.",
     },
     portal: {
       lineA: "Trois projets,",
@@ -198,7 +194,7 @@ export const fr = {
       titleLead: "Ce que je",
       titleEm: "maîtrise",
       intro:
-        "Seize outils, quatre familles, aucune barre de progression. Ce sont ceux que j’utilise réellement, du premier composant React au dernier déploiement.",
+        "Dix-huit outils, quatre familles, aucune barre de progression. Ce sont ceux que j’utilise réellement, du premier composant React au dernier déploiement.",
       cta: "Explorer mes compétences",
       groups: [
         {
@@ -936,10 +932,6 @@ export const en: typeof fr = {
       intro:
         "A short selection, backed by complete case studies. The rest of the work, including projects in progress and collaborations, lives on the Projects page.",
       meta: "2024 / 2026",
-      drumRole: "Project carousel",
-      prev: "Previous project",
-      next: "Next project",
-      hint: "Turn the carousel, or use the arrow keys.",
     },
     portal: {
       lineA: "Three projects,",
@@ -993,7 +985,7 @@ export const en: typeof fr = {
       titleLead: "What I",
       titleEm: "master",
       intro:
-        "Sixteen tools, four families, no progress bars. These are the ones I actually use, from the first React component to the last deploy.",
+        "Eighteen tools, four families, no progress bars. These are the ones I actually use, from the first React component to the last deploy.",
       cta: "Explore my competencies",
       groups: [
         {

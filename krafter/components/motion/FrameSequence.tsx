@@ -26,8 +26,6 @@ import { motionBudget, onIdle } from "@/lib/motion/budget";
  * sees when the sequence is disabled, and the fallback if a decode fails.
  */
 
-const ASPECT = 1280 / 800;
-
 type Tier = "desktop" | "mobile";
 
 const tierFor = (): Tier =>
@@ -100,12 +98,14 @@ export function FrameSequence({ className, label }: FrameSequenceProps) {
       const cssHeight = canvas.clientHeight;
       if (cssWidth === 0 || cssHeight === 0) return;
 
-      // Cover fit: the sequence is a fixed aspect, the container is not.
+      // Cover fit, bottom-anchored — identical to the poster's `object-position:
+      // 50% 100%`. If these two disagree by a pixel the poster and the first
+      // painted frame jump against each other.
       const scale = Math.max(cssWidth / image.naturalWidth, cssHeight / image.naturalHeight);
       const dw = image.naturalWidth * scale;
       const dh = image.naturalHeight * scale;
       ctx.clearRect(0, 0, cssWidth, cssHeight);
-      ctx.drawImage(image, (cssWidth - dw) / 2, (cssHeight - dh) / 2, dw, dh);
+      ctx.drawImage(image, (cssWidth - dw) / 2, cssHeight - dh, dw, dh);
       painted = index;
       canvas.dataset.ready = "true";
     };
@@ -288,14 +288,7 @@ export function FrameSequence({ className, label }: FrameSequenceProps) {
   }, [enabled, tier]);
 
   return (
-    <div
-      ref={containerRef}
-      className={className}
-      data-frame-sequence
-      style={{ aspectRatio: String(ASPECT) }}
-      role="img"
-      aria-label={label}
-    >
+    <div ref={containerRef} className={className} data-frame-sequence role="img" aria-label={label}>
       {/* The poster is the sequence's first frame: the static fallback, the
           SSR paint, and the thing that makes a failed decode invisible. */}
       <img

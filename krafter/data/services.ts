@@ -334,6 +334,16 @@ export const skillGroups: SkillGroup[] = [
         },
       },
       {
+        // GitHub was claimed on the homepage constellation but missing from the
+        // skills page: the same set has to be described in both places, and the
+        // generator reads this list.
+        name: "GitHub",
+        context: {
+          fr: "Pull requests, revues de code, automatisations et pages publiées.",
+          en: "Pull requests, code review, automation and published pages.",
+        },
+      },
+      {
         name: "Vercel",
         context: {
           fr: "Déploiement, aperçus de branche, variables d’environnement.",

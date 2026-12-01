@@ -106,16 +106,29 @@ function renderFrame(p, w, h, seed) {
   const buf = Buffer.allocUnsafe(w * h * 3);
   const aspect = w / h;
 
-  const open = easeInOut(clamp01(p / 0.82));
+  const open = easeInOut(clamp01(p / 0.86));
   const glow = smoothstep(0.18, 0.66, p) * (1 - smoothstep(0.72, 0.99, p) * 0.55);
 
-  // Portal geometry, in units where y spans [-1, 1].
-  const hh = mix(0.19, 1.18, open);
-  const hw = mix(0.16, 1.05 * aspect, easeOut(clamp01((p - 0.06) / 0.86)));
-  const radius = mix(0.09, 0.26, open) + 0.045 * Math.sin(p * Math.PI);
+  /*
+   * Portal geometry, in units where y spans [-1, 1] and x spans [-aspect, aspect].
+   *
+   * A half-extent of `hh` covers `hh` of the frame height; `hw / aspect` covers
+   * the same fraction of its width. The seed therefore grows on both axes with
+   * the SAME curve: with two different easings the shape spent its first third
+   * as a flat orange bar, which read as a loading skeleton, not as a volume
+   * opening.
+   *
+   * The open state stops at 0.90 of the frame on both axes. Filling the frame
+   * would push the rounded corners off-screen, and the radius disappearing at
+   * the end is the one thing this sequence must not do: the corners are what
+   * hand over to the page.
+   */
+  const hh = mix(0.19, 0.9, open);
+  const hw = mix(0.13, 0.9 * aspect, open);
+  const radius = mix(0.1, 0.34, open);
 
   // The K aperture inside the volume grows later than the volume itself.
-  const kOpen = easeInOut(clamp01((p - 0.22) / 0.5));
+  const kOpen = easeInOut(clamp01((p - 0.18) / 0.62));
   const kArm = mix(0.004, 0.52, kOpen);
 
   let i = 0;
@@ -184,7 +197,7 @@ function renderFrame(p, w, h, seed) {
         const stroke = Math.min(hw * 0.13, hh * 0.085, unit * (h / 19));
 
         const armReach = kOpen; // 0 → 1
-        const armTipX = mix(kx + stroke * 1.5, kx + hw * 0.72, armReach);
+        const armTipX = mix(kx + stroke * 1.5, kx + hw * 0.68, armReach);
         const armTipUp = mix(waist - stroke, -hh * 0.5, armReach);
         const armTipDown = mix(waist + stroke, hh * 0.46, armReach);
 
