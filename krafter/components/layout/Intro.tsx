@@ -23,8 +23,13 @@ import { setIntroPlaying } from "@/lib/utils/introState";
  * page is readable with JavaScript disabled.
  */
 
-/** ms — the overlay is on screen at most this long before it starts leaving. */
-const MAX_VISIBLE = 620;
+/** ms — the overlay is on screen at most this long before it starts leaving.
+ *
+ * It was 620, which measured at ~800ms on screen including the fade: fast
+ * enough that the scene registered as a flash rather than as an opening. 950
+ * keeps it short enough not to tax anyone (and Escape still skips it) while
+ * making it something a visitor actually sees. */
+const MAX_VISIBLE = 950;
 /** ms — hard guarantee that the overlay is removed even if animation never runs. */
 const FAILSAFE = 2600;
 
@@ -85,11 +90,6 @@ export function Intro() {
     const exit = () => {
       if (exited) return;
       exited = true;
-      try {
-        sessionStorage.setItem("krafter:intro-seen", "1");
-      } catch {
-        /* private mode, ignore */
-      }
       finish();
     };
 
@@ -127,7 +127,12 @@ export function Intro() {
       // A route change during the scene must never leave the hero waiting.
       setIntroPlaying(false);
     };
-  }, [reduced, finish]);
+    // `finish` is re-created every render (it closes over refs only), so it must
+    // not be a dependency: the effect depends on nothing but the reduced-motion
+    // preference, and re-running it on every render would restart the scene
+    // timers. The ref below is what the Escape handler uses.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced]);
 
   if (!mounted) return null;
 

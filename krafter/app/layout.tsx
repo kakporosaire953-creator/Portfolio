@@ -143,9 +143,14 @@ d.lang=l;d.dataset.lang=l;
 var root=(document.documentElement.getAttribute('data-base')||'');
 var path=location.pathname.replace(/index\.html$/,'');
 var home=(path===root+'/'||path===root||path==='/'||path==='');
-var seen=false;try{seen=sessionStorage.getItem('krafter:intro-seen')==='1';}catch(e){}
+/* It used to be once per session, guarded by sessionStorage. That meant the
+   scene was visible exactly once and never again for the rest of the visit —
+   from the second page load onward there was nothing, which reads as "the
+   loading screen is broken" rather than as restraint. It now plays on every
+   full load of the homepage, and only there: a client-side navigation does not
+   remount the layout, so following a link back to / never replays it. */
 var noMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!home||seen||noMotion){
+if(!home||noMotion){
   d.classList.add('intro-off');
   d.classList.remove('js-mask-pending');
 }else{
