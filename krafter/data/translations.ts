@@ -330,6 +330,7 @@ export const fr = {
   },
 
   about: {
+    morph: ["COMPRENDRE", "TESTER", "TRANSMETTRE"],
     kicker: "À propos",
     title: "Un artisan du numérique",
     intro:
@@ -502,6 +503,7 @@ export const fr = {
   },
 
   services: {
+    morph: ["CADRER", "DESSINER", "CONSTRUIRE"],
     kicker: "Services",
     title: "Concevoir et construire",
     intro:
@@ -538,6 +540,7 @@ export const fr = {
   },
 
   skills: {
+    morph: ["APPRENDRE", "ASSEMBLER", "LIVRER"],
     kicker: "Compétences",
     title: "La stack, sans pourcentage",
     intro:
@@ -587,6 +590,17 @@ export const fr = {
 
   projects: {
     kicker: "Projets",
+    // The morphing sequence of the projects page: the three words the work is
+    // actually about, in the order the method uses them. Readable as a sentence
+    // by any crawler or screen reader; the animation only re-sets it.
+    morph: ["CONCEVOIR", "DÉVELOPPER", "ÉPROUVER"],
+    horizontal: {
+      chapterTitle: "Six études de cas, un seul geste",
+      intro: "Faites défiler horizontalement",
+      progress: "Chapitre",
+      hint: "Le défilement vertical fait avancer les projets",
+      all: "Tous les projets",
+    },
     title: "Travaux",
     intro:
       "Des projets conçus et développés par THE KRAFTER. Ceux qui ont une étude de cas s’ouvrent en entier ; les autres restent des fiches honnêtes, tant que leur documentation n’est pas prête.",
@@ -630,6 +644,7 @@ export const fr = {
   },
 
   blog: {
+    morph: ["NOTER", "TESTER", "PUBLIER"],
     kicker: "Journal",
     title: "Notes de terrain",
     intro:
@@ -660,6 +675,7 @@ export const fr = {
   },
 
   gallery: {
+    morph: ["VOIR", "ARCHIVER", "MONTRER"],
     index: "08",
     kicker: "Galerie",
     title: "Ce qui reste des images",
@@ -677,6 +693,7 @@ export const fr = {
   },
 
   contact: {
+    morph: ["ÉCRIRE", "CADRER", "LANCER"],
     kicker: "Contact",
     title: "Parlons du projet",
     intro:
@@ -1143,6 +1160,7 @@ export const en: typeof fr = {
   },
 
   about: {
+    morph: ["UNDERSTAND", "TEST", "PASS ON"],
     kicker: "About",
     title: "A digital craftsman",
     intro:
@@ -1315,6 +1333,7 @@ export const en: typeof fr = {
   },
 
   services: {
+    morph: ["FRAME", "DRAW", "BUILD"],
     kicker: "Services",
     title: "Design and build",
     intro:
@@ -1351,6 +1370,7 @@ export const en: typeof fr = {
   },
 
   skills: {
+    morph: ["LEARN", "ASSEMBLE", "SHIP"],
     kicker: "Skills",
     title: "The stack, without percentages",
     intro:
@@ -1398,6 +1418,14 @@ export const en: typeof fr = {
   },
 
   projects: {
+    morph: ["DESIGN", "BUILD", "PROVE"],
+    horizontal: {
+      chapterTitle: "Six case studies, one single gesture",
+      intro: "Scroll sideways",
+      progress: "Chapter",
+      hint: "Vertical scroll moves the projects along",
+      all: "All projects",
+    },
     kicker: "Projects",
     title: "Work",
     intro:
@@ -1442,6 +1470,7 @@ export const en: typeof fr = {
   },
 
   blog: {
+    morph: ["NOTE", "TRY", "PUBLISH"],
     kicker: "Journal",
     title: "Field notes",
     intro:
@@ -1472,6 +1501,7 @@ export const en: typeof fr = {
   },
 
   gallery: {
+    morph: ["LOOK", "KEEP", "SHOW"],
     index: "08",
     kicker: "Gallery",
     title: "What the images leave behind",
@@ -1489,6 +1519,7 @@ export const en: typeof fr = {
   },
 
   contact: {
+    morph: ["WRITE", "FRAME", "SHIP"],
     kicker: "Contact",
     title: "Let’s talk about it",
     intro:

@@ -5,6 +5,8 @@ import { Flip, gsap, ScrollTrigger, registerGsap } from "@/lib/animations/gsap/r
 import { takeFlipPayload } from "@/lib/animations/gsap/flip";
 import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 import { asset } from "@/lib/utils/asset";
+import { CinematicReveal } from "@/components/motion/CinematicReveal";
+import { ImageDistortion } from "@/components/motion/ImageDistortion";
 
 type Props = {
   slug: string;
@@ -74,9 +76,22 @@ export function CaseStudyCover({ slug, src, alt, width, height }: Props) {
   }, [reduced, slug, src]);
 
   return (
-    <div className="case-cover" ref={frameRef} data-flip-target={slug}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- local optimised asset */}
-      <img src={asset(src)} alt={alt} width={width} height={height} className="case-cover__img" />
-    </div>
+    <CinematicReveal variant="curtain-v" className="case-cover-reveal">
+      {/* The hover distortion lives on the image only: the FLIP handover measures
+          `.case-cover`, and a filter on that node would change what it measures. */}
+      <ImageDistortion strength={0.45}>
+        <div className="case-cover" ref={frameRef} data-flip-target={slug}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- local optimised asset */}
+          <img
+            src={asset(src)}
+            alt={alt}
+            width={width}
+            height={height}
+            className="case-cover__img"
+            data-distort-media
+          />
+        </div>
+      </ImageDistortion>
+    </CinematicReveal>
   );
 }

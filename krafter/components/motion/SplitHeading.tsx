@@ -80,7 +80,12 @@ export function SplitHeading({
       // is done. `tween` exists at this point, unlike in the old callback.
       if (immediate && isIntroPlaying()) {
         tween.pause(0);
-        cancelIntro = whenIntroIdle(() => tween.play(0));
+        cancelIntro = whenIntroIdle(() => {
+          // Same ticker-sleep trap as the hero: wake before playing, or the
+          // title is released into a dead ticker and sits at 118% for good.
+          gsap.ticker.wake();
+          tween.play(0);
+        });
       }
     }, element);
 

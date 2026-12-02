@@ -16,6 +16,7 @@ import "./styles/glass.css";
 import "./styles/accents.css";
 import "./styles/intro.css";
 import "./styles/competencies.css";
+import "./styles/motion.css";
 
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";

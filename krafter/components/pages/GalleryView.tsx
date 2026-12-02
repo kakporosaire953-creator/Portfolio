@@ -106,6 +106,7 @@ export function GalleryView() {
           { label: t.gallery.countLabel, value: `${galleryItems.length}` },
           { label: t.gallery.kicker, value: "WebP · 1600 px" },
         ]}
+        morph={t.gallery.morph}
       />
 
       <section className="section-tight">

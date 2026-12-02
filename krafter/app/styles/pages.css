@@ -154,6 +154,36 @@
   mask-image: radial-gradient(circle at 55% 45%, #000 42%, transparent 76%);
 }
 
+/* The reveal wrapper must not take over the portrait's absolute placement: the
+   figure keeps its own position inside `.hero__visual`, so the wrapper is a
+   transparent, layout-neutral box. */
+.hero__portrait-reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero__portrait-reveal .hero__portrait {
+  pointer-events: auto;
+}
+
+.hero__portrait-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.hero__portrait-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
 .hero__portrait {
   position: absolute;
   z-index: 2;

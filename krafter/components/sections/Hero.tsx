@@ -7,6 +7,9 @@ import dynamic from "next/dynamic";
 import { OrbitPoster } from "@/components/svg/OrbitPoster";
 import { ArrowRight, ArrowDown } from "@/components/navigation/Glyphs";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { CinematicReveal } from "@/components/motion/CinematicReveal";
+import { ImageDistortion } from "@/components/motion/ImageDistortion";
+import { DepthParallax, DepthLayer } from "@/components/motion/DepthParallax";
 import { useGsap } from "@/lib/animations/gsap/useGsap";
 import { gsap } from "@/lib/animations/gsap/register";
 import { useReducedMotion } from "@/lib/utils/useReducedMotion";
@@ -96,6 +99,12 @@ export function Hero() {
 
       const play = () => {
         document.documentElement.classList.remove("intro-hold");
+        // GSAP sleeps its ticker after 120 idle frames. A timeline that is
+        // `.play()`ed *after* that sleep never ticks again, and the hero stops
+        // mid-entrance with the name half out of its line mask — measured at
+        // translateY(89px) and unchanged for twelve seconds. Waking the ticker
+        // here makes the entrance start unconditionally.
+        gsap.ticker.wake();
         tl.play(0);
       };
 
@@ -145,7 +154,16 @@ export function Hero() {
 
   return (
     <section className="hero" ref={scopeRef} aria-labelledby="hero-title">
-      <div className="hero__blueprint blueprint" aria-hidden="true" />
+      {/* DEPTH, IN THREE PLANES.
+          The blueprint grid is the far plane and drifts against the scroll; the
+          orbit sits in the middle; the portrait stays put and answers the
+          pointer only. Three speeds in one composition is what reads as space —
+          a single element sliding on its own just reads as a bug. */}
+      <DepthParallax className="hero__depth" travel={30} pointer={10}>
+        <DepthLayer depth={-0.9} className="hero__depth-far">
+          <div className="hero__blueprint blueprint" aria-hidden="true" />
+        </DepthLayer>
+      </DepthParallax>
       <span className="hero__rule" data-hero-rule aria-hidden="true" />
 
       <div className="shell hero__inner">
@@ -195,28 +213,41 @@ export function Hero() {
         </div>
 
         <div className="hero__visual">
-          {webgl ? (
-            <OrbitStage className="hero__orbit" data-parallax="0.05" />
-          ) : (
-            <OrbitPoster className="hero__orbit" />
-          )}
-          <figure className="hero__portrait" data-hero-portrait>
-            {/* eslint-disable-next-line @next/next/no-img-element -- hero asset */}
-            {/* Two real widths: the 720px file is what a phone actually needs,
-                the 1254px one is for the desktop plate. Smaller LCP payload on
-                mobile without a layout shift, since both are square. */}
-            <img
-              src={asset("/images/portrait-hero.jpg")}
-              srcSet={`${asset("/images/portrait-hero-720.jpg")} 720w, ${asset("/images/portrait-hero.jpg")} 1254w`}
-              sizes="(max-width: 767px) 56vw, (max-width: 1023px) 56vw, 420px"
-              alt={t.hero.portraitAlt}
-              width={1254}
-              height={1254}
-              className="hero__portrait-img"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </figure>
+          <DepthParallax className="hero__orbit-depth" travel={22} pointer={14}>
+            <DepthLayer depth={0.35}>
+              {webgl ? (
+                <OrbitStage className="hero__orbit" />
+              ) : (
+                <OrbitPoster className="hero__orbit" />
+              )}
+            </DepthLayer>
+          </DepthParallax>
+          <CinematicReveal variant="aperture" className="hero__portrait-reveal">
+            {/* The portrait is the first screen, so it is never masked on
+                arrival — but it does answer the pointer. The reveal wrapper is
+                a no-op here for that reason: `CinematicReveal` refuses to hide
+                anything already inside the viewport. */}
+            <figure className="hero__portrait" data-hero-portrait>
+              <ImageDistortion strength={0.4} className="hero__portrait-media">
+                {/* eslint-disable-next-line @next/next/no-img-element -- hero asset */}
+                {/* Two real widths: the 720px file is what a phone actually needs,
+                    the 1254px one is for the desktop plate. Smaller LCP payload on
+                    mobile without a layout shift, since both are square. */}
+                <img
+                  src={asset("/images/portrait-hero.jpg")}
+                  srcSet={`${asset("/images/portrait-hero-720.jpg")} 720w, ${asset("/images/portrait-hero.jpg")} 1254w`}
+                  sizes="(max-width: 767px) 56vw, (max-width: 1023px) 56vw, 420px"
+                  alt={t.hero.portraitAlt}
+                  width={1254}
+                  height={1254}
+                  className="hero__portrait-img"
+                  fetchPriority="high"
+                  decoding="async"
+                  data-distort-media
+                />
+              </ImageDistortion>
+            </figure>
+          </CinematicReveal>
         </div>
       </div>
 

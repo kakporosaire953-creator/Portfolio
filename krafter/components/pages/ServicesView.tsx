@@ -71,6 +71,7 @@ export function ServicesView() {
           { label: "02", value: t.services.processTitle },
           { label: "03", value: t.services.faqTitle },
         ]}
+        morph={t.services.morph}
       />
 
       <section className="section-tight">

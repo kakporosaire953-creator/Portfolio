@@ -6,6 +6,8 @@ import { PageHead } from "@/components/layout/PageHead";
 import { ProjectFlipLink } from "@/components/motion/ProjectFlipLink";
 import { ProjectCover, projectCoverSrc } from "@/components/projects/ProjectCover";
 import { ContactBand } from "@/components/sections/ContactBand";
+import { HorizontalProjectGallery } from "@/components/motion/HorizontalProjectGallery";
+import { TypographyMorph } from "@/components/motion/TypographyMorph";
 import { ArrowRight } from "@/components/navigation/Glyphs";
 import { catalogue, projects, type ProjectCategory } from "@/data/projects";
 
@@ -51,6 +53,20 @@ export function ProjectsView() {
         ]}
       />
 
+      {/* The three words the method actually goes through, in order. Placed
+          between the page head and the listing so the horizontal chapter that
+          follows reads as a passage rather than as a second grid. */}
+      <div className="projects-morph shell">
+        <TypographyMorph
+          as="p"
+          sequence={t.projects.morph}
+          className="morph--page"
+          visible={2}
+          step={0.55}
+          label={t.projects.morph.join(" → ")}
+        />
+      </div>
+
       <div className="shell">
         <div className="projects-toolbar">
           <div className="projects-filters" role="group" aria-label={t.projects.filterLabel}>
@@ -91,6 +107,32 @@ export function ProjectsView() {
         </div>
 
       </div>
+
+      {/* Horizontal storytelling. Only the projects that have a published case
+          study take part: a lateral chapter that opens nothing is a carousel,
+          and the listing above already carries the honest status of the rest. */}
+      {projects.length > 1 ? (
+        <section className="hgal-section" aria-labelledby="hgal-title">
+          <div className="shell">
+            <h2 className="hgal-section__title" id="hgal-title">
+              {t.projects.horizontal.chapterTitle ?? t.projects.kicker}
+            </h2>
+          </div>
+          <HorizontalProjectGallery
+            projects={projects}
+            labels={{
+              intro: t.projects.horizontal.intro,
+              progress: t.projects.horizontal.progress,
+              hint: t.projects.horizontal.hint,
+              stackLabel: t.skills.title,
+              caseLabel: t.common.viewCase,
+              cursorLabel: t.common.cursorView,
+            }}
+            locale={locale}
+            tagline={(project) => project.tagline[locale]}
+          />
+        </section>
+      ) : null}
 
       <ContactBand />
     </>
