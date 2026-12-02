@@ -27,6 +27,7 @@ export function BlogView() {
           { label: t.blog.kicker, value: `${articles.length}` },
           { label: t.contact.responseLabel, value: t.contact.responseValue },
         ]}
+        morph={t.blog.morph}
       />
 
       <section className="section-tight">

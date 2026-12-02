@@ -1,0 +1,421 @@
+/* ==========================================================================
+   MOTION SYSTEM
+   --------------------------------------------------------------------------
+   The four primitives of the cinematic layer: typography morph, cinematic
+   reveal, depth parallax, the horizontal chapter. Everything here is written
+   so that the *default* state — no JavaScript, reduced motion, a failed tween —
+   is the readable one. The animation only ever adds to what is already there.
+   ========================================================================== */
+
+/* --------------------------------------------------------- 01 · TYPOGRAPHY */
+
+.morph {
+  position: relative;
+  display: block;
+}
+
+.morph__stack {
+  display: block;
+  /* Exactly one mask tall. The clipping is `overflow: hidden`, full stop.
+     An earlier version also put a gradient `mask-image` on the stack to soften
+     the edge, and it made the next word ghost through the bottom of the frame —
+     a half-visible "TESTER" underneath "COMPRENDRE". Overflow alone is both
+     correct and one fewer compositing layer. */
+  height: 1.06em;
+  overflow: hidden;
+}
+
+.morph__stage {
+  display: block;
+  will-change: transform;
+}
+
+.morph__mask {
+  display: block;
+  height: 1.06em;
+  line-height: 1.06;
+  overflow: hidden;
+  /* THE GAP IS THE FIX.
+   *
+   * With the masks stacked flush, the window (one mask tall) always contains
+   * the tail of the outgoing word and the head of the incoming one — measured
+   * at 6px of "TESTER" showing under a clipped "COMPRENDRE", letters sliced
+   * through the middle of the glyph. That does not read as a transformation, it
+   * reads as a rendering fault.
+   *
+   * Half a line of air between masks means the window is empty for a moment
+   * between two words. That beat is what makes the change look composed rather
+   * than smeared, and it costs nothing: the percentage math below is a ratio, so
+   * the pitch cancels out and the sequence stays in sync at any gap. */
+  margin-bottom: 0.5em;
+}
+
+.morph__word {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.morph__rule {
+  display: block;
+  width: min(9rem, 22vw);
+  height: 1px;
+  margin-top: 0.9em;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.morph__rule-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Page-level variant: sits under a page head without competing with it. */
+.morph--page {
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+/* Between a display-size title and the lede, the morph needs its own breathing
+   room: the title's line box is tighter than its glyphs. */
+.page-head__morph {
+  margin-top: clamp(0.6rem, 1.6vw, 1.1rem);
+  margin-bottom: clamp(0.4rem, 1.2vw, 0.8rem);
+}
+
+.projects-morph {
+  padding-block: clamp(1.4rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+/* In reduced motion the stack must show exactly one word, not a cropped slice. */
+@media (prefers-reduced-motion: reduce) {
+  .morph__mask:not(:first-child) {
+    display: none;
+  }
+  .morph__stack {
+    height: auto;
+  }
+  .morph__rule {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------- 02 · CINEMATIC REVEAL */
+
+.reveal-frame {
+  display: block;
+  overflow: hidden;
+  /* The radius is a variable so a variant can keep the site's rounded forms
+     through the whole animation instead of resolving into a hard corner. */
+  --reveal-radius: 0px;
+  border-radius: var(--reveal-radius);
+  will-change: clip-path;
+}
+
+.reveal-frame--aperture {
+  --reveal-radius: clamp(20px, 3vw, 40px);
+}
+
+.reveal-frame--plate {
+  --reveal-radius: clamp(14px, 2vw, 24px);
+  background: color-mix(in srgb, var(--navy) 6%, var(--paper));
+}
+
+.reveal-frame [data-reveal-media] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.reveal-frame [data-reveal-media] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-frame {
+    clip-path: none !important;
+  }
+  .reveal-frame [data-reveal-media] {
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------- 03 · DEPTH PARALLAX */
+
+.depth {
+  position: relative;
+  isolation: isolate;
+}
+
+.depth__layer {
+  will-change: transform;
+}
+
+/* A plane must never paint over the text of another plane by accident. */
+.depth__layer[data-depth="0"] {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth__layer {
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------- 04 · HORIZONTAL CHAPTER */
+
+.hgal-section {
+  margin-block: clamp(3rem, 7vw, 6rem);
+}
+
+.hgal-section__title {
+  max-width: 22ch;
+  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hgal {
+  position: relative;
+  /* Above the fixed vertical rail (80) and below the header (90). The stage is
+     pinned, so without a stacking context the rail floats across the plates. */
+  z-index: 85;
+}
+
+.hgal__stage {
+  position: relative;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding-block: clamp(1rem, 2vw, 1.6rem);
+  /* Never let the track create page-level overflow, pinned or not. */
+  overflow: hidden;
+}
+
+.hgal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hgal__hint {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--muted);
+}
+
+.hgal__hint-key {
+  color: var(--orange);
+  font-size: 0.9em;
+}
+
+.hgal__count {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.hgal__track {
+  /* The horizontal axis needs its own gutter: the page shell is a normal
+     block, and a wildly wide track would otherwise start hard against the
+     viewport edge while every other section is inset. */
+  padding-inline: var(--gutter);
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* The track is measured, not guessed: `width: max-content` is what makes the
+     pin distance in JavaScript honest. */
+  width: max-content;
+  will-change: transform;
+}
+
+.hgal__chapter {
+  flex: 0 0 auto;
+  width: min(72vw, 44rem);
+}
+
+.hgal__card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  height: 100%;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background: color-mix(in srgb, var(--paper) 92%, var(--navy) 8%);
+}
+
+.hgal__index {
+  color: var(--orange);
+}
+
+.hgal__cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(0.7rem, 1.4vw, 1.1rem);
+}
+
+.hgal__cover > * {
+  width: 100%;
+  height: 100%;
+}
+
+.hgal__body {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.hgal__title {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hgal__tagline {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.3vw, 1rem);
+  line-height: 1.5;
+}
+
+.hgal__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.hgal__tech {
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hgal__link {
+  justify-self: start;
+  margin-top: 0.3rem;
+}
+
+.hgal__soon {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+
+.hgal__progress {
+  margin-inline: var(--gutter);
+  height: 2px;
+  margin-top: 0.4rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.hgal__progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Below the pin breakpoint the same markup is a vertical stack of full-width
+   chapters. No transform, no overflow, nothing to undo. */
+@media (max-width: 1023px) {
+  .hgal__track {
+    flex-direction: column;
+    width: auto;
+    gap: clamp(1rem, 3vw, 1.6rem);
+  }
+
+  .hgal__chapter {
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .hgal__cover {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ------------------------------------------------ 05 · POINTER DISTORTION */
+
+.distort-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .distort-defs {
+    display: none;
+  }
+}
+
+
+/* ------------------------------------------- HERO DEPTH (page composition) */
+
+/* The hero's planes are absolutely positioned like the originals they wrap, so
+   adding depth changes no layout at all. */
+.hero__depth {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__depth-far {
+  position: absolute;
+  inset: -8% -4%;
+}
+
+.hero__orbit-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__orbit-depth .orbit-stage {
+  pointer-events: auto;
+}
+
+.case-hero__morph {
+  margin-top: 0.9rem;
+}

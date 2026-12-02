@@ -140,6 +140,7 @@ export function ContactView() {
           { label: t.contact.availabilityLabel, value: t.contact.availabilityValue },
           { label: t.contact.responseLabel, value: t.contact.responseValue },
         ]}
+        morph={t.contact.morph}
       />
 
       <section className="section-tight">

@@ -41,6 +41,7 @@ export function AboutView() {
           { label: t.about.meta.study, value: t.about.meta.studyValue },
           { label: t.contact.locationLabel, value: `${profile.city}, ${profile.country[locale]}` },
         ]}
+        morph={t.about.morph}
       />
 
       {/* DIRECT ANSWER — the identity in one paragraph, readable without any

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { CaseStudyCover } from "@/components/motion/CaseStudyCover";
+import { TypographyMorph } from "@/components/motion/TypographyMorph";
 import { ArrowLeft, ArrowUpRight } from "@/components/navigation/Glyphs";
 import { getNextProject, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils/cn";
@@ -53,6 +54,16 @@ export function CaseStudyView({ project }: { project: Project }) {
               {project.title}
             </SplitHeading>
             <p className="case-hero__tagline">{project.tagline[locale]}</p>
+
+            {/* The same three-beat sequence as the listing, one level quieter:
+                a case study is where the method stops being words. */}
+            <TypographyMorph
+              as="p"
+              sequence={t.projects.morph}
+              className="morph--page case-hero__morph"
+              step={0.42}
+              label={t.projects.morph.join(" \u2192 ")}
+            />
 
             <dl className="case-hero__meta">
               <div className="case-hero__meta-item">

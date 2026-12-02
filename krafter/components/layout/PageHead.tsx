@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { SplitHeading } from "@/components/motion/SplitHeading";
+import { TypographyMorph } from "@/components/motion/TypographyMorph";
 
 export function PageHead({
   index,
@@ -10,12 +11,15 @@ export function PageHead({
   title,
   lede,
   meta,
+  morph,
 }: {
   index: string;
   kicker: string;
   title: ReactNode;
   lede: string;
   meta?: { label: string; value: string }[];
+  /** Optional word sequence that re-sets itself under the title on scroll. */
+  morph?: readonly string[];
 }) {
   const { t } = useLocale();
 
@@ -32,6 +36,16 @@ export function PageHead({
         <SplitHeading as="h1" className="page-head__title" immediate stagger={0.05}>
           {title}
         </SplitHeading>
+
+        {morph && morph.length > 1 ? (
+          <TypographyMorph
+            as="p"
+            sequence={morph}
+            className="morph--page page-head__morph"
+            step={0.5}
+            label={morph.join(" \u2192 ")}
+          />
+        ) : null}
 
         <div className="page-head__bottom">
           <p className="lede page-head__lede">{lede}</p>

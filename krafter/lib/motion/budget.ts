@@ -29,6 +29,8 @@ export type MotionBudget = {
   sequence: boolean;
   /** WebGL is worth the shader compile. */
   webgl: boolean;
+  /** Per-frame pointer work (hover distortion, pointer parallax) is affordable. */
+  pointer: boolean;
   /** Coarse pointer: no hover, no drag-only affordances. */
   coarse: boolean;
   /** The visitor asked for less data. */
@@ -46,6 +48,7 @@ const DEFAULT: MotionBudget = {
   motion: true,
   sequence: true,
   webgl: true,
+  pointer: true,
   coarse: false,
   saver: false,
   frameCache: 40,
@@ -68,6 +71,12 @@ export function motionBudget(): MotionBudget {
   const lowMemory = memory <= 2;
   const lowCpu = cores <= 2;
 
+  // A device that reports few cores or little memory has already told us it
+  // cannot afford per-frame work. Pointer distortion and continuous parallax
+  // are the first things to go: they run on every mouse move, unlike a
+  // scroll-scrubbed tween which only wakes when the visitor scrolls.
+  const weak = lowCpu || lowMemory;
+
   const motion = !reduceMotion;
   // Three frames of headroom: without a sequence the section is a single
   // poster, which is what reduced-motion visitors and slow connections get.
@@ -76,7 +85,10 @@ export function motionBudget(): MotionBudget {
   cached = {
     motion,
     sequence,
-    webgl: motion && !lowMemory,
+    // Per-frame pointer work (distortion, pointer parallax) needs a fine pointer
+    // and a device that is not already struggling.
+    pointer: motion && !coarse && !weak && !saver,
+    webgl: motion && !lowMemory && !saver,
     coarse,
     saver,
     frameCache: lowMemory || lowCpu ? 16 : coarse ? 24 : 44,

@@ -58,6 +58,7 @@ export function SkillsView() {
           { label: "02", value: t.skills.methodTitle },
           { label: "03", value: t.skills.labTitle },
         ]}
+        morph={t.skills.morph}
       />
 
       <section className="section-tight">
