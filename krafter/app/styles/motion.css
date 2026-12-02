@@ -81,7 +81,12 @@
   font-size: clamp(1.1rem, 2.4vw, 1.7rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--navy);
+  /* `--ink`, not `--navy`. In dark mode the paper is #061019 and `--navy` is
+     #081a2b: the sequence was rendering dark blue on near-black, measured at
+     rgb(8,26,43) on rgb(6,16,25) — the words were there and effectively
+     unreadable. `--ink` is the token the rest of the type already uses, and it
+     flips with the theme. */
+  color: var(--ink);
   text-transform: uppercase;
 }
 
@@ -234,7 +239,9 @@
 }
 
 .hgal__count {
-  color: var(--navy);
+  /* Same dark-mode trap as the morph: `--navy` on a `--paper` that is itself
+     navy-black. */
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
