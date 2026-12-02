@@ -60,8 +60,43 @@ export function PortalReveal() {
     });
 
     const refresh = window.setTimeout(() => gsap.globalTimeline.invalidate(), 200);
+
+    // FAILSAFE — same contract as ScrollReveals: a card that is on screen must
+    // not stay hidden because its tween did not render. Measured on /projets/,
+    // the card titles were `visibility: hidden` after a full scroll of the page.
+    // An IntersectionObserver, not GSAP, guarantees the cards appear.
+    const watched = Array.from(document.querySelectorAll<HTMLElement>("[data-portal-card], [data-portal-reveal]")).filter(
+      (el) => getComputedStyle(el).opacity === "0" || getComputedStyle(el).visibility === "hidden",
+    );
+    const release = (el: HTMLElement) => {
+      if (getComputedStyle(el).opacity !== "0" && getComputedStyle(el).visibility !== "hidden") return;
+      // The tween that hid this card is still alive: it re-renders its start
+      // state on the next tick, so clearing the inline style alone is undone
+      // immediately. Kill the owner first, then clear.
+      gsap.killTweensOf(el);
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("visibility");
+      el.style.removeProperty("transform");
+      el.style.removeProperty("transform");
+    };
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                release(entry.target as HTMLElement);
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+          )
+        : null;
+    if (observer) watched.forEach((el) => observer.observe(el));
+    else watched.forEach(release);
+
     return () => {
       window.clearTimeout(refresh);
+      observer?.disconnect();
       ctx.revert();
     };
   }, [pathname]);
