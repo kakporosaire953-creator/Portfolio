@@ -104,8 +104,12 @@ for gone in ["slice-portrait", "intro__gauge", "intro__label", "intro__skip", "i
     check(gone not in home, f"intro carries no {gone}")
 check("intro-portrait-ready" not in home, "portrait-ready plumbing is gone from the bundle")
 check(
-    "krafter:intro-seen" in home,
-    "boot script still guards the scene (once per session, home only)",
+    "krafter:intro-seen" not in home,
+    "boot script no longer suppresses the scene after the first visit",
+)
+check(
+    "intro-off" in home,
+    "boot script still limits the scene to the homepage",
 )
 
 print("\n== HOMEPAGE ==")
