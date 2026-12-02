@@ -108,6 +108,9 @@ export function Footer() {
               <ArrowUpRight size={11} />
               <span className="sr-only"> ({t.a11y.newTab})</span>
             </a>
+            <Link href="/galerie" className="site-footer__link meta">
+              {t.gallery.kicker}
+            </Link>
             <a href="#top" className="site-footer__top-link meta">
               {t.footer.backTop}
               <ArrowUpIcon size={11} />

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
-import { SITE_UPDATED, sitePage } from "@/lib/seo";
+import { galleryItems } from "@/data/gallery";
+import { SITE_UPDATED, SITE_URL, sitePage } from "@/lib/seo";
 
 // Required so `output: "export"` can prerender this route (static export build).
 export const dynamic = "force-static";
@@ -18,6 +19,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: "monthly" | "we
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/competences", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/galerie", priority: 0.7, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,5 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    // The gallery declares its images inline so Google Images gets a direct
+    // path to every file, not just to the page that shows them.
+    {
+      url: url("/galerie"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      images: galleryItems.map((item) => `${SITE_URL}/galerie/${item.file}-1600.webp`),
+    },
   ];
 }

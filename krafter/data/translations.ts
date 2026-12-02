@@ -44,6 +44,11 @@ export const fr = {
       description:
         "Le journal de THE KRAFTER : notes sur le design, le code et les produits numériques. Aucun article n’est publié à ce jour, cet espace est en préparation.",
     },
+    gallery: {
+      title: "Galerie — Rosaire Kakpo, portraits, terrain et design",
+      description:
+        "Portraits, sessions de terrain et visuels de marque de Rosaire Kakpo (THE KRAFTER), développeur frontend et designer UI/UX à Cotonou. Vingt-six images légendées, en haute résolution.",
+    },
     contact: {
       title: "Contacter Rosaire Kakpo — développeur frontend au Bénin",
       description:
@@ -654,6 +659,23 @@ export const fr = {
     cta: "M’écrire",
   },
 
+  gallery: {
+    index: "08",
+    kicker: "Galerie",
+    title: "Ce qui reste des images",
+    intro:
+      "Portraits, sessions de terrain, visuels de marque : tout ce que le site ne montre pas au premier écran, gardé ici en un seul endroit. Chaque image est un fichier réel, légendé, en haute résolution.",
+    countLabel: "Images",
+    filterLabel: "Filtrer par famille",
+    allLabel: "Tout",
+    openLabel: "Agrandir",
+    closeLabel: "Fermer l’image",
+    prevLabel: "Image précédente",
+    nextLabel: "Image suivante",
+    note: "Ces images sont des pièces de travail, pas des décors. Aucune banque d’images, aucun visuel généré.",
+    cta: "Travaillons ensemble",
+  },
+
   contact: {
     kicker: "Contact",
     title: "Parlons du projet",
@@ -833,6 +855,11 @@ export const en: typeof fr = {
       title: "Journal — design and code notes | Rosaire Kakpo",
       description:
         "The KRAFTER journal: field notes on design, code and digital products. No article has been published yet.",
+    },
+    gallery: {
+      title: "Gallery — Rosaire Kakpo, portraits, fieldwork and design",
+      description:
+        "Portraits, fieldwork sessions and brand visuals by Rosaire Kakpo (THE KRAFTER), frontend developer and UI/UX designer in Cotonou. Twenty-six captioned images, in high resolution.",
     },
     contact: {
       title: "Contact · THE KRAFTER",
@@ -1442,6 +1469,23 @@ export const en: typeof fr = {
     subscribeText:
       "No newsletter is wired up. Send an email if you would like to be kept informed.",
     cta: "Email me",
+  },
+
+  gallery: {
+    index: "08",
+    kicker: "Gallery",
+    title: "What the images leave behind",
+    intro:
+      "Portraits, fieldwork sessions, brand visuals: everything the site does not show on the first screen, kept here in one place. Every image is a real file, captioned, in high resolution.",
+    countLabel: "Images",
+    filterLabel: "Filter by family",
+    allLabel: "All",
+    openLabel: "Enlarge",
+    closeLabel: "Close the image",
+    prevLabel: "Previous image",
+    nextLabel: "Next image",
+    note: "These images are working pieces, not decoration. No stock library, no generated visual.",
+    cta: "Let’s work together",
   },
 
   contact: {
