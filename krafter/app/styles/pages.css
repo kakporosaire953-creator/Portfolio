@@ -630,8 +630,16 @@
 }
 
 .graphic-cover__arc {
+  /* The cover clips its own decoration. Without this the arc — which is
+     deliberately wider than the plate (`-10%` either side) — counted towards
+     the cover's scrollWidth, so `.graphic-cover` measured 386px inside a 351px
+     box at every breakpoint. Nothing looked broken because the parent hides the
+     overflow, but any "does this overflow?" check said yes, and the sub-pixel
+     difference between the two boxes was a real source of confusion.
+     Keeping it inside the plate changes nothing visually — the part past the
+     edge was already clipped — and makes the measurement honest. */
   position: absolute;
-  inset: auto -10% -30% -10%;
+  inset: auto 0 -30% 0;
   height: 90%;
   border-radius: 999px 999px 0 0;
   border: 1px solid rgb(255 255 255 / 0.4);
@@ -2542,6 +2550,7 @@
 .tool-card__flag-dot {
   width: 5px;
   height: 5px;
+  flex: 0 0 auto;
   border-radius: 999px;
   background: var(--orange);
   flex: none;
@@ -2557,6 +2566,11 @@
   .tool-card {
     grid-template-columns: 2.2rem minmax(0, 1fr);
     gap: 0.3rem clamp(0.8rem, 2vw, 1.2rem);
+    /* A card is a two-column row; its content must never be able to widen it.
+       At 320px the tool name column was 94px wide while the "Utilisé sur ce
+       site" flag inside it was 122px of `nowrap` text, so the card overflowed
+       its own box: scrollWidth 170 against clientWidth 142. */
+    min-width: 0;
   }
 
   .tool-card__num {
@@ -2571,6 +2585,11 @@
 
   .tool-card__flag {
     justify-self: start;
+    /* Below 360px the mono flag has nowhere to go on one line. Letting it wrap
+       is the whole fix: nothing is truncated, nothing overlaps, and the card
+       stops being wider than the column it sits in. */
+    white-space: normal;
+    min-width: 0;
   }
 
   .tool-group__head {
