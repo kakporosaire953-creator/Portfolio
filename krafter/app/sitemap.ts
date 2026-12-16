@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/data/articles";
+import { serviceDetails } from "@/data/serviceDetails";
 import { projects } from "@/data/projects";
 import { galleryItems } from "@/data/gallery";
 import { SITE_UPDATED, SITE_URL, sitePage } from "@/lib/seo";
@@ -40,6 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    ...Object.values(serviceDetails).map(service=>({url:url(`/services/${service.slug}`),lastModified,changeFrequency:"monthly" as const,priority:0.6})),
+    ...(articles.length ? [{url:url("/blog"),lastModified,changeFrequency:"monthly" as const,priority:0.6}] : []),
+    ...articles.map(article=>({url:url(`/blog/${article.slug}`),lastModified:new Date(article.publishedAt),changeFrequency:"yearly" as const,priority:0.6})),
     // The gallery declares its images inline so Google Images gets a direct
     // path to every file, not just to the page that shows them.
     {

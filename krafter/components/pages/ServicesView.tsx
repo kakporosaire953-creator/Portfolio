@@ -1,61 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { InteriorPageLayout } from "@/components/layout/InteriorPageLayout";
+
+import Link from "next/link";
+import { serviceDetails } from "@/data/serviceDetails";
+import {
+  FAQSection,
+  EditorialNavigation,
+} from "@/components/layout/EditorialNavigation";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { services, processSteps } from "@/data/services";
 
-function Faq() {
-  const { t } = useLocale();
-  const [open, setOpen] = useState<number | null>(0);
-
-  return (
-    <section className="section-tight">
-      <div className="shell">
-        <SectionHead index="03" kicker={t.services.faqTitle} />
-        <div className="faq-list">
-          {t.services.faq.map((item, index) => {
-            const isOpen = open === index;
-            return (
-              <div className="faq-item" key={item.q} data-open={isOpen}>
-                <button
-                  type="button"
-                  className="faq-item__trigger"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${index}`}
-                  id={`faq-trigger-${index}`}
-                  onClick={() => setOpen(isOpen ? null : index)}
-                >
-                  <span>{item.q}</span>
-                  <span className="faq-item__icon" aria-hidden="true" />
-                </button>
-                <div
-                  className="faq-item__panel"
-                  id={`faq-panel-${index}`}
-                  role="region"
-                  aria-labelledby={`faq-trigger-${index}`}
-                  aria-hidden={!isOpen}
-                >
-                  <div className="faq-item__panel-inner">
-                    <p>{item.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function ServicesView() {
   const { t, locale } = useLocale();
 
   return (
-    <>
+    <InteriorPageLayout kind="services">
       <PageHead
         index="03"
         kicker={t.services.kicker}
@@ -74,6 +37,12 @@ export function ServicesView() {
         morph={t.services.morph}
       />
 
+      <EditorialNavigation
+        items={services.map((service) => ({
+          id: service.id,
+          label: service.title,
+        }))}
+      />
       <section className="section-tight">
         <div className="shell">
           <SectionHead index="01" kicker={t.services.kicker}>
@@ -82,15 +51,36 @@ export function ServicesView() {
 
           <div className="service-blocks" data-reveal-stagger>
             {services.map((service) => (
-              <article className="service-block" id={service.id} key={service.id} data-reveal-item>
+              <article
+                className="service-block"
+                id={service.id}
+                key={service.id}
+                data-reveal-item
+              >
                 <span className="service-block__index" aria-hidden="true">
                   {service.index}
                 </span>
                 <div className="service-block__head">
-                  <h3 className="service-block__title">{service.title[locale]}</h3>
-                  <p className="service-block__tagline">{service.tagline[locale]}</p>
+                  <h3 className="service-block__title">
+                    {service.title[locale]}
+                  </h3>
+                  <p className="service-block__tagline">
+                    {service.tagline[locale]}
+                  </p>
+                  <Link
+                    className="service-detail-link"
+                    href={`/services/${serviceDetails[service.id].slug}/`}
+                  >
+                    {locale === "fr"
+                      ? "Explorer la prestation"
+                      : "Explore the service"}{" "}
+                    ↗
+                  </Link>
                   <div className="service-block__deliverables">
-                    {service.deliverables.map((item) => (
+                    {(locale === "en"
+                      ? serviceDetails[service.id].deliverablesEn
+                      : service.deliverables
+                    ).map((item) => (
                       <span className="tag" key={item}>
                         {item}
                       </span>
@@ -99,13 +89,24 @@ export function ServicesView() {
                 </div>
 
                 <div className="service-block__body">
-                  <p className="service-block__summary">{service.summary[locale]}</p>
+                  <p className="service-block__summary">
+                    {service.summary[locale]}
+                  </p>
+                  <p className="body-sm">
+                    {serviceDetails[service.id].problem[locale]}
+                  </p>
 
                   <div>
                     <span className="meta">{t.services.includesLabel}</span>
-                    <div className="service-block__includes" style={{ marginTop: "0.6rem" }}>
+                    <div
+                      className="service-block__includes"
+                      style={{ marginTop: "0.6rem" }}
+                    >
                       {service.includes.map((item) => (
-                        <span className="service-block__include" key={item[locale]}>
+                        <span
+                          className="service-block__include"
+                          key={item[locale]}
+                        >
                           {item[locale]}
                         </span>
                       ))}
@@ -149,8 +150,8 @@ export function ServicesView() {
         </div>
       </section>
 
-      <Faq />
+      <FAQSection title={t.services.faqTitle} items={t.services.faq} />
       <ContactBand />
-    </>
+    </InteriorPageLayout>
   );
 }

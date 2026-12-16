@@ -1,14 +1,5 @@
 import type { Metadata, Viewport } from "next";
-// MANROPE — one voice for the whole site: display, titles, navigation, body and
-// buttons. Variable, so the scale can move in real 400/500/600/700/800 steps
-// instead of synthesising weights it never had.
-import "@fontsource-variable/manrope";
-// IBM PLEX MONO — indices, technical labels, metadata, dates and small uppercase
-// annotations only. Never a paragraph. Static files at the three weights the
-// design actually uses.
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
+import { bodyFont, annotationFont } from "./fonts";
 import "./globals.css";
 import "./styles/chrome.css";
 import "./styles/pages.css";
@@ -17,6 +8,8 @@ import "./styles/accents.css";
 import "./styles/intro.css";
 import "./styles/competencies.css";
 import "./styles/motion.css";
+import "./styles/editorial.css";
+import "./styles/typography.css";
 
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -167,7 +160,7 @@ const graphJsonLd = siteGraph();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" data-theme="light" data-base={BASE_PATH} suppressHydrationWarning>
+    <html className={`${bodyFont.variable} ${annotationFont.variable}`} lang="fr" data-theme="light" data-base={BASE_PATH} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script

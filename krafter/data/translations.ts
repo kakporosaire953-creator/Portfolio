@@ -651,7 +651,7 @@ export const fr = {
       "Un journal sur le design d’interface, le frontend et les produits numériques. Il est en préparation : aucun article n’est publié pour l’instant.",
     emptyTitle: "Aucun article publié à ce jour",
     emptyText:
-      "Je préfère un état vide honnête à un faux historique de publication. Les premiers textes paraîtront ici dès qu’ils seront prêts.",
+      "Les premiers textes sur le design et le développement paraîtront ici une fois relus et finalisés. Les sujets de travail sont présentés ci-dessous.",
     upcomingTitle: "Sujets en préparation",
     upcomingNote: "Titres de travail, non publiés.",
     upcoming: [
@@ -801,7 +801,7 @@ export const fr = {
     answerBlog:
       "Le journal est en préparation : aucun article n’est publié à ce jour. Trois sujets sont annoncés sur la page Journal.",
     answerDesign:
-      "La direction artistique est éditoriale et architecturale : une seule typographie, Manrope, épaulée par IBM Plex Mono pour les index et les annotations, palette paper / navy / orange, beaucoup d’espace négatif et un orange utilisé avec intention.",
+      "La direction artistique est éditoriale et architecturale : une seule typographie, DM Sans, épaulée par JetBrains Mono pour les index et les annotations, palette paper / navy / orange, beaucoup d’espace négatif et un orange utilisé avec intention.",
     answerMotion:
       "GSAP orchestre les timelines (hero, révélations au scroll, section Design × Code épinglée, transitions Flip), anime.js dessine les tracés SVG, Three.js anime la scène orbitale du hero.",
   },
@@ -1477,7 +1477,7 @@ export const en: typeof fr = {
       "A journal about interface design, frontend and digital products. It is being prepared: no article is published yet.",
     emptyTitle: "No article published to date",
     emptyText:
-      "I would rather offer an honest empty state than a fake publishing history. The first pieces will appear here once they are ready.",
+      "The first texts on design and development will appear here once reviewed and finalised. Working topics are listed below.",
     upcomingTitle: "Topics in preparation",
     upcomingNote: "Working titles, unpublished.",
     upcoming: [
@@ -1626,7 +1626,7 @@ export const en: typeof fr = {
     answerBlog:
       "The journal is being prepared: no article is published yet. Three topics are announced on the Journal page.",
     answerDesign:
-      "The art direction is editorial and architectural: one typeface, Manrope, supported by IBM Plex Mono for indices and annotations, a paper / navy / orange palette, generous negative space and orange used with intent.",
+      "The art direction is editorial and architectural: one typeface, DM Sans, supported by JetBrains Mono for indices and annotations, a paper / navy / orange palette, generous negative space and orange used with intent.",
     answerMotion:
       "GSAP drives the timelines (hero, scroll reveals, pinned Design × Code section, Flip transitions), anime.js draws the SVG paths, Three.js animates the hero orbital scene.",
   },

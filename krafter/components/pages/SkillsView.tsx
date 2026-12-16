@@ -1,11 +1,14 @@
 "use client";
 
+import { InteriorPageLayout } from "@/components/layout/InteriorPageLayout";
+
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
 import { SectionHead } from "@/components/sections/SectionHead";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { ArrowRight } from "@/components/navigation/Glyphs";
+import { EditorialNavigation } from "@/components/layout/EditorialNavigation";
 import { skillGroups } from "@/data/services";
 
 /**
@@ -37,12 +40,13 @@ export function SkillsView() {
 
   const total = skillGroups.reduce((sum, group) => sum + group.items.length, 0);
   const shipped = skillGroups.reduce(
-    (sum, group) => sum + group.items.filter((item) => SHIPPED_HERE.has(item.name)).length,
+    (sum, group) =>
+      sum + group.items.filter((item) => SHIPPED_HERE.has(item.name)).length,
     0,
   );
 
   return (
-    <>
+    <InteriorPageLayout kind="skills">
       <PageHead
         index="05"
         kicker={t.skills.kicker}
@@ -61,6 +65,12 @@ export function SkillsView() {
         morph={t.skills.morph}
       />
 
+      <EditorialNavigation
+        items={skillGroups.map((group) => ({
+          id: group.id,
+          label: group.title,
+        }))}
+      />
       <section className="section-tight">
         <div className="shell">
           <SectionHead index="01" kicker={t.skills.coreTitle} />
@@ -75,7 +85,10 @@ export function SkillsView() {
               <dt className="tool-counts__label">{t.skills.familiesLabel}</dt>
               <dd className="tool-counts__value">{pad(skillGroups.length)}</dd>
             </div>
-            <div className="tool-counts__item tool-counts__item--accent" data-reveal-item>
+            <div
+              className="tool-counts__item tool-counts__item--accent"
+              data-reveal-item
+            >
               <dt className="tool-counts__label">{t.skills.usedLabel}</dt>
               <dd className="tool-counts__value">{pad(shipped)}</dd>
             </div>
@@ -83,7 +96,12 @@ export function SkillsView() {
 
           <div className="tool-wall">
             {skillGroups.map((group, groupIndex) => (
-              <section className="tool-group" key={group.id} data-reveal-stagger>
+              <section
+                className="tool-group"
+                id={group.id}
+                key={group.id}
+                data-reveal-stagger
+              >
                 <header className="tool-group__head">
                   <span className="tool-group__index" aria-hidden="true">
                     {pad(groupIndex + 1)}
@@ -111,10 +129,15 @@ export function SkillsView() {
                             {pad(index + 1)}
                           </span>
                         </div>
-                        <p className="tool-card__context">{item.context[locale]}</p>
+                        <p className="tool-card__context">
+                          {item.context[locale]}
+                        </p>
                         {shippedHere ? (
                           <span className="tool-card__flag">
-                            <span className="tool-card__flag-dot" aria-hidden="true" />
+                            <span
+                              className="tool-card__flag-dot"
+                              aria-hidden="true"
+                            />
                             {t.skills.usedHere}
                           </span>
                         ) : null}
@@ -147,7 +170,10 @@ export function SkillsView() {
             <div className="skills-panel" data-reveal>
               <h2 className="skills-panel__title">{t.skills.labTitle}</h2>
               <p className="body-sm">{t.skills.labText}</p>
-              <div className="skills-panel__list" style={{ marginTop: "0.6rem" }}>
+              <div
+                className="skills-panel__list"
+                style={{ marginTop: "0.6rem" }}
+              >
                 <span className="meta">Three.js · WebGL · Serverless</span>
               </div>
             </div>
@@ -166,7 +192,11 @@ export function SkillsView() {
 
           <ul className="related-links" data-reveal-stagger>
             {t.skills.related.links.map((link) => (
-              <li className="related-links__item" key={link.href} data-reveal-item>
+              <li
+                className="related-links__item"
+                key={link.href}
+                data-reveal-item
+              >
                 <Link href={link.href} className="related-links__link">
                   <span className="related-links__label">{link.label}</span>
                   <span className="related-links__text">{link.text}</span>
@@ -179,6 +209,6 @@ export function SkillsView() {
       </section>
 
       <ContactBand />
-    </>
+    </InteriorPageLayout>
   );
 }

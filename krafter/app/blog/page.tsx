@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BlogView } from "@/components/pages/BlogView";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { articles } from "@/data/articles";
 import { fr } from "@/data/translations";
 import { breadcrumb, pageMetadata } from "@/lib/seo";
 
@@ -11,9 +12,9 @@ import { breadcrumb, pageMetadata } from "@/lib/seo";
  */
 export const metadata: Metadata = pageMetadata({
   title: fr.meta.blog.title,
-  description: fr.meta.blog.description,
+  description: articles.length ? "Le journal technique de Rosaire Kakpo : notes sur le design d’interface, le frontend et la construction de produits numériques." : fr.meta.blog.description,
   path: "/blog",
-  indexable: false,
+  indexable: articles.length > 0,
 });
 
 const crumbs = breadcrumb([{ name: "Journal", path: "/blog" }]);

@@ -94,7 +94,7 @@ function TechMark({ tech, size, showName = true }: { tech: Tech; size: number; s
 }
 
 /**
- * The core: the K, as a typographic monogram built from the same Manrope the
+ * The core: the K, as a typographic monogram built from the same DM Sans the
  * site is set in. It is not a new logo — it is the first letter of the wordmark,
  * at the centre of its own constellation.
  */
