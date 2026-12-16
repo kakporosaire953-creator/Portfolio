@@ -13,6 +13,8 @@ type PageProps = { params: Promise<{ slug: string }> };
  * Only projects with a real case study get a route: a card without documentation
  * stays a card, it never opens an empty page.
  */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.filter((project) => project.caseStudy).map((project) => ({ slug: project.slug }));
 }
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return { title: "Projet introuvable · THE KRAFTER", robots: { index: false } };
+  if (!project?.caseStudy) return { title: "Projet introuvable · THE KRAFTER", robots: { index: false } };
 
   const image =
     project.cover.kind === "image"
@@ -60,7 +62,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
     description: project.summary.fr,
     url,
     image,
-    dateCreated: project.year,
     inLanguage: "fr",
     genre: "Étude de cas",
     author: {

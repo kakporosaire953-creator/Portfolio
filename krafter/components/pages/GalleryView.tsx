@@ -156,7 +156,7 @@ export function GalleryView() {
                   <span className="gallery-card__meta">
                     <span className="gallery-card__title">{item.title[locale]}</span>
                     <span className="gallery-card__tag meta">
-                      {galleryCategories[item.category][locale]} · {item.date}
+                      {galleryCategories[item.category][locale]}
                     </span>
                   </span>
                   <span className="sr-only">{t.gallery.openLabel}</span>
@@ -203,7 +203,7 @@ export function GalleryView() {
                 <strong>{active.title[locale]}</strong>
                 <span>{active.caption[locale]}</span>
                 <span className="meta">
-                  {galleryCategories[active.category][locale]} · {active.date} · {active.people}
+                  {galleryCategories[active.category][locale]} · {active.people}
                 </span>
               </figcaption>
             </figure>

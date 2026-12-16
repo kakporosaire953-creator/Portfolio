@@ -15,12 +15,12 @@ export const fr = {
 
   meta: {
     home: {
-      title: "Rosaire Kakpo — Développeur Frontend & UI/UX Designer au Bénin | THE KRAFTER",
+      title: "Rosaire Kakpo — Développeur frontend & UI/UX au Bénin",
       description:
-        "Découvrez Rosaire Kakpo, développeur Frontend et designer UI/UX basé au Bénin. Explorez ses projets web, ses interfaces React et Next.js, son approche design et ses expériences numériques.",
+        "Rosaire Kakpo, développeur frontend et designer UI/UX à Cotonou, au Bénin. Projets React et Next.js, études de cas et services de conception web.",
     },
     about: {
-      title: "À propos de Rosaire Kakpo — Parcours, Frontend & UI/UX | THE KRAFTER",
+      title: "À propos de Rosaire Kakpo — Parcours & formation",
       description:
         "Qui est Rosaire Kakpo ? Développeur frontend et designer UI/UX au Bénin, étudiant aux Cours Sonou et à la FLLAC, membre de The InnerBuild et Lynus Labo.",
     },
@@ -30,14 +30,14 @@ export const fr = {
         "Quatre services concrets : développement frontend React et Next.js, UI/UX design, produits numériques et e-commerce. Une méthode en quatre étapes.",
     },
     projects: {
-      title: "Projets web de Rosaire Kakpo — Frontend, UI/UX et expériences numériques",
+      title: "Projets React & UI/UX — Rosaire Kakpo",
       description:
         "Douze projets de Rosaire Kakpo, dont six études de cas détaillées : SkillBridge, Campusly, Blue Inova, Apple Confidence, Tontine Chain et Portfolio Synnova.",
     },
     skills: {
-      title: "Compétences Frontend & UI/UX — React, Next.js, TypeScript | Rosaire Kakpo",
+      title: "Compétences React, Next.js & UI/UX — Rosaire Kakpo",
       description:
-        "Les outils que Rosaire Kakpo utilise vraiment : HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind, GSAP, Three.js, Firebase. Aucun pourcentage inventé.",
+        "Découvrez les compétences de Rosaire Kakpo en frontend et UI/UX : React, Next.js, TypeScript, Tailwind CSS, GSAP, Three.js et Firebase.",
     },
     blog: {
       title: "Journal — notes de design et de code | Rosaire Kakpo",
@@ -47,7 +47,7 @@ export const fr = {
     gallery: {
       title: "Galerie — Rosaire Kakpo, portraits, terrain et design",
       description:
-        "Portraits, sessions de terrain et visuels de marque de Rosaire Kakpo (THE KRAFTER), développeur frontend et designer UI/UX à Cotonou. Vingt-six images légendées, en haute résolution.",
+        "Portraits, événements tech et créations graphiques de Rosaire Kakpo, développeur frontend et designer UI/UX à Cotonou. Galerie de 26 images légendées.",
     },
     contact: {
       title: "Contacter Rosaire Kakpo — développeur frontend au Bénin",

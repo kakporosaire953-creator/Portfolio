@@ -195,7 +195,7 @@ export function CaseStudyView({ project }: { project: Project }) {
                 {study.screens.map((screen) => (
                   <figure className="case-screens__item" key={screen.src}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- local optimised asset */}
-                    <img src={asset(screen.src)} alt={screen.alt[locale]} loading="lazy" decoding="async" />
+                    <img src={asset(screen.src)} alt={screen.alt[locale]} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
                   </figure>
                 ))}
               </div>

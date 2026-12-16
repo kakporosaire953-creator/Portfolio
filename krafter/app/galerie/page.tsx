@@ -62,7 +62,6 @@ function galleryGraph() {
       width: { "@type": "QuantitativeValue", value: item.width, unitCode: "E37" },
       height: { "@type": "QuantitativeValue", value: item.height, unitCode: "E37" },
       encodingFormat: "image/webp",
-      datePublished: `${item.date}-01`,
       keywords: [
         item.title.fr,
         item.title.en,
