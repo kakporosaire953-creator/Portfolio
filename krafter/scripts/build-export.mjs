@@ -20,6 +20,7 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
+  readFileSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -34,9 +35,13 @@ const parked = path.join(app, ".api-parked");
 
 // Normalised so a trailing slash, or a `/Portfolio` suffix left over from the
 // GitHub Pages era, cannot leak into canonical URLs.
-const SITE = (process.env.SITE_URL ?? "https://kakpo-rosaire.vercel.app")
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? "https://kakpo-rosaire.vercel.app")
   .replace(/\/+$/, "")
   .replace(/\/Portfolio$/, "");
+const siteUrl = new URL(SITE);
+if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password) {
+  throw new Error("SITE_URL must be a public HTTPS origin without path, credentials, query or fragment.");
+}
 const LEGACY_BASE = "/Portfolio";
 
 let parkedNow = false;
@@ -109,6 +114,10 @@ function stub(target) {
 
 const legacyDir = path.join(out, LEGACY_BASE.slice(1));
 rmSync(legacyDir, { recursive: true, force: true });
+
+// Keep the optional AI navigation file on the same origin as the real HTML.
+writeFileSync(path.join(out, "llms.txt"), readFileSync(path.join(app, "public", "llms.txt"), "utf8")
+  .replaceAll("https://kakpo-rosaire.vercel.app", SITE));
 
 let stubs = 0;
 for (const route of routes()) {

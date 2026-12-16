@@ -38,10 +38,10 @@ export function sitePage(path = "/"): string {
 }
 
 export const SITE_TITLE =
-  "Rosaire Kakpo — Développeur Frontend & UI/UX Designer au Bénin | THE KRAFTER";
+  "Rosaire Kakpo — Développeur frontend & UI/UX au Bénin";
 
 export const SITE_DESCRIPTION =
-  "Découvrez Rosaire Kakpo, développeur Frontend et designer UI/UX basé au Bénin. Explorez ses projets web, ses interfaces React et Next.js, son approche design et ses expériences numériques.";
+  "Rosaire Kakpo, développeur frontend et designer UI/UX à Cotonou, au Bénin. Projets React et Next.js, études de cas et services de conception web.";
 
 /**
  * The identity in one sentence, reused by structured data and by the answer
@@ -129,7 +129,6 @@ export function pageMetadata({
       url,
       siteName: SITE_NAME,
       locale: "fr_FR",
-      alternateLocale: ["en_US"],
       title,
       description,
       images: [ogImage],

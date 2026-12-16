@@ -19,7 +19,6 @@ const ROUTES: { path: string; priority: number; changeFrequency: "monthly" | "we
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/competences", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/galerie", priority: 0.7, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -35,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
-    ...projects.map((project) => ({
+    ...projects.filter((project) => project.caseStudy).map((project) => ({
       url: url(`/projets/${project.slug}`),
       lastModified,
       changeFrequency: "yearly" as const,

@@ -68,7 +68,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    alternateLocale: ["en_US"],
     url: sitePage("/"),
     siteName: "THE KRAFTER",
     title: SITE_TITLE,
@@ -105,10 +104,6 @@ export const metadata: Metadata = {
     apple: asset("/apple-icon.png"),
   },
   category: "design",
-  // Stated once, in <head>, for crawlers that read it rather than infer it.
-  other: {
-    "content-language": "fr, en",
-  },
   // Ownership proof for Google Search Console, URL-prefix property. Next emits
   // exactly one <meta name="google-site-verification"> from this field, on every
   // page; removing it would make Google ask for the proof again.
@@ -177,7 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(graphJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(graphJsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body id="top">

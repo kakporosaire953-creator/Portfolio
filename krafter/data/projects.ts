@@ -38,7 +38,7 @@ export type Project = {
     technical: { label: Localized; value: Localized }[];
     /** Leave undefined when no public, provable result exists. */
     results?: Localized;
-    screens?: { src: string; alt: Localized }[];
+    screens?: { src: string; alt: Localized; width: number; height: number }[];
     /** Honest note shown when some material is missing. */
     note?: Localized;
   };
@@ -176,6 +176,8 @@ const allProjects: Project[] = [
       screens: [
         {
           src: "/projects/campusly.webp",
+          width: 1598,
+          height: 777,
           alt: {
             fr: "Campusly, vue d’ensemble de la page d’accueil et du panneau d’épreuves récentes.",
             en: "Campusly, overview of the home page and the recent papers panel.",
@@ -302,6 +304,8 @@ const allProjects: Project[] = [
       screens: [
         {
           src: "/projects/apple-confidence.webp",
+          width: 1588,
+          height: 778,
           alt: {
             fr: "Apple Confidence, page d’accueil : promesse éditoriale, badges de garantie et produit mis en avant.",
             en: "Apple Confidence, home page: editorial promise, warranty badges and featured product.",
@@ -372,6 +376,8 @@ const allProjects: Project[] = [
       screens: [
         {
           src: "/projects/tontine-chain.webp",
+          width: 1590,
+          height: 777,
           alt: {
             fr: "Tontine Chain, page d’accueil du prototype : promesse d’épargne, carte du Bénin et blocs de sécurité.",
             en: "Tontine Chain, prototype home page: savings promise, map of Benin and security blocks.",
@@ -446,6 +452,8 @@ const allProjects: Project[] = [
       screens: [
         {
           src: "/projects/synnova.webp",
+          width: 1578,
+          height: 777,
           alt: {
             fr: "Portfolio Synnova Tocloe, accueil : navigation, titre serif et portrait.",
             en: "Synnova Tocloe portfolio, home: navigation, serif headline and portrait.",
@@ -487,8 +495,8 @@ const listedProjects: Project[] = [
     role: { fr: "À préciser", en: "To be confirmed" },
     stack: [],
     summary: {
-      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
-      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+      fr: "Présentation détaillée à venir.",
+      en: "Detailed presentation coming soon.",
     },
     cover: { kind: "graphic", tone: "orange", label: "AURA" },
     links: {},
@@ -505,8 +513,8 @@ const listedProjects: Project[] = [
     role: { fr: "À préciser", en: "To be confirmed" },
     stack: [],
     summary: {
-      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
-      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+      fr: "Présentation détaillée à venir.",
+      en: "Detailed presentation coming soon.",
     },
     cover: { kind: "graphic", tone: "navy", label: "CONTRAVO" },
     links: {},
@@ -523,8 +531,8 @@ const listedProjects: Project[] = [
     role: { fr: "À préciser", en: "To be confirmed" },
     stack: [],
     summary: {
-      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
-      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+      fr: "Présentation détaillée à venir.",
+      en: "Detailed presentation coming soon.",
     },
     cover: { kind: "graphic", tone: "blue", label: "GENTUBE" },
     links: {},
@@ -541,8 +549,8 @@ const listedProjects: Project[] = [
     role: { fr: "À préciser", en: "To be confirmed" },
     stack: [],
     summary: {
-      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
-      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+      fr: "Présentation détaillée à venir.",
+      en: "Detailed presentation coming soon.",
     },
     cover: { kind: "graphic", tone: "orange", label: "BENDJO" },
     links: {},
@@ -559,8 +567,8 @@ const listedProjects: Project[] = [
     role: { fr: "À préciser", en: "To be confirmed" },
     stack: [],
     summary: {
-      fr: "Fiche en cours de documentation : captures, périmètre et stack à confirmer avec Rosaire.",
-      en: "Record being documented: screenshots, scope and stack to be confirmed with Rosaire.",
+      fr: "Présentation détaillée à venir.",
+      en: "Detailed presentation coming soon.",
     },
     cover: { kind: "graphic", tone: "navy", label: "WAALOGE" },
     links: {},
@@ -580,8 +588,8 @@ const listedProjects: Project[] = [
     role: { fr: "Contribution à préciser", en: "Contribution to be confirmed" },
     stack: [],
     summary: {
-      fr: "Travail mené en collaboration avec TeamKiller. Ma contribution exacte reste à documenter : elle sera publiée telle quelle, sans l’élargir.",
-      en: "Work carried out in collaboration with TeamKiller. My exact contribution still has to be documented: it will be published as it is, without enlarging it.",
+      fr: "Projet réalisé en collaboration avec TeamKiller. Présentation détaillée de ma contribution à venir.",
+      en: "Project created in collaboration with TeamKiller. A detailed presentation of my contribution is coming soon.",
     },
     cover: { kind: "graphic", tone: "blue", label: "EVER AFTER / TEAMKILLER" },
     links: {},

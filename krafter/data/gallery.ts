@@ -29,8 +29,6 @@ export type GalleryItem = {
   alt: { fr: string; en: string };
   width: number;
   height: number;
-  /** Date the photograph was taken, ISO `YYYY-MM`. */
-  date: string;
   /** Who is in the frame. Simple, honest, no invented roles. */
   people: string;
   place?: string;
@@ -61,7 +59,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1200,
     height: 1600,
-    date: "2026-09",
     people: "Rosaire Kakpo",
   },
   {
@@ -82,7 +79,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1254,
     height: 1254,
-    date: "2026-09",
     people: "Rosaire Kakpo",
   },
   {
@@ -103,7 +99,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1254,
     height: 1254,
-    date: "2026-09",
     people: "Rosaire Kakpo",
   },
   {
@@ -124,7 +119,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1022,
     height: 1280,
-    date: "2026-07",
     people: "Rosaire Kakpo",
     place: "Cotonou, Bénin",
   },
@@ -146,7 +140,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 816,
     height: 1232,
-    date: "2026-06",
     people: "Rosaire Kakpo",
   },
   {
@@ -167,7 +160,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 720,
     height: 1280,
-    date: "2026-06",
     people: "Rosaire Kakpo",
   },
   {
@@ -188,7 +180,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 720,
     height: 936,
-    date: "2026-11",
     people: "Rosaire Kakpo",
   },
   {
@@ -209,7 +200,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 735,
     height: 980,
-    date: "2026-06",
     people: "Rosaire Kakpo",
   },
   {
@@ -230,7 +220,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 960,
     height: 1280,
-    date: "2026-07",
     people: "Rosaire Kakpo",
   },
   {
@@ -251,7 +240,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 853,
     height: 1280,
-    date: "2026-06",
     people: "Rosaire Kakpo",
     place: "Cotonou, Bénin",
   },
@@ -273,7 +261,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1600,
     height: 1066,
-    date: "2026-12",
     people: "Étudiants et intervenants",
     place: "Cotonou, Bénin",
   },
@@ -295,7 +282,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 720,
     height: 518,
-    date: "2026-10",
     people: "Étudiants et intervenants",
     place: "Cotonou, Bénin",
   },
@@ -317,7 +303,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1280,
     height: 853,
-    date: "2026-06",
     people: "Équipe African Tech",
     place: "Cotonou, Bénin",
   },
@@ -339,7 +324,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1280,
     height: 853,
-    date: "2026-06",
     people: "Équipe African Tech",
     place: "Cotonou, Bénin",
   },
@@ -361,7 +345,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1080,
     height: 720,
-    date: "2026-07",
     people: "Rosaire Kakpo",
     place: "Cotonou, Bénin",
   },
@@ -383,7 +366,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1600,
     height: 1066,
-    date: "2026-09",
     people: "Étudiants",
     place: "Cotonou, Bénin",
   },
@@ -405,7 +387,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1600,
     height: 1066,
-    date: "2026-12",
     people: "Étudiants",
     place: "Cotonou, Bénin",
   },
@@ -427,7 +408,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1600,
     height: 1066,
-    date: "2026-12",
     people: "Rosaire Kakpo",
     place: "Cotonou, Bénin",
   },
@@ -449,7 +429,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 1254,
     height: 1254,
-    date: "2026-10",
     people: "THE KRAFTER",
   },
   {
@@ -470,7 +449,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 920,
-    date: "2026-09",
     people: "THE KRAFTER",
   },
   {
@@ -491,7 +469,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 935,
-    date: "2026-09",
     people: "THE KRAFTER",
   },
   {
@@ -512,7 +489,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 735,
     height: 919,
-    date: "2026-09",
     people: "THE KRAFTER",
   },
   {
@@ -533,7 +509,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 736,
-    date: "2026-09",
     people: "THE KRAFTER",
   },
   {
@@ -554,7 +529,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 1308,
-    date: "2026-06",
     people: "THE KRAFTER",
   },
   {
@@ -575,7 +549,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 736,
-    date: "2026-06",
     people: "THE KRAFTER",
   },
   {
@@ -596,7 +569,6 @@ export const galleryItems: GalleryItem[] = [
     },
     width: 736,
     height: 1600,
-    date: "2026-06",
     people: "THE KRAFTER",
   },
 ];

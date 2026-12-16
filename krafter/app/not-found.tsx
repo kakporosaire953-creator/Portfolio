@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   // `canonical: null` cancels the homepage canonical inherited from the root
   // layout: an error page is not an alternative address for anything.
   alternates: { canonical: null },
-  // Next emits its own `noindex` for this page, and its tag comes first; a
-  // second robots tag from this file would only be noise next to it.
+  // Override the root policy: Next also injects noindex for error responses.
+  robots: { index: false, follow: true },
   openGraph: {
     title: fr.meta.notFound.title,
     description: fr.meta.notFound.description,
