@@ -707,9 +707,9 @@
 }
 
 .site-footer__mail-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .site-footer__mail svg {
@@ -1081,6 +1081,7 @@
 }
 
 .assistant-msg {
+  min-width: 0;
   display: grid;
   gap: 0.35rem;
   max-width: 92%;
@@ -1097,6 +1098,8 @@
 }
 
 .assistant-msg__bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0.72rem 0.9rem;
   border-radius: 4px 12px 12px 12px;
   background: color-mix(in srgb, var(--ink) 5%, transparent);
@@ -1407,8 +1410,19 @@
 }
 
 @media (max-width: 360px) {
-  .site-header__menu {
-    display: none;
+  /* The menu is the only route to mobile navigation. Never remove it to fit
+     the header: compact the decorative spacing and brand instead. */
+  .site-header__inner {
+    padding-inline: 0.6rem 0.35rem;
+    gap: 0.35rem;
+  }
+
+  .site-header__logo {
+    --logo-header-height: 25px;
+  }
+
+  .site-header__tools {
+    gap: 0.3rem;
   }
 }
 

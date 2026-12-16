@@ -442,6 +442,25 @@
 @media (prefers-reduced-motion: reduce) {
   .signature-strip__track {
     animation: none;
+    width: 100%;
+  }
+
+  .signature-strip__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 1.2rem;
+    width: 100%;
+    padding-inline: var(--gutter);
+    min-width: 0;
+  }
+
+  .signature-strip__group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .signature-strip__word {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -4457,6 +4476,10 @@
 .portal__line {
   display: block;
   overflow: hidden;
+  /* The title can wrap on narrow phones. Keep the complete glyphs inside
+     each animated window, including the descenders in “exigence”. */
+  padding-block: 0.25em;
+  margin-block: -0.25em;
 }
 
 .portal__line > span {

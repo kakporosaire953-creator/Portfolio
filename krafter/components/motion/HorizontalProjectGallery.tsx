@@ -76,11 +76,25 @@ export function HorizontalProjectGallery({ projects, labels, locale, tagline }: 
       // classic way to make a portfolio unusable in one hand.
       mm.add(PIN_QUERY, () => {
         let trigger: ScrollTrigger | null = null;
+        let cardTweens: gsap.core.Tween[] = [];
+        let disposed = false;
 
         const build = () => {
+          if (disposed) return;
           trigger?.kill();
+          cardTweens.forEach((tween) => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+          });
+          cardTweens = [];
+          // Horizontal CSS is an enhancement, never the fallback. Without a
+          // running pin (reduced motion, touch, failed JS), every link stacks.
+          scope.dataset.hgalActive = "true";
           const distance = Math.max(0, track.scrollWidth - window.innerWidth);
-          if (distance < 40) return;
+          if (distance < 40) {
+            delete scope.dataset.hgalActive;
+            return;
+          }
 
           trigger = ScrollTrigger.create({
             trigger: scope,
@@ -108,7 +122,7 @@ export function HorizontalProjectGallery({ projects, labels, locale, tagline }: 
           // Cards further along the track start slightly larger and settle as
           // they arrive: depth without a per-card trigger.
           gsap.utils.toArray<HTMLElement>("[data-chapter]", track).forEach((card, index) => {
-            gsap.fromTo(
+            cardTweens.push(gsap.fromTo(
               card,
               { scale: index === 0 ? 1 : 0.965 },
               {
@@ -122,7 +136,7 @@ export function HorizontalProjectGallery({ projects, labels, locale, tagline }: 
                   invalidateOnRefresh: true,
                 },
               },
-            );
+            ));
           });
         };
 
@@ -134,8 +148,16 @@ export function HorizontalProjectGallery({ projects, labels, locale, tagline }: 
         const timer = window.setTimeout(refresh, 600);
 
         return () => {
+          disposed = true;
           window.clearTimeout(timer);
           trigger?.kill();
+          cardTweens.forEach((tween) => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+          });
+          cardTweens = [];
+          gsap.set(track, { clearProps: "transform" });
+          delete scope.dataset.hgalActive;
           trigger = null;
         };
       });

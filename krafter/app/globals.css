@@ -399,8 +399,10 @@ address {
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
-  margin-bottom: -0.04em;
+  /* A reveal window must include Manrope's ascenders/descenders, not just
+     the tight display line box. Negative margins preserve the line rhythm. */
+  padding-block: 0.25em;
+  margin-block: -0.25em;
 }
 
 .line-mask > span {
