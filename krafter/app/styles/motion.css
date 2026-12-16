@@ -359,18 +359,23 @@
   transform-origin: left center;
 }
 
-/* Below the pin breakpoint the same markup is a vertical stack of full-width
-   chapters. No transform, no overflow, nothing to undo. */
-@media (max-width: 1023px) {
-  .hgal__track {
-    flex-direction: column;
-    width: auto;
-    gap: clamp(1rem, 3vw, 1.6rem);
-  }
+/* Only a live ScrollTrigger may opt into the lateral layout. Width alone
+   missed reduced motion, short desktops, touch tablets and failed JS. */
+.hgal:not([data-hgal-active="true"]) .hgal__track {
+  flex-direction: column;
+  width: auto;
+  gap: clamp(1rem, 3vw, 1.6rem);
+  transform: none;
+}
 
-  .hgal__chapter {
-    width: auto;
-  }
+.hgal:not([data-hgal-active="true"]) .hgal__chapter {
+  width: auto;
+}
+
+.hgal:not([data-hgal-active="true"]) .hgal__count,
+.hgal:not([data-hgal-active="true"]) .hgal__hint,
+.hgal:not([data-hgal-active="true"]) .hgal__progress {
+  display: none;
 }
 
 @media (max-width: 640px) {
