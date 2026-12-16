@@ -206,11 +206,6 @@
   /* Reads from the foot of the band upwards, as on a spine: the figure sits
      the same way round as the labels around it, never upside down. */
   transform: rotate(180deg);
-  font-family: var(--font-sans);
-  font-size: clamp(1.06rem, 1.45vw, 1.34rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   color: var(--ink-mute);
   transition: color 460ms var(--ease-out-expo);

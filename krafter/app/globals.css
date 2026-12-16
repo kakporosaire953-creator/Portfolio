@@ -17,8 +17,8 @@
   --color-orange: var(--orange);
   --color-line: var(--line);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-krafter-mono);
 }
 
 /* --------------------------------------------------------------------------
@@ -28,20 +28,9 @@
 :root {
   color-scheme: light;
 
-  /* TYPOGRAPHY — one sans, one mono, no third voice.
-     Manrope carries everything: display, titles, navigation, body, buttons.
-     IBM Plex Mono is reserved for indices, technical labels, metadata, dates and
-     small uppercase annotations. There is no serif in the system any more. */
-  --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Kept as an alias so older rules degrade to the sans instead of to a serif
-     fallback: any leftover `font-serif` reference now means "display voice". */
-  --font-display: var(--font-sans);
-
   /* Core palette — original brand values */
   --orange: #ff6a00;
-  --orange-ink: #b84100;
+  --orange-ink: #ad3c00;
   --navy: #081a2b;
   --navy-tech: #123b5d;
   --paper: #faf8f3;
@@ -58,7 +47,7 @@
   /* Semantic */
   --ink: #0a0a0a;
   --ink-soft: #2b3a44;
-  --ink-mute: #6d757a;
+  --ink-mute: #596a75;
   --line: rgb(8 26 43 / 0.14);
   --line-strong: rgb(8 26 43 / 0.32);
   --surface: var(--paper);
@@ -88,13 +77,7 @@
   --rail-w: 76px;
   --header-h: 76px;
 
-  /* Fluid type scale */
-  --step-display: clamp(3.05rem, 9.6vw, 9.5rem);
-  --step-1: clamp(2.35rem, 5.1vw, 4.5rem);
-  --step-2: clamp(1.7rem, 2.9vw, 2.6rem);
-  --step-3: clamp(1.22rem, 1.35vw, 1.5rem);
-  --step-body: clamp(1rem, 0.42vw + 0.9rem, 1.14rem);
-  --step-meta: clamp(0.66rem, 0.24vw + 0.62rem, 0.74rem);
+
 }
 
 [data-theme="dark"] {
@@ -161,11 +144,6 @@
     overflow-x: clip;
     background-color: var(--paper);
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: var(--step-body);
-    line-height: 1.6;
-    font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 520ms var(--ease-out-expo), color 420ms var(--ease-out-expo);
@@ -178,10 +156,6 @@
   h5,
   h6 {
     margin: 0;
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
   }
 
   p {
@@ -202,7 +176,6 @@
   }
 
   button {
-    font: inherit;
     color: inherit;
     background: none;
     border: 0;
@@ -235,7 +208,6 @@
   input,
   textarea,
   select {
-    font: inherit;
     color: inherit;
   }
 }
@@ -252,97 +224,36 @@
    3. TYPE SYSTEM
    -------------------------------------------------------------------------- */
 
-.display {
-  font-family: var(--font-sans);
-  font-size: var(--step-display);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-}
-
-.title-1 {
-  font-size: var(--step-1);
-  line-height: 0.92;
-  letter-spacing: -0.042em;
-  font-weight: 600;
-}
-
-.title-2 {
-  font-size: var(--step-2);
-  line-height: 1.02;
-  letter-spacing: -0.032em;
-  font-weight: 500;
-}
-
-.title-3 {
-  font-size: var(--step-3);
-  line-height: 1.2;
-  letter-spacing: -0.018em;
-  font-weight: 600;
-}
-
-/* Manrope ships no italic, and this system forbids synthesised obliques: a
+/* DM Sans ships no italic, and this system forbids synthesised obliques: a
    browser-faked slant is the fastest way to make a page look unfinished. Every
    `em` therefore stays upright and carries emphasis through weight or colour. */
-em,
-i,
-cite,
-address {
-  font-style: normal;
-}
 
-/* The editorial accent is no longer a second typeface: it is the same Manrope
+/* The editorial accent is no longer a second typeface: it is the same DM Sans
    at a lighter weight, tracked tighter. `em` inside a heading reads as emphasis
    through weight and colour, not through a borrowed italic. */
-.serif,
-.serif-up {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
 
 .lede {
-  font-size: clamp(1.06rem, 0.6vw + 0.94rem, 1.32rem);
-  line-height: 1.5;
   color: var(--ink-soft);
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
 }
 
 .body-sm {
-  font-size: 0.94rem;
-  line-height: 1.62;
   color: var(--ink-soft);
-  text-wrap: pretty;
 }
 
 .meta {
-  font-family: var(--font-mono);
-  font-size: var(--step-meta);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 500;
   color: var(--ink-mute);
-  line-height: 1.4;
 }
 
 .meta-tight {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-mute);
 }
 
 .mono {
-  font-family: var(--font-mono);
   font-variant-ligatures: none;
 }
 
 .num {
-  font-family: var(--font-mono);
   font-feature-settings: "tnum";
-  letter-spacing: -0.02em;
 }
 
 .accent {
@@ -399,7 +310,7 @@ address {
 .line-mask {
   display: block;
   overflow: hidden;
-  /* A reveal window must include Manrope's ascenders/descenders, not just
+  /* A reveal window must include DM Sans's ascenders/descenders, not just
      the tight display line box. Negative margins preserve the line rhythm. */
   padding-block: 0.25em;
   margin-block: -0.25em;
@@ -521,10 +432,6 @@ html.intro-active .hero {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--step-meta);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
   color: var(--ink-mute);
 }
 
@@ -551,11 +458,6 @@ html.intro-active .hero {
   gap: 0.7rem;
   padding: 0.92rem 1.5rem;
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-family: var(--font-sans);
   background: var(--btn-bg);
   color: var(--btn-fg);
   overflow: hidden;
@@ -596,8 +498,6 @@ html.intro-active .hero {
 
 .btn--sm {
   padding: 0.62rem 1.05rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
 }
 
 .btn:active {
@@ -610,10 +510,6 @@ html.intro-active .hero {
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-soft);
   white-space: nowrap;
 }
@@ -622,10 +518,6 @@ html.intro-active .hero {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -842,9 +734,6 @@ html.intro-active .hero {
   color: var(--paper);
   padding: 0.7rem 1.1rem;
   border-radius: 999px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   transition: transform 240ms var(--ease-out-expo);
 }
 
@@ -958,10 +847,6 @@ html.intro-active .hero {
 }
 
 .cursor-ring__label {
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--paper);
   opacity: 0;
   visibility: hidden;

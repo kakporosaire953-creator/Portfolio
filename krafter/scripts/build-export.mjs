@@ -32,6 +32,10 @@ const app = path.resolve(here, ".."); // krafter
 const out = path.join(app, "out");
 const api = path.join(app, "app", "api");
 const parked = path.join(app, ".api-parked");
+const articleRoute = path.join(app, "app", "blog", "[slug]");
+const parkedArticles = path.join(app, ".articles-parked");
+const publications = JSON.parse(readFileSync(path.join(app, "data", "articles.json"), "utf8"));
+if (!Array.isArray(publications)) throw new Error("articles.json must be an array");
 
 // Normalised so a trailing slash, or a `/Portfolio` suffix left over from the
 // GitHub Pages era, cannot leak into canonical URLs.
@@ -45,6 +49,7 @@ if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search 
 const LEGACY_BASE = "/Portfolio";
 
 let parkedNow = false;
+let articlesParkedNow = false;
 try {
   // A static host has no server: /api is parked for the build, and the contact
   // form plus assistant already ship their mailto / local-engine fallbacks.
@@ -52,6 +57,15 @@ try {
     rmSync(parked, { recursive: true, force: true });
     renameSync(api, parked);
     parkedNow = true;
+  }
+
+  // Next 15 export rejects an empty generateStaticParams result. Do not invent
+  // a slug just to satisfy it: keep the real template in source, and export no
+  // article URL until the first real publication. The directory is always restored.
+  if (publications.length === 0 && existsSync(articleRoute)) {
+    if (existsSync(parkedArticles)) throw new Error("Unrestored article route: restore .articles-parked before building");
+    renameSync(articleRoute, parkedArticles);
+    articlesParkedNow = true;
   }
 
   execSync("npx next build", {
@@ -67,6 +81,7 @@ try {
     },
   });
 } finally {
+  if (articlesParkedNow) renameSync(parkedArticles, articleRoute);
   if (parkedNow) {
     rmSync(api, { recursive: true, force: true });
     renameSync(parked, api);

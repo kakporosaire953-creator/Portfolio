@@ -23,22 +23,18 @@ const browser = await puppeteer.launch({
   ],
   headless: true,
 });
+const sitemapText = await (await fetch(`${base}/sitemap.xml`)).text();
 const routes = [
-  "/",
-  "/a-propos/",
-  "/projets/",
-  "/competences/",
-  "/services/",
-  "/contact/",
-  "/galerie/",
-  "/blog/",
-  "/projets/skillbridge/",
-  "/projets/campusly/",
-  "/projets/blue-inova/",
-  "/projets/apple-confidence/",
-  "/projets/tontine-chain/",
-  "/projets/portfolio-synnova/",
+  ...new Set([
+    ...Array.from(
+      sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g),
+      (match) => new URL(match[1]).pathname,
+    ),
+    "/blog/",
+  ]),
 ];
+if (routes.length < 14)
+  throw new Error("Missing or invalid site export/sitemap");
 const widths = process.env.WIDTHS?.split(",").map(Number) || [
   320, 390, 768, 1024, 1280, 1440,
 ];

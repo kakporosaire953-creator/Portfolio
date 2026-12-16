@@ -1,5 +1,7 @@
 "use client";
 
+import { InteriorPageLayout } from "@/components/layout/InteriorPageLayout";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PageHead } from "@/components/layout/PageHead";
@@ -12,7 +14,10 @@ import {
   type GalleryItem,
 } from "@/data/gallery";
 
-const FILTERS: { key: GalleryCategory | "all"; label: { fr: string; en: string } }[] = [
+const FILTERS: {
+  key: GalleryCategory | "all";
+  label: { fr: string; en: string };
+}[] = [
   { key: "all", label: { fr: "Tout", en: "All" } },
   { key: "portrait", label: galleryCategories.portrait },
   { key: "terrain", label: galleryCategories.terrain },
@@ -49,7 +54,10 @@ export function GalleryView() {
   const lastTrigger = useRef<HTMLElement | null>(null);
 
   const visible = useMemo(
-    () => (filter === "all" ? galleryItems : galleryItems.filter((item) => item.category === filter)),
+    () =>
+      filter === "all"
+        ? galleryItems
+        : galleryItems.filter((item) => item.category === filter),
     [filter],
   );
 
@@ -81,7 +89,9 @@ export function GalleryView() {
       event.preventDefault();
       const delta = event.key === "ArrowRight" ? 1 : -1;
       setOpenIndex((current) =>
-        current === null ? null : (current + delta + galleryItems.length) % galleryItems.length,
+        current === null
+          ? null
+          : (current + delta + galleryItems.length) % galleryItems.length,
       );
     };
     window.addEventListener("keydown", onKey);
@@ -91,7 +101,7 @@ export function GalleryView() {
   const active = openIndex === null ? null : galleryItems[openIndex];
 
   return (
-    <>
+    <InteriorPageLayout kind="gallery">
       <PageHead
         index={t.gallery.index}
         kicker={t.gallery.kicker}
@@ -111,7 +121,11 @@ export function GalleryView() {
 
       <section className="section-tight">
         <div className="shell">
-          <div className="gallery-filter" role="group" aria-label={t.gallery.filterLabel}>
+          <div
+            className="gallery-filter"
+            role="group"
+            aria-label={t.gallery.filterLabel}
+          >
             {FILTERS.map((entry) => (
               <button
                 key={entry.key}
@@ -124,7 +138,8 @@ export function GalleryView() {
                 <span className="gallery-filter__count">
                   {entry.key === "all"
                     ? galleryItems.length
-                    : galleryItems.filter((item) => item.category === entry.key).length}
+                    : galleryItems.filter((item) => item.category === entry.key)
+                        .length}
                 </span>
               </button>
             ))}
@@ -132,19 +147,28 @@ export function GalleryView() {
 
           <ul className="gallery-grid">
             {visible.map((item, index) => (
-              <li key={item.slug} className={`gallery-card gallery-card--${item.category}`}>
+              <li
+                key={item.slug}
+                className={`gallery-card gallery-card--${item.category}`}
+              >
                 <button
                   type="button"
                   className="gallery-card__btn"
                   id={`galerie-${index}`}
                   onClick={(event) => open(item, event.currentTarget)}
-                  onKeyDown={(event) => arrowKeyNav(event, index, visible.length)}
+                  onKeyDown={(event) =>
+                    arrowKeyNav(event, index, visible.length)
+                  }
                 >
                   <span className="gallery-card__frame">
                     <img
                       src={`/galerie/${item.file}-800.webp`}
                       srcSet={srcSet(item.file)}
-                      sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                      sizes={
+                        index === 0
+                          ? "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 66vw"
+                          : "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                      }
                       width={item.width}
                       height={item.height}
                       alt={item.alt[locale]}
@@ -154,7 +178,9 @@ export function GalleryView() {
                     />
                   </span>
                   <span className="gallery-card__meta">
-                    <span className="gallery-card__title">{item.title[locale]}</span>
+                    <span className="gallery-card__title">
+                      {item.title[locale]}
+                    </span>
                     <span className="gallery-card__tag meta">
                       {galleryCategories[item.category][locale]}
                     </span>
@@ -212,7 +238,9 @@ export function GalleryView() {
                 type="button"
                 onClick={() =>
                   setOpenIndex((c) =>
-                    c === null ? null : (c - 1 + galleryItems.length) % galleryItems.length,
+                    c === null
+                      ? null
+                      : (c - 1 + galleryItems.length) % galleryItems.length,
                   )
                 }
               >
@@ -224,7 +252,9 @@ export function GalleryView() {
               <button
                 type="button"
                 onClick={() =>
-                  setOpenIndex((c) => (c === null ? null : (c + 1) % galleryItems.length))
+                  setOpenIndex((c) =>
+                    c === null ? null : (c + 1) % galleryItems.length,
+                  )
                 }
               >
                 <span>{t.gallery.nextLabel}</span> <ArrowRight size={13} />
@@ -233,6 +263,6 @@ export function GalleryView() {
           </div>
         )}
       </dialog>
-    </>
+    </InteriorPageLayout>
   );
 }

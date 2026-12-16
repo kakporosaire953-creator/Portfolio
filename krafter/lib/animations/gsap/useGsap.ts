@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { DependencyList, RefObject } from "react";
+import { useFontsReady } from "@/lib/utils/useFontsReady";
 import { gsap, registerGsap } from "./register";
 
 type ScopeRef = RefObject<HTMLElement | null>;
@@ -16,11 +17,12 @@ export function useGsap(
   deps: DependencyList = [],
   containerRef?: ScopeRef,
 ): ScopeRef {
+  const fontsReady = useFontsReady();
   const internalRef = useRef<HTMLElement | null>(null);
   const ref = containerRef ?? internalRef;
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !fontsReady) return;
     registerGsap();
     const scope = ref.current;
     if (!scope) return;
@@ -35,7 +37,7 @@ export function useGsap(
       ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [...deps, fontsReady]);
 
   return ref;
 }

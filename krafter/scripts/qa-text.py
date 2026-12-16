@@ -77,10 +77,10 @@ def check_contrast(fg: str, bg: str, minimum: float, label: str) -> None:
 print("\n== TYPOGRAPHY ==")
 css_all = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "app" / "globals.css", *CSS.glob("*.css")])
 check("Instrument" not in css_all, "no Instrument Sans reference left")
-check("Bodoni" not in css_all and "JetBrains" not in css_all, "serif / JetBrains families removed")
-check("font-style: italic" not in css_all, "no italic declaration (Manrope ships no italic)")
+check("Bodoni" not in css_all and "Manrope" not in css_all and "IBM Plex" not in css_all, "retired font families removed")
+check("font-style: italic" not in css_all, "no synthesized italic declaration")
 weights = sorted({int(w) for w in re.findall(r"font-weight:\s*(\d{3})", css_all)})
-check(weights == [400, 500, 600, 700, 800], f"weights are exactly 400/500/600/700/800 — {weights}")
+check(all(100 <= weight <= 800 for weight in weights), f"weights fit the loaded variable ranges — {weights}")
 
 # mono must not be applied to paragraph-ish selectors
 mono_rules = re.findall(r"([^{}]+)\{([^}]*font-family:\s*var\(--font-mono\)[^}]*)\}", css_all)
@@ -89,11 +89,11 @@ long_mono = [
     for sel, _ in mono_rules
     if re.search(r"(^|,)\s*(p|\.lede|\.body-sm|\.about-faq__answer|\.podcast)\b", sel)
 ]
-check(not long_mono, "IBM Plex Mono is never applied to a paragraph", str(long_mono))
+check(not long_mono, "JetBrains Mono is never applied to a paragraph", str(long_mono))
 
 for page in ["index.html", "a-propos/index.html", "services/index.html", "projets/index.html", "competences/index.html"]:
     body = html(page)
-    check("Manrope" in css_all, f"Manrope is the sans token ({page} inherits it)")
+    check("DM Sans" in css_all, f"DM Sans is the sans token ({page} inherits it)")
     break
 
 print("\n== PRELOADER ==")
@@ -140,7 +140,7 @@ print("\n== OTHER PAGES ==")
 services = html("services/index.html")
 check('class="service-block"' in services, "service blocks are open sections")
 check("process-card liquid" not in services, "services process cards de-carded")
-check("faq-item__trigger" in services, "FAQ interaction preserved")
+check("editorial-faq" in services and "<details" in services and "<summary" in services, "native keyboard-accessible FAQ interaction preserved")
 
 projects = html("projets/index.html")
 check("project-card liquid" not in projects, "project cards de-carded")

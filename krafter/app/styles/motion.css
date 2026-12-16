@@ -33,7 +33,6 @@
 .morph__mask {
   display: block;
   height: 1.06em;
-  line-height: 1.06;
   overflow: hidden;
   /* THE GAP IS THE FIX.
    *
@@ -52,9 +51,6 @@
 
 .morph__word {
   display: block;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
   white-space: nowrap;
 }
 
@@ -78,16 +74,12 @@
 
 /* Page-level variant: sits under a page head without competing with it. */
 .morph--page {
-  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
   /* `--ink`, not `--navy`. In dark mode the paper is #061019 and `--navy` is
      #081a2b: the sequence was rendering dark blue on near-black, measured at
      rgb(8,26,43) on rgb(6,16,25) — the words were there and effectively
      unreadable. `--ink` is the token the rest of the type already uses, and it
      flips with the theme. */
   color: var(--ink);
-  text-transform: uppercase;
 }
 
 /* Between a display-size title and the lede, the morph needs its own breathing
@@ -192,10 +184,6 @@
 .hgal-section__title {
   max-width: 22ch;
   margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
-  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
 }
 
 .hgal {
@@ -235,7 +223,6 @@
 
 .hgal__hint-key {
   color: var(--orange);
-  font-size: 0.9em;
 }
 
 .hgal__count {
@@ -299,18 +286,9 @@
   align-content: start;
 }
 
-.hgal__title {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
 .hgal__tagline {
   max-width: 46ch;
   color: var(--muted);
-  font-size: clamp(0.9rem, 1.3vw, 1rem);
-  line-height: 1.5;
 }
 
 .hgal__stack {
@@ -324,10 +302,6 @@
   padding: 0.18rem 0.55rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -339,7 +313,6 @@
 .hgal__soon {
   margin-top: 0.3rem;
   color: var(--muted);
-  font-size: 0.66rem;
 }
 
 .hgal__progress {

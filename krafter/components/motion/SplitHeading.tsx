@@ -7,10 +7,12 @@ import { gsap, registerGsap } from "@/lib/animations/gsap/register";
 import { isIntroPlaying } from "@/lib/utils/introState";
 import { splitWords } from "@/lib/animations/gsap/splitWords";
 import { whenIntroIdle } from "@/lib/utils/introState";
+import { useFontsReady } from "@/lib/utils/useFontsReady";
 import { useReducedMotion } from "@/lib/utils/useReducedMotion";
 
 /** Split before paint on the client, stay inert during SSR. */
-const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type SplitHeadingProps = {
   as?: ElementType;
@@ -42,9 +44,10 @@ export function SplitHeading({
   const { locale } = useLocale();
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const fontsReady = useFontsReady();
 
   useIsoLayoutEffect(() => {
-    if (reduced || typeof window === "undefined") return;
+    if (!fontsReady || reduced || typeof window === "undefined") return;
     const element = ref.current;
     if (!element) return;
     registerGsap();
@@ -72,7 +75,9 @@ export function SplitHeading({
         delay,
         ease: "expo.out",
         paused: false,
-        scrollTrigger: immediate ? undefined : { trigger: element, start: "top 90%", once: true },
+        scrollTrigger: immediate
+          ? undefined
+          : { trigger: element, start: "top 90%", once: true },
       });
 
       // A page title must never play behind KRAFTER / ASSEMBLY. Holding it here
@@ -105,7 +110,9 @@ export function SplitHeading({
     const isOutOfMask = (word: HTMLElement) => {
       const mask = word.parentElement;
       if (!mask) return false;
-      return word.getBoundingClientRect().top > mask.getBoundingClientRect().top + 2;
+      return (
+        word.getBoundingClientRect().top > mask.getBoundingClientRect().top + 2
+      );
     };
     const settleTimers: number[] = [];
     const settle = () => {
@@ -115,7 +122,10 @@ export function SplitHeading({
       // Kill everything inside the heading, not just the word list: the tween
       // that stalls targets the inner spans, and `split.words` is not the same
       // set of nodes.
-      gsap.killTweensOf([element, ...Array.from(element.querySelectorAll("*"))]);
+      gsap.killTweensOf([
+        element,
+        ...Array.from(element.querySelectorAll("*")),
+      ]);
       words.forEach((word) => {
         word.style.removeProperty("transform");
         word.style.removeProperty("opacity");
@@ -130,7 +140,7 @@ export function SplitHeading({
       ctx.revert();
       split.revert();
     };
-  }, [locale, delay, immediate, reduced, stagger]);
+  }, [locale, delay, immediate, reduced, stagger, fontsReady]);
 
   return (
     <Tag key={locale} ref={ref} className={className} id={id}>
